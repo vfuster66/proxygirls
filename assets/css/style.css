@@ -3,6 +3,11 @@
     src: url(../fonts/Anaktoria.otf);
 }
 
+@font-face {
+    font-family: 'Amsterdam';
+    src: url(../fonts/AmsterdamThree.ttf);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +16,6 @@
     margin-block: 0;
     outline: none;
 }
-
 a, a:visited {
     text-decoration: none;
 }
@@ -23,8 +27,22 @@ body {
 header {
     background: url(../img/bg.png) center/cover;
     position: relative;
-    min-height: 100vh;
+    height: 100vh;
     overflow: hidden;
+}
+h1 {
+    text-align: center;
+    font-family: "Amsterdam", sans-serif;
+    font-size: 8rem;
+    color: whitesmoke;
+    margin-top: 20px;
+}
+header h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: whitesmoke;
+    margin-top: 20px;
+    text-transform: uppercase;
 }
 nav {
     margin: 0 auto;
@@ -78,24 +96,25 @@ nav li:hover:before {
 header .slice-deco {
     position: absolute;
     bottom: 0;
-    left: 0;
-    width: 80%;
-    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
 }
 .femme {
     position: relative;
     min-height: 100vh;
-    padding: 100px;
+    padding: 80px;
 }
-
 .femme-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     align-items: center;
     margin-bottom: 40px;
+    padding: 100px 0 0 0;
 }
-
 .left-content {
     display: flex;
     flex-direction: column;
@@ -110,9 +129,10 @@ header .slice-deco {
     line-height: 36px;
     margin: 25px 0;
     font-size: 1.2rem;
+    max-width: 80%;
 }
 .left-content a {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
 }
 .left-content a:hover {
     color: #9dc5de;
@@ -123,12 +143,200 @@ header .slice-deco {
     align-items: center;
 }
 .femme-img img {
-    max-width: 500px;
+    max-width: 600px;
     max-height: 350px;
     width: 100%;
     height: auto;
     object-fit: contain;
     border-radius: 200px;
 }
+.femme .slice-deco {
+    position: absolute;
+    bottom: 50;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    max-width: 1200px;
+    height: auto;
+}
+.actualites {
+    padding: 50px;
+    height: 100vh;
+    background: url(../img/bulles.png) center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+.actualites-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 50px;
+    height: 90%;
+    width: 100%;
+}
+.actualites-content {
+    background: whitesmoke;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.actualites-content .photo {
+    background: #d3d3d3;
+    height: 300px;
+    margin-bottom: 20px;
+}
+.actualites-content h5 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+.actualites-content p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.actualites-content a {
+    font-size: 1.4rem;
+    font-style: italic;
+}
+.actualites-content a:hover {
+    color: #9dc5de;
+}
+.contact {
+    text-align: center;
+    position: relative;
+    padding: 60px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Deux colonnes égales pour nom et prénom */
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        "name firstname"
+        "email email"
+        "message message";
+    gap: 10px;
+    width: 85%;
+    min-width: 600px;
+    margin: 30px auto;
+}
 
+#name {
+    grid-area: name;
+}
 
+#firstname {
+    grid-area: firstname;
+}
+
+#email {
+    grid-area: email;
+}
+
+.textarea {
+    grid-area: message;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #514b69;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    border: 2px solid #B7EFF6;
+}
+
+textarea {
+    resize: none;
+    height: 180px;
+}
+input[type="submit"] {
+    margin: 10px auto;
+    padding: 10px 30px;
+    background: none;
+    color: #514b69;
+    font-size: 1rem;
+    border: 1px solid #514b69;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    display: block;
+}
+input[type="submit"]:hover {
+    background-color: #B7EFF6;
+}
+footer {
+    background: #7995AE;
+    color: whitesmoke;
+    text-align: center;
+    padding: 20px 0;
+}
+
+footer ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 50px;
+}
+
+footer li {
+    padding: 30px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+}
+footer li i {
+    font-size: 1.8rem;
+}
+
+footer li a {
+    color: whitesmoke;
+}
+
+footer li a:hover {
+    color: #514b69;
+}
+
+footer .footer-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+}
+footer p {
+    font-size: 1.5rem;
+    margin: 10px;
+    display: inline;
+}
+.footer-info p a {
+    color: whitesmoke;
+}
+.footer-info p a:hover {
+    color: #514b69;
+}
