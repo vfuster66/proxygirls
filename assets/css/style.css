@@ -102,6 +102,51 @@ header .slice-deco {
     max-width: 1200px;
     height: auto;
 }
+.scene {
+    position: relative;
+    height: 600px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.licorne {
+    position: absolute;
+    top: 50%; /* Place la licorne au centre verticalement */
+    left: 0;
+    width: 100px; /* Taille de la licorne */
+    height: auto;
+    transform: translateY(-50%) scaleX(-1); /* Centre la licorne verticalement */
+    animation: move 10s linear infinite; /* Animation de déplacement */
+}
+
+@keyframes move {
+    0% {
+        left: -100px; /* Commence en dehors de l'écran à gauche */
+    }
+    100% {
+        left: 100%; /* Termine en dehors de l'écran à droite */
+    }
+}
+.sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ff00e6;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff00e6, 0 0 20px #ff00e6; /* Effet néon */
+    animation: sparkleFade 1s linear forwards;
+}
+
+@keyframes sparkleFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
 
 .presentation {
     position: relative;
