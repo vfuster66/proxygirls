@@ -102,6 +102,109 @@ header .slice-deco {
     max-width: 1200px;
     height: auto;
 }
+
+.presentation {
+    position: relative;
+    min-height: 100vh;
+    padding: 100px 0;
+}
+
+.presentation-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.presentation-content .right-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.presentation-content .left-content {
+    position: relative;
+    height: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.present-img {
+    position: absolute;
+    transition: transform 0.3s ease;
+}
+
+.presentation-content .present-img img {
+    width: 280px;
+    height: auto;
+    border: 5px solid #fff;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Positionnement aléatoire des photos */
+.present-img:nth-child(1) {
+    top: 30px;
+    left: 280px;
+    transform: rotate(-10deg);
+}
+
+.present-img:nth-child(2) {
+    top: 90px;
+    left: 80px;
+    transform: rotate(5deg);
+}
+
+.present-img:nth-child(3) {
+    top: 380px;
+    left: 110px;
+    transform: rotate(-5deg);
+}
+
+.present-img:nth-child(4) {
+    top: 200px;
+    left: 180px;
+    transform: rotate(10deg);
+}
+
+.present-img:nth-child(5) {
+    top: 490px;
+    left: 300px;
+    transform: rotate(-10deg);
+}
+
+.present-img:nth-child(6) {
+    top: 300px;
+    left: 420px;
+    transform: rotate(5deg);
+}
+
+/* Effet au survol (hover) pour donner l'impression que les photos se soulèvent légèrement */
+.present-img:hover {
+    z-index: 10;
+    transform: scale(1.1) rotate(0deg);
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.presentation-content h2 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.presentation-content p {
+    line-height: 28px;
+    margin: 20px 0;
+    font-size: 1.2rem;
+    max-width: 80%;
+}
+
+.presentation-content a {
+    font-size: 1.2rem;
+}
 .femme {
     position: relative;
     min-height: 100vh;
