@@ -245,13 +245,16 @@ header .slice-deco {
     justify-content: center;
     align-items: center;
 }
-.femme-img img {
-    max-width: 600px;
+.femme-img {
+    width: 100%;
+    max-width: 350px;
     max-height: 350px;
+    border-radius: 200px;
+    overflow: hidden;
+}
+.femme-img img {
     width: 100%;
     height: auto;
-    object-fit: contain;
-    border-radius: 200px;
 }
 .femme .slice-deco {
     position: absolute;
