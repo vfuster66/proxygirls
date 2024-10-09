@@ -11,10 +11,10 @@
     <header>
         <nav>
             <ul>
-                <li>La femme du mois</li>
-                <li>Actualités</li>
-                <li>Qui sommes-nous ?</li>
-                <li>Nous contacter</li>
+                <li><a href="#presentation">Qui sommes-nous ?</a></li>
+                <li><a href="#femme">La femme du mois</a></li>
+                <li><a href="#actualites">Actualités</a></li>
+                <li><a href="#contact">Nous contacter</a></li>
             </ul>
         </nav>
         <h1>ProxyGirl's</h1>
@@ -25,7 +25,7 @@
             <script src="script.js"></script>
         </div>
     </header>
-    <section class="presentation">
+    <section class="presentation" id="presentation">
         <div class="presentation-content">
             <div class="left-content">
                 <div class="present-img">
@@ -78,8 +78,8 @@
                 femmes à envisager une carrière dans ce domaine.
             </p>
         </div>
-        </section>
-    <section class="femme">
+    </section>
+    <section class="femme" id="femme">
         <div class="femme-content">
             <div class="left-content">
                 <h2>Ada Lovelace</h2>
@@ -94,31 +94,40 @@
                 </div>
             </div>
         </div>
-        <img class="slice-deco" src="./assets/img/Slice_2.svg" alt="Décoration">
+        <img class="slice-deco" src="./assets/img/Slice_5.svg" alt="Décoration">
     </section>    
-    <section class="actualites">
+    <section class="actualites" id="actualites">
         <div class="actualites-grid">
             <div class="actualites-content">
-                <div class="photo"></div>
-                <h5>Titre</h5>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vehicula ante sit amet justo aliquet, nec faucibus dolor fringilla. Aenean.</p>
+                <div class="photo">
+                    <div class="photo">
+                        <img src="./assets/img/bpce.png" alt="Logo BPCE" style="width:100%; height:200px;" />
+                    </div>
+                </div>
+                <h5>Visite des locaux de la BPCE-SI de Perpignan</h5>
+                <p>Le 29 octobre, nous visiterons les locaux de la BPCE-SI à Perpignan pour découvrir leurs infrastructures et échanger sur leurs innovations technologiques. Une opportunité de renforcer nos liens et de mieux comprendre leurs solutions digitales.</p>
                 <a href="#">En savoir plus ...</a>
             </div>
             <div class="actualites-content">
-                <div class="photo"></div>
-                <h5>Titre</h5>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vehicula ante sit amet justo aliquet, nec faucibus dolor fringilla. Aenean.</p>
-                <a href="#">En savoir plus ...</a>
+                <div class="photo">
+                    <img src="./assets/img/bp.jpg" alt="Budget participatif" style="width:100%; height:200px;" />
+                </div>
+                <h5>Budget participatif</h5>
+                <p>Soutenez notre projet en votant pour nous dans le cadre du budget participatif. Chaque voix compte pour nous permettre de réaliser des initiatives qui bénéficieront à toutes. Ensemble, faisons la différence !</p>
+                <a href="#" class="budget-participatif">En savoir plus ...</a>
             </div>
             <div class="actualites-content">
-                <div class="photo"></div>
-                <h5>Titre</h5>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vehicula ante sit amet justo aliquet, nec faucibus dolor fringilla. Aenean.</p>
+                <div class="photo">
+                    <img src="./assets/img/webedia.png" alt="Logo BPCE" style="width:100%; height:200px;" />
+                </div>
+                <h5>Meetup Women@Webedia</h5>
+                <p>Le 17 juillet nous avons eu le plaisir de pouvoir échanger avec plusieurs employées de Webedia qui nous ont fait découvrir leurs parcours, pour certains atypiques, et leurs métiers</p>
                 <a href="#">En savoir plus ...</a>
             </div>
         </div>
     </section>    
-    <section class="contact">
+    <section class="contact" id="contact">
+        <h2>Contactez-nous !</h2>
         <form action="">
             <div class="form-grid">
                 <input type="text" id="name" placeholder="Nom">
@@ -157,7 +166,16 @@
             </p>
         </div>
     </footer>
-    
 
+    <!-- Bouton pour remonter en haut -->
+    <button id="backToTopBtn" title="Retour en haut" style="display:none;">&#8679;</button>
+
+    <!-- Modal -->
+    <div id="myModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01" alt="Flyer du budget participatif">
+    </div>
+
+    <script src="./assets/js/script.js"></script>
 </body>
 </html>

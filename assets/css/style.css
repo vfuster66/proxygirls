@@ -2,7 +2,6 @@
     font-family: 'Anaktoria';
     src: url(../fonts/Anaktoria.otf);
 }
-
 @font-face {
     font-family: 'Amsterdam';
     src: url(../fonts/AmsterdamThree.ttf);
@@ -25,7 +24,7 @@ body {
     color: #232e54;
 }
 header {
-    background: url(../img/bg.png) center/cover;
+    background: url(../img/bg2.svg) center/cover;
     position: relative;
     height: 100vh;
     overflow: hidden;
@@ -56,25 +55,20 @@ nav ul {
     padding: 0 5px;
 }
 nav li {
+    position: relative;
     padding: 20px 0;
     font-size: 1.2rem;
     font-weight: 700;
     cursor: pointer;
-    position: relative;
     transition: color 0.3s ease;
 }
-nav li:first-child {
-    color: whitesmoke;
+nav a, nav a:visited {
+    color: #232e54;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
-nav li:first-child:before {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 5px;
-    background: whitesmoke;
-    transform: translateY(-20px);
-    opacity: 1;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+nav a:hover {
+    color: whitesmoke;
 }
 nav li:before {
     content: "";
@@ -82,16 +76,14 @@ nav li:before {
     width: 100%;
     height: 5px;
     background: whitesmoke;
-    transform: translateY(-20px);
-    opacity: 0;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-nav li:hover {
-    color: whitesmoke;
+    top: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    opacity: 1;
 }
 nav li:hover:before {
-    transform: translateY(-20px);
-    opacity: 1;
+    transform: scaleX(1);
 }
 header .slice-deco {
     position: absolute;
@@ -108,23 +100,58 @@ header .slice-deco {
     width: 100%;
     overflow: hidden;
 }
-
 .licorne {
     position: absolute;
-    top: 50%; /* Place la licorne au centre verticalement */
+    top: 30%; /* Position de départ */
     left: 0;
-    width: 100px; /* Taille de la licorne */
+    width: 100px;
     height: auto;
-    transform: translateY(-50%) scaleX(-1); /* Centre la licorne verticalement */
-    animation: move 10s linear infinite; /* Animation de déplacement */
+    transform: translateY(-50%) scaleX(-1);
+    animation: followLine 20s linear infinite;
 }
-
-@keyframes move {
+@keyframes followLine {
     0% {
-        left: -100px; /* Commence en dehors de l'écran à gauche */
+        left: -100px;
+        top: 30%; /* Position de départ */
+        transform: translateY(-50%) scaleX(-1);
+    }
+    10% {
+        left: 17%; /* Déplacement horizontal */
+        top: 30%; /* Continue tout droit */
+    }
+    20% {
+        left: 25%; 
+        top: 16%; /* Monte à la première intersection */
+        transform: translateY(-50%) scaleX(-1); /* Rotation pour monter */
+    }
+    30% {
+        left: 37%; /* Avance sur la ligne haute */
+        top: 16%;
+        transform: translateY(-50%) scaleX(-1); /* Retour à la position normale */
+    }
+    40% {
+        left: 45%; 
+        top: 25%; /* Redescend à la ligne inférieure */
+        transform: translateY(-50%) scaleX(-1); /* Rotation pour descendre */
+    }
+    50% {
+        left: 55%; /* Avance tout droit sur la ligne du bas */
+        top: 25%; 
+        transform: translateY(-50%) scaleX(-1);
+    }
+    60% {
+        left: 70%; /* Se rapproche de la montée suivante */
+        top: 6%; /* Remonte à la ligne supérieure */
+        transform: translateY(-50%) scaleX(-1);
+    }
+    80% {
+        left: 85%; /* Avance tout droit sur la ligne haute */
+        top: 6%;
+        transform: translateY(-50%) scaleX(-1);
     }
     100% {
-        left: 100%; /* Termine en dehors de l'écran à droite */
+        left: 110%; /* Sort de la scène */
+        top: 6%; /* Continue tout droit */
     }
 }
 .sparkle {
@@ -133,10 +160,9 @@ header .slice-deco {
     height: 10px;
     background-color: #ff00e6;
     border-radius: 50%;
-    box-shadow: 0 0 10px #ff00e6, 0 0 20px #ff00e6; /* Effet néon */
+    box-shadow: 0 0 10px #ff00e6, 0 0 20px #ff00e6;
     animation: sparkleFade 1s linear forwards;
 }
-
 @keyframes sparkleFade {
     0% {
         opacity: 1;
@@ -147,86 +173,75 @@ header .slice-deco {
         transform: scale(0.5);
     }
 }
-
 .presentation {
     position: relative;
-    min-height: 100vh;
-    padding: 100px 0;
+    height: 100vh;
+    padding: 0;
+    display: flex;
+    align-items: center;
 }
-
 .presentation-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     align-items: center;
-    margin-bottom: 20px;
 }
-
 .presentation-content .right-content {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: 20px;
 }
-
 .presentation-content .left-content {
     position: relative;
-    height: 800px;
+    height: 80%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-
 .present-img {
     position: absolute;
     transition: transform 0.3s ease;
 }
-
 .presentation-content .present-img img {
-    width: 280px;
+    width: 300px;
     height: auto;
     border: 5px solid #fff;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
     border-radius: 5px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 /* Positionnement aléatoire des photos */
 .present-img:nth-child(1) {
-    top: 30px;
-    left: 280px;
+    top: 10px;
+    left: 180px;
     transform: rotate(-10deg);
 }
-
 .present-img:nth-child(2) {
-    top: 90px;
-    left: 80px;
+    top: 50px;
+    left: 30px;
     transform: rotate(5deg);
 }
-
 .present-img:nth-child(3) {
-    top: 380px;
-    left: 110px;
+    top: 250px;
+    left: 80px;
     transform: rotate(-5deg);
 }
-
 .present-img:nth-child(4) {
-    top: 200px;
+    top: 150px;
     left: 180px;
     transform: rotate(10deg);
 }
-
 .present-img:nth-child(5) {
-    top: 490px;
-    left: 300px;
+    top: 350px;
+    left: 250px;
     transform: rotate(-10deg);
 }
-
 .present-img:nth-child(6) {
-    top: 300px;
-    left: 420px;
+    top: 200px;
+    left: 350px;
     transform: rotate(5deg);
 }
-
 /* Effet au survol (hover) pour donner l'impression que les photos se soulèvent légèrement */
 .present-img:hover {
     z-index: 10;
@@ -235,25 +250,27 @@ header .slice-deco {
 }
 
 .presentation-content h2 {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: 300;
     margin-bottom: 10px;
 }
 
 .presentation-content p {
-    line-height: 28px;
-    margin: 20px 0;
-    font-size: 1.2rem;
-    max-width: 80%;
+    line-height: 24px;
+    margin: 10px 0;
+    font-size: 1.1rem;
+    max-width: 90%;
 }
 
 .presentation-content a {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
+
 .femme {
     position: relative;
     min-height: 100vh;
-    padding: 80px;
+    padding: 40px;
+    background: whitesmoke;
 }
 .femme-content {
     display: grid;
@@ -300,13 +317,18 @@ header .slice-deco {
 .femme-img img {
     width: 100%;
     height: auto;
+    transition: transform 0.5s ease; /* Transition fluide */
+}
+
+.femme-img img:hover {
+    transform: scale(1) rotate(5deg); /* Zoom et rotation */
 }
 .femme .slice-deco {
     position: absolute;
-    bottom: 50;
+    bottom: 50px;
     left: 50%;
     transform: translateX(-50%);
-    width: 70%;
+    width: 60%;
     max-width: 1200px;
     height: auto;
 }
@@ -340,13 +362,15 @@ header .slice-deco {
 }
 .actualites-content .photo {
     background: #d3d3d3;
-    height: 300px;
+    height: 200px;
     margin-bottom: 20px;
 }
 .actualites-content h5 {
     font-size: 1.5rem;
     margin-bottom: 15px;
-    font-style: italic;
+
+    width: 70%;
+    margin: 0 auto;
 }
 .actualites-content p {
     font-size: 1.2rem;
@@ -356,6 +380,7 @@ header .slice-deco {
 .actualites-content a {
     font-size: 1.4rem;
     font-style: italic;
+    color: #514b69;
 }
 .actualites-content a:hover {
     color: #9dc5de;
@@ -363,7 +388,7 @@ header .slice-deco {
 .contact {
     text-align: center;
     position: relative;
-    padding: 60px 0;
+    padding: 50px 0;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -380,19 +405,15 @@ header .slice-deco {
     min-width: 600px;
     margin: 30px auto;
 }
-
 #name {
     grid-area: name;
 }
-
 #firstname {
     grid-area: firstname;
 }
-
 #email {
     grid-area: email;
 }
-
 .textarea {
     grid-area: message;
 }
@@ -412,38 +433,42 @@ textarea {
     border: 1px solid #514b69;
     border-radius: 4px;
     transition: 0.2s;
+    font-family: 'Anaktoria', sans-serif; /* Appliquer Anaktoria */
+    font-size: 1.1rem; /* Ajuster la taille si nécessaire */
 }
-
 input[type="text"]:focus,
 input[type="email"]:focus,
 textarea:focus {
-    border: 2px solid #B7EFF6;
+    border: 2px solid #7995AE;
 }
-
 textarea {
     resize: none;
     height: 180px;
+    font-family: 'Anaktoria', sans-serif; /* Appliquer Anaktoria */
 }
 input[type="submit"] {
     margin: 10px auto;
     padding: 10px 30px;
     background: none;
     color: #514b69;
-    font-size: 1rem;
+    font-size: 1.4rem;
     border: 1px solid #514b69;
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
     display: block;
+    font-family: 'Anaktoria', sans-serif;
 }
 input[type="submit"]:hover {
-    background-color: #B7EFF6;
+    background: #7995AE;
+    color: whitesmoke;
+    border: 1px solid whitesmoke;
 }
 footer {
     background: #7995AE;
     color: whitesmoke;
     text-align: center;
-    padding: 20px 0;
+    padding: 15px 0;
 }
 
 footer ul {
@@ -491,3 +516,58 @@ footer p {
 .footer-info p a:hover {
     color: #514b69;
 }
+#backToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 40px;
+    right: 30px;
+    z-index: 1000;
+    font-size: 18px;
+    padding: 10px 15px;
+    background-color: #7995AE;
+    color: whitesmoke;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#backToTopBtn:hover {
+    background-color: #514b69;
+}
+
+/* Modal (background) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 50%;
+    max-width: 500px;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
