@@ -354,9 +354,12 @@ header .slice-deco {
     justify-content: space-between;
 }
 .actualites-content .photo {
-    background: #d3d3d3;
     height: 200px;
     margin-bottom: 20px;
+}
+.actualites-content .photo >img {
+    height: 200px;
+    width: 100%;
 }
 .actualites-content h5 {
     font-size: 1.5rem;
@@ -739,18 +742,93 @@ footer p {
     }
     .actualites {
         display: block;
+        min-height: 100vh;
     }
     .actualites-grid {
-        gap: 20px;
-        height: 65%;
+        display: block;
+    }
+    .actualites-content{
+        margin: 0px 0px 30px 0px;
+        height: 50%;   
+    }
+    .actualites-content .photo {
+        height: 120px;
+        margin-bottom: 0px;
+        margin: 0 50px 0 50px;
+    }
+    .actualites-content .photo >img {
+        height: 120px;
         width: 100%;
     }
     .actualites-content h5 {
-        font-size: 0.7rem;
+        font-size: 1rem;
     } 
     .actualites-content p {
         font-size: 1rem;
         line-height: 1.2;
+    }
+    .form-grid {
+       padding: 40px;
+    }
+
+}
+@media screen and  (max-width: 580px){
+    body {
+        background-color: #ff00e6;
+    }
+    nav li {
+        font-size: 1rem;
+        font-weight: 500;
+    }
+    h1 {
+        font-size: 4rem;
+    }
+    header h2 {
+        font-size: 1rem;
+        font-weight: 500;
+    }
+    .presentation-content {
+        display: block;
+    }
+    .presentation-content .right-content h2 {
+        font-size: 1.5rem;
+    }
+    .presentation-content .right-content p {
+        font-size: 1rem;
+    }
+    .presentation-content .left-content {
+        display: none;
+    }
+    
+    .actualites {
+        display: block;
+        min-height: 100vh;
+    }
+    .actualites-grid {
+        display: block;
+    }
+    .actualites-content{
+        margin: 0px 0px 30px 0px;
+        height: 50%;   
+    }
+    .actualites-content .photo {
+        height: 120px;
+        margin-bottom: 0px;
+        margin: 0 50px 0 50px;
+    }
+    .actualites-content .photo >img {
+        height: 120px;
+        width: 100%;
+    }
+    .actualites-content h5 {
+        font-size: 1rem;
+    } 
+    .actualites-content p {
+        font-size: 1rem;
+        line-height: 1.2;
+    }
+    .form-grid {
+       
     }
 
 }
