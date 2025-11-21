@@ -1,181 +1,448 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProxyGirl's</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
-    <link rel="stylesheet" href="./assets/css/style.css">
-</head>
-<body>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ProxyGirl's - Association promouvant les métiers du numérique auprès des femmes à Perpignan"
+    />
+    <title>ProxyGirl's - Le numérique accessible à toutes</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+
     <header>
-        <nav>
-            <ul>
-                <li><a href="#presentation">Qui sommes-nous ?</a></li>
-                <li><a href="#femme">La femme du mois</a></li>
-                <li><a href="#actualites">Actualités</a></li>
-                <li><a href="#contact">Nous contacter</a></li>
-            </ul>
-        </nav>
+      <nav aria-label="Navigation principale">
+        <div class="nav-container">
+          <a href="#main-content" class="nav-logo">ProxyGirl's</a>
+          <button
+            class="mobile-menu-toggle"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <ul class="nav-menu">
+            <li><a href="#presentation">Qui sommes-nous ?</a></li>
+            <li><a href="#femme">La femme du mois</a></li>
+            <li><a href="#actualites">Actualités</a></li>
+            <li><a href="#contact">Nous contacter</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="hero-content">
         <h1>ProxyGirl's</h1>
         <h2>Le numérique accessible à toutes</h2>
-        <div class="scene">
-            <img src="./assets/img/licorne.svg" alt="Licorne magique" class="licorne">
-            <div class="trail"></div>
-            <script src="script.js"></script>
+        <div class="hero-cta">
+          <a href="#presentation" class="btn btn-primary"
+            >Découvrir nos actions</a
+          >
+          <a href="#contact" class="btn btn-secondary"
+            >Rejoindre la communauté</a
+          >
         </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <img
+          src="./assets/img/licorne.svg"
+          alt=""
+          class="licorne"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="trail"></div>
+      </div>
     </header>
-    <section class="presentation" id="presentation">
-        <div class="presentation-content">
-            <div class="left-content">
-                <div class="present-img">
-                    <img src="./assets/img/ImageExemple.jpg" alt="Illustration">
-                </div>
-                <div class="present-img">
-                    <img src="./assets/img/barcelone1.jpg" alt="Illustration">
-                </div>
-                <div class="present-img">
-                    <img src="./assets/img/barcelone2.jpg" alt="Illustration">
-                </div>
-                <div class="present-img">
-                    <img src="./assets/img/francebleu1.jpg" alt="Illustration">
-                </div>
-                <div class="present-img">
-                    <img src="./assets/img/francebleu2.jpg" alt="Illustration">
-                </div>
-                <div class="present-img">
-                    <img src="./assets/img/barcelone.jpeg" alt="Illustration">
-                </div>
-            </div>
-            <div class right-content>
-            <h2>Qui sommes nous ?</h2>
-            <p>
-                Les ProxyGirl’s est une une association fondée par deux femmes en reconversion professionnelle à l’école 42 Perpignan.
-                Conscientes du manque de représentation féminine dans le secteur du numérique, nous avons décidé de nous mobiliser
-                pour changer cette réalité.
-            </p>
-            <h2>Notre Mission</h2>
-            <p>
-                Notre association a pour objectif de promouvoir les métiers du numérique auprès des femmes et de soutenir
-                les étudiantes qui, comme nous, suivent une formation dans ce domaine. En créant un réseau de partage et d’entraide,
-                nous souhaitons offrir des opportunités et des ressources qui aideront les femmes à s’épanouir dans cette filière
-                encore trop peu féminisée.
-            </p>
-            <h2>Nos actions</h2>
-            <p>
-                Pour réaliser cette mission, nous organisons diverses activités :
 
-                <br>•	Rencontres inter-écoles : Favoriser les échanges entre étudiantes d’écoles différentes, pour partager des expériences et des conseils.
-                <br>•	Visites d’entreprises : Donner aux femmes l’occasion de découvrir le milieu professionnel du numérique, rencontrer des professionnelles
-                et comprendre les réalités du secteur.
-                <br>•	Soutien aux étudiantes de 42 Perpignan : Créer un cadre bienveillant et solidaire au sein de notre école pour que chaque étudiante
-                puisse réussir son parcours.
-            </p>
-            <h2>Nos projets à venir</h2>
-            <p>
-                Nous avons l’ambition d’aller plus loin en développant des ateliers de sensibilisation au numérique, ouverts à toutes les femmes,
-                quel que soit leur parcours. Ces ateliers permettront de faire découvrir les métiers du numérique et d’encourager encore plus de
-                femmes à envisager une carrière dans ce domaine.
-            </p>
+    <main id="main-content">
+      <section class="presentation" id="presentation">
+        <div class="presentation-header">
+          <h2>Qui sommes-nous ?</h2>
+          <p class="presentation-intro">
+            Les ProxyGirl's est une association fondée par deux femmes en
+            reconversion professionnelle à l'école 42 Perpignan. Conscientes du
+            manque de représentation féminine dans le secteur du numérique, nous
+            avons décidé de nous mobiliser pour changer cette réalité.
+          </p>
         </div>
-    </section>
-    <section class="femme" id="femme">
+
+        <div class="presentation-main">
+          <div class="presentation-text-content">
+            <h3>Notre Mission</h3>
+            <p>
+              Promouvoir les métiers du numérique auprès des femmes et soutenir
+              les étudiantes. En créant un réseau de partage et d'entraide, nous
+              offrons des opportunités pour s'épanouir dans cette filière encore
+              trop peu féminisée.
+            </p>
+            <h3>Nos actions</h3>
+            <ul>
+              <li>
+                <strong>Rencontres inter-écoles</strong> : Favoriser les
+                échanges entre étudiantes d'écoles différentes.
+              </li>
+              <li>
+                <strong>Visites d'entreprises</strong> : Découvrir le milieu
+                professionnel et rencontrer des professionnelles.
+              </li>
+              <li>
+                <strong>Soutien aux étudiantes</strong> : Créer un cadre
+                bienveillant et solidaire à 42 Perpignan.
+              </li>
+            </ul>
+            <h3>Nos projets à venir</h3>
+            <p>
+              Développer des ateliers de sensibilisation au numérique, ouverts à
+              toutes les femmes, pour faire découvrir les métiers du numérique
+              et encourager encore plus de femmes à envisager une carrière dans
+              ce domaine.
+            </p>
+          </div>
+
+          <div class="presentation-gallery">
+            <div class="photo-item photo-1">
+              <img
+                src="./assets/img/ImageExemple.jpg"
+                alt="Événement ProxyGirl's - Groupe de femmes en formation"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="photo-item photo-2">
+              <img
+                src="./assets/img/barcelone1.jpg"
+                alt="Rencontre ProxyGirl's à Barcelone"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="photo-item photo-3">
+              <img
+                src="./assets/img/barcelone2.jpg"
+                alt="Échange entre membres de ProxyGirl's"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="photo-item photo-4">
+              <img
+                src="./assets/img/francebleu1.jpg"
+                alt="Interview ProxyGirl's sur France Bleu"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="photo-item photo-5">
+              <img
+                src="./assets/img/francebleu2.jpg"
+                alt="Émission radio ProxyGirl's"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="photo-item photo-6">
+              <img
+                src="./assets/img/barcelone.jpeg"
+                alt="Événement ProxyGirl's"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="femme" id="femme">
         <div class="femme-content">
-            <div class="left-content">
-                <h2>Ada Lovelace</h2>
-                <p>Ada Lovelace est une pionnière de la science informatique. 
-                   Elle est principalement connue pour avoir réalisé le premier véritable programme informatique, 
-                   lors de son travail sur un ancêtre de l’ordinateur : la machine analytique de Charles Babbage.</p>
-                <a href="https://fr.wikipedia.org/wiki/Ada_Lovelace" target="_blank">En savoir plus ...</a>
+          <div class="left-content">
+            <h2>Ada Lovelace</h2>
+            <p class="ada-description">
+              Ada Lovelace est une pionnière de la science informatique. Elle
+              est principalement connue pour avoir réalisé le premier véritable
+              programme informatique, lors de son travail sur un ancêtre de
+              l'ordinateur : la machine analytique de Charles Babbage.
+            </p>
+            <a
+              href="https://fr.wikipedia.org/wiki/Ada_Lovelace"
+              target="_blank"
+              rel="noopener noreferrer"
+              >En savoir plus sur Ada Lovelace
+              <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="right-content">
+            <div class="femme-img">
+              <img
+                src="./assets/img/ada.png"
+                alt="Portrait d'Ada Lovelace, pionnière de l'informatique"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <div class="right-content">
-                <div class="femme-img">
-                    <img src="./assets/img/ada.png" alt="Ada Lovelace">
-                </div>
-            </div>
+          </div>
         </div>
-        <img class="slice-deco" src="./assets/img/Slice_5.svg" alt="Décoration">
-    </section>    
-    <section class="actualites" id="actualites">
+        <img
+          class="slice-deco"
+          src="./assets/img/Slice_5.svg"
+          alt=""
+          role="presentation"
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+
+      <section class="actualites" id="actualites">
+        <h2>Actualités</h2>
         <div class="actualites-grid">
-            <div class="actualites-content">
-                <div class="photo">
-                    <div class="photo">
-                        <img src="./assets/img/bpce.png" alt="Logo BPCE" style="width:100%; height:200px;" />
-                    </div>
-                </div>
-                <h5>Visite des locaux de la BPCE-SI de Perpignan</h5>
-                <p>Le 29 octobre, nous visiterons les locaux de la BPCE-SI à Perpignan pour découvrir leurs infrastructures et échanger sur leurs innovations technologiques. Une opportunité de renforcer nos liens et de mieux comprendre leurs solutions digitales.</p>
-                <a href="#">En savoir plus ...</a>
+          <article class="actualites-content">
+            <div class="photo">
+              <img
+                src="./assets/img/bpce.png"
+                alt="Logo BPCE Systèmes d'Information"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <div class="actualites-content">
-                <div class="photo">
-                    <img src="./assets/img/bp.jpg" alt="Budget participatif" style="width:100%; height:200px;" />
-                </div>
-                <h5>Budget participatif</h5>
-                <p>Soutenez notre projet en votant pour nous dans le cadre du budget participatif. Chaque voix compte pour nous permettre de réaliser des initiatives qui bénéficieront à toutes. Ensemble, faisons la différence !</p>
-                <a href="#" class="budget-participatif">En savoir plus ...</a>
+            <div class="tag tag-visite">Visite</div>
+            <h3>Visite des locaux de la BPCE-SI de Perpignan</h3>
+            <p>
+              Le 29 octobre, nous visiterons les locaux de la BPCE-SI à
+              Perpignan pour découvrir leurs infrastructures et échanger sur
+              leurs innovations technologiques. Une opportunité de renforcer nos
+              liens et de mieux comprendre leurs solutions digitales.
+            </p>
+            <a
+              href="#actualites"
+              aria-label="En savoir plus sur la visite BPCE-SI"
+              >En savoir plus <span aria-hidden="true">→</span></a
+            >
+          </article>
+          <article class="actualites-content">
+            <div class="photo">
+              <img
+                src="./assets/img/bp.jpg"
+                alt="Flyer du budget participatif ProxyGirl's"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <div class="actualites-content">
-                <div class="photo">
-                    <img src="./assets/img/webedia.png" alt="Logo BPCE" style="width:100%; height:200px;" />
-                </div>
-                <h5>Meetup Women@Webedia</h5>
-                <p>Le 17 juillet nous avons eu le plaisir de pouvoir échanger avec plusieurs employées de Webedia qui nous ont fait découvrir leurs parcours, pour certains atypiques, et leurs métiers</p>
-                <a href="#">En savoir plus ...</a>
+            <div class="tag tag-vote">Vote</div>
+            <h3>Budget participatif</h3>
+            <p>
+              Soutenez notre projet en votant pour nous dans le cadre du budget
+              participatif. Chaque voix compte pour nous permettre de réaliser
+              des initiatives qui bénéficieront à toutes. Ensemble, faisons la
+              différence !
+            </p>
+            <a
+              href="#"
+              class="budget-participatif"
+              aria-label="Voir le flyer du budget participatif"
+              >En savoir plus <span aria-hidden="true">→</span></a
+            >
+          </article>
+          <article class="actualites-content">
+            <div class="photo">
+              <img
+                src="./assets/img/webedia.png"
+                alt="Logo Webedia"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
+            <div class="tag tag-meetup">Meetup</div>
+            <h3>Meetup Women@Webedia</h3>
+            <p>
+              Le 17 juillet nous avons eu le plaisir de pouvoir échanger avec
+              plusieurs employées de Webedia qui nous ont fait découvrir leurs
+              parcours, pour certains atypiques, et leurs métiers
+            </p>
+            <a
+              href="#actualites"
+              aria-label="En savoir plus sur le meetup Webedia"
+              >En savoir plus <span aria-hidden="true">→</span></a
+            >
+          </article>
         </div>
-    </section>    
-    <section class="contact" id="contact">
+      </section>
+
+      <section class="contact" id="contact">
         <h2>Contactez-nous !</h2>
-        <form action="">
-            <div class="form-grid">
-                <input type="text" id="name" placeholder="Nom">
-                <input type="text" id="firstname" placeholder="Prénom">
-                <input type="email" id="email" placeholder="Email">
-                <textarea id="message" placeholder="Votre message ..." class="textarea"></textarea>
+        <form
+          action="#"
+          method="post"
+          novalidate
+          aria-label="Formulaire de contact"
+        >
+          <div class="form-grid">
+            <div class="input-wrapper">
+              <label for="name">Nom <span class="required">*</span></label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                aria-required="true"
+                aria-describedby="name-error"
+              />
+              <span
+                id="name-error"
+                class="error-message"
+                role="alert"
+                aria-live="polite"
+              ></span>
             </div>
-            <input type="submit" value="Envoyer">
+            <div class="input-wrapper">
+              <label for="firstname"
+                >Prénom <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                id="firstname"
+                name="firstname"
+                required
+                aria-required="true"
+                aria-describedby="firstname-error"
+              />
+              <span
+                id="firstname-error"
+                class="error-message"
+                role="alert"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="input-wrapper email-wrapper">
+              <label for="email">Email <span class="required">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                aria-required="true"
+                aria-describedby="email-error"
+              />
+              <span
+                id="email-error"
+                class="error-message"
+                role="alert"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="input-wrapper textarea-wrapper">
+              <label for="message"
+                >Votre message <span class="required">*</span></label
+              >
+              <textarea
+                id="message"
+                name="message"
+                class="textarea"
+                required
+                aria-required="true"
+                aria-describedby="message-error"
+              ></textarea>
+              <span
+                id="message-error"
+                class="error-message"
+                role="alert"
+                aria-live="polite"
+              ></span>
+            </div>
+          </div>
+          <div
+            class="form-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+          <input
+            type="submit"
+            value="Envoyer"
+            aria-label="Envoyer le formulaire de contact"
+          />
         </form>
-    </section>    
+      </section>
+    </main>
+
     <footer>
-        <ul>
-            <li>
-                <a href="https://www.linkedin.com/company/proxygirl-s" target="_blank">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.instagram.com/proxygirls66?igsh=MTUyeWY30XN5bWY3aw==" target="_blank">
-                    <i class="fab fa-instagram"></i>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.facebook.com/profile.php?id=61551244190491" target="_blank">
-                    <i class="fab fa-facebook-f"></i>
-                </a>
-            </li>
-        </ul>
-        <div class="footer-info">
-            <p>
-                Contactez-nous : <br>
-                <a href="mailto:contact@proxygirls.com">contact@proxygirls.com</a>
-            </p>
-            <p>
-                <i class="far fa-copyright"></i> ProxyGirl's - 2024
-            </p>
-        </div>
+      <ul>
+        <li>
+          <a
+            href="https://www.linkedin.com/company/proxygirl-s"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Suivez-nous sur LinkedIn (nouvelle fenêtre)"
+          >
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            <span class="sr-only">LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/proxygirls66?igsh=MTUyeWY30XN5bWY3aw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Suivez-nous sur Instagram (nouvelle fenêtre)"
+          >
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+            <span class="sr-only">Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.facebook.com/profile.php?id=61551244190491"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Suivez-nous sur Facebook (nouvelle fenêtre)"
+          >
+            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            <span class="sr-only">Facebook</span>
+          </a>
+        </li>
+      </ul>
+      <div class="footer-info">
+        <p>
+          Contactez-nous :
+          <a href="mailto:contact@proxygirls.com">contact@proxygirls.com</a>
+        </p>
+        <p>
+          <i class="far fa-copyright" aria-hidden="true"></i> ProxyGirl's - 2024
+        </p>
+      </div>
     </footer>
 
-    <!-- Bouton pour remonter en haut -->
-    <button id="backToTopBtn" title="Retour en haut" style="display:none;">&#8679;</button>
+    <button
+      id="backToTopBtn"
+      aria-label="Retour en haut de la page"
+      title="Retour en haut"
+    >
+      &#8679;
+    </button>
 
-    <!-- Modal -->
-    <div id="myModal" class="modal">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="img01" alt="Flyer du budget participatif">
+    <div
+      id="myModal"
+      class="modal"
+      role="dialog"
+      aria-labelledby="modal-title"
+      aria-modal="true"
+    >
+      <button class="close" aria-label="Fermer la modale">&times;</button>
+      <h3 id="modal-title" class="sr-only">Flyer du budget participatif</h3>
+      <img
+        class="modal-content"
+        id="img01"
+        alt="Flyer du budget participatif ProxyGirl's"
+      />
     </div>
 
     <script src="./assets/js/script.js"></script>
-</body>
+  </body>
 </html>
