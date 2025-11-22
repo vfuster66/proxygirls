@@ -61,7 +61,12 @@
     --color-text-light: #b8b8c8;
     --color-bg: #1a1a2e;
     --color-bg-light: #16213e;
-    --color-bg-gradient: linear-gradient(135deg, #16213e 0%, #1a1a2e 50%, #16213e 100%);
+    --color-bg-gradient: linear-gradient(
+      135deg,
+      #16213e 0%,
+      #1a1a2e 50%,
+      #16213e 100%
+    );
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
     --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
