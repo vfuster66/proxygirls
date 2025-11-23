@@ -1,0 +1,77 @@
+# Dépendances
+node_modules/
+package-lock.json
+
+# Fichiers de build et production
+dist/
+*.min.js
+*.min.css
+
+# Fichiers minifiés générés (conservés dans assets/ pour le dev local)
+# Mais on ignore les fichiers .min.* dans les modules
+assets/css/*.min.css
+assets/js/*.min.js
+assets/js/modules/*.min.js
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Fichiers système
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Éditeurs et IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Fichiers temporaires
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# Variables d'environnement
+.env
+.env.local
+.env.*.local
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+*~
+
+# Fichiers de test
+coverage/
+.nyc_output/
+
+# Fichiers PHP (si sensibles)
+# Décommenter si nécessaire :
+# *.php
+# Mais on garde contact.php et get_csrf_token.php car ils sont nécessaires
+
+# Fichiers de configuration locaux
+config.local.js
+config.local.json
+
+# Fichiers de build temporaires
+build/
+.cache/
+
