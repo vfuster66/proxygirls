@@ -4,11 +4,11 @@ package-lock.json
 
 # Fichiers de build et production
 dist/
-*.min.js
-*.min.css
+**/*.min.js
+**/*.min.css
 
 # Fichiers minifiés générés (conservés dans assets/ pour le dev local)
-# Mais on ignore les fichiers .min.* dans les modules
+# Patterns spécifiques pour assets/
 assets/css/*.min.css
 assets/js/*.min.js
 assets/js/modules/*.min.js
