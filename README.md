@@ -1,2 +1,197 @@
-# proxygirls
-website
+# ProxyGirl's
+
+Site web de l'association ProxyGirl's - Promouvoir les métiers du numérique auprès des femmes à Perpignan.
+
+## 📋 À propos
+
+ProxyGirl's est une association fondée par deux femmes en reconversion professionnelle à l'école 42 Perpignan. Conscientes du manque de représentation féminine dans le secteur du numérique, nous avons décidé de nous mobiliser pour changer cette réalité.
+
+### Notre Mission
+
+- Promouvoir les métiers du numérique auprès des femmes
+- Soutenir les étudiantes dans leur parcours
+- Créer un réseau de partage et d'entraide
+- Organiser des rencontres inter-écoles et des visites d'entreprises
+
+## 🚀 Installation
+
+### Prérequis
+
+- Node.js (v14 ou supérieur)
+- npm ou yarn
+- Bash (pour le script de build)
+
+### Installation des dépendances
+
+```bash
+npm install
+```
+
+## 🛠️ Développement
+
+### Structure du projet
+
+```
+proxygirls/
+├── assets/
+│   ├── css/
+│   │   ├── modules/          # Modules CSS modulaires
+│   │   ├── critical.css      # CSS critique (inline dans le <head>)
+│   │   └── style.css         # CSS principal
+│   ├── js/
+│   │   ├── modules/          # Modules JavaScript
+│   │   └── main.js           # Point d'entrée JavaScript
+│   ├── fonts/                # Polices personnalisées
+│   └── img/                  # Images optimisées (WebP)
+├── articles/                 # Articles sur les femmes du numérique
+├── legal/                    # Pages légales
+├── dist/                     # Fichiers de production (générés)
+├── build.sh                  # Script de build
+├── postcss.config.js         # Configuration PostCSS
+└── package.json              # Dépendances et scripts
+```
+
+### Scripts disponibles
+
+```bash
+# Build complet (minification, bundling, purge CSS)
+npm run build
+
+# Ou directement
+./build.sh
+```
+
+Le script de build effectue :
+
+- ✅ Bundling et minification du CSS avec PurgeCSS
+- ✅ Minification du CSS critique
+- ✅ Minification du JavaScript
+- ✅ Copie des assets (images, polices)
+- ✅ Copie des fichiers minifiés dans `assets/` pour le développement
+
+## 🎨 Technologies utilisées
+
+### Frontend
+
+- **HTML5** sémantique et accessible
+- **CSS3** modulaire avec variables CSS
+- **JavaScript** vanilla (ES6+)
+- **WebP** pour les images optimisées
+
+### Outils de build
+
+- **PostCSS** - Traitement CSS
+- **PurgeCSS** - Suppression du CSS inutilisé
+- **CSSnano** - Minification CSS
+- **Autoprefixer** - Préfixes navigateurs
+- **UglifyJS** - Minification JavaScript
+
+### Optimisations
+
+- ⚡ CSS critique inliné dans le `<head>`
+- 🗜️ Minification de tous les assets
+- 🧹 PurgeCSS pour réduire la taille du CSS
+- 🖼️ Images en format WebP avec `srcset` et `sizes`
+- 📦 Lazy loading des images
+- 🎯 Optimisation des polices avec `font-display: swap`
+
+## ♿ Accessibilité
+
+Le site respecte les standards d'accessibilité :
+
+- ✅ Attributs ARIA appropriés
+- ✅ Navigation au clavier
+- ✅ Contraste de couleurs conforme WCAG
+- ✅ Support du mode sombre
+- ✅ Support de `prefers-reduced-motion`
+
+## 📱 Responsive Design
+
+Le site est entièrement responsive avec des breakpoints adaptatifs :
+
+- Mobile : < 580px
+- Tablet : 580px - 1024px
+- Desktop : > 1024px
+
+## 🌙 Mode sombre
+
+Le site supporte le mode sombre automatique via `prefers-color-scheme` et un toggle manuel.
+
+## 📄 Pages
+
+- **Accueil** (`index.html`) - Page principale avec présentation de l'association
+- **Articles** (`articles/*.html`) - Biographies de femmes du numérique
+- **Mentions légales** (`legal/mentions-legales.html`)
+- **Contact** - Formulaire de contact avec protection CSRF
+
+## 🔧 Configuration
+
+### PostCSS
+
+La configuration PostCSS (`postcss.config.js`) inclut :
+
+- Résolution des imports CSS
+- Autoprefixer pour la compatibilité navigateurs
+- PurgeCSS avec safelist pour les classes dynamiques
+- CSSnano pour la minification
+
+### PurgeCSS Safelist
+
+Les classes suivantes sont préservées par PurgeCSS :
+
+- Classes dynamiques : `active`, `hidden`, `submitted`, `reduced-motion`
+- Préfixes : `nav-`, `hero-`, `modal`, `carousel-`, `femme-`, etc.
+
+## 🚢 Déploiement
+
+Les fichiers de production sont générés dans le dossier `dist/` :
+
+- Fichiers HTML
+- Assets minifiés (CSS, JS)
+- Images et polices
+
+### Production
+
+1. Exécuter le build :
+
+   ```bash
+   npm run build
+   ```
+
+2. Déployer le contenu du dossier `dist/` sur votre serveur
+
+3. Configurer le serveur pour :
+   - Compression gzip/brotli
+   - Cache des assets statiques
+   - Redirection HTTPS
+
+## 📊 Performance
+
+Le site est optimisé pour de bonnes performances :
+
+- ⚡ First Contentful Paint (FCP) optimisé
+- 🎯 Largest Contentful Paint (LCP) optimisé
+- 📉 Cumulative Layout Shift (CLS) minimisé
+- 🗜️ Taille des assets réduite
+
+## 🤝 Contribution
+
+Les contributions sont les bienvenues ! Pour contribuer :
+
+1. Fork le projet
+2. Créez une branche pour votre fonctionnalité (`git checkout -b feature/AmazingFeature`)
+3. Committez vos changements (`git commit -m 'Add some AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrez une Pull Request
+
+## 📝 Licence
+
+Ce projet est la propriété de l'association ProxyGirl's.
+
+## 📧 Contact
+
+Pour toute question ou suggestion, utilisez le formulaire de contact sur le site ou contactez l'association directement.
+
+---
+
+**ProxyGirl's** - Le numérique accessible à toutes 💜

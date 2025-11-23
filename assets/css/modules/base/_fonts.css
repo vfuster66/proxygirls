@@ -1,0 +1,21 @@
+/* ============================================
+   POLICES
+   ============================================ */
+
+@font-face {
+  font-family: 'Anaktoria';
+  src: url('/assets/fonts/Anaktoria.ttf') format('truetype'),
+    url('/assets/fonts/Anaktoria.woff') format('woff');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Amsterdam';
+  src: url('/assets/fonts/AmsterdamThree.woff') format('woff'),
+    url('/assets/fonts/AmsterdamThree.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}

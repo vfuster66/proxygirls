@@ -1,0 +1,18 @@
+# Protection des fichiers de log
+# Empêcher l'accès direct aux fichiers de log
+
+<FilesMatch "\.(log|txt)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Alternative avec Require (Apache 2.4+)
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(log|txt)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Empêcher l'indexation du dossier
+Options -Indexes
+

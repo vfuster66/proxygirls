@@ -6,37 +6,100 @@
 
   <url>
     <loc>https://www.proxygirls.fr/</loc>
-    <lastmod>2024-12-19</lastmod>
+    <lastmod>2025-11-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://www.proxygirls.fr/#presentation</loc>
-    <lastmod>2024-12-19</lastmod>
+    <loc>https://www.proxygirls.fr/legal/mentions-legales.html</loc>
+    <lastmod>2025-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.3</priority>
   </url>
 
   <url>
-    <loc>https://www.proxygirls.fr/#femme</loc>
-    <lastmod>2024-12-19</lastmod>
+    <loc>https://www.proxygirls.fr/articles/ada-lovelace.html</loc>
+    <lastmod>2025-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://www.proxygirls.fr/#actualites</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.proxygirls.fr/articles/grace-hopper.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://www.proxygirls.fr/#contact</loc>
-    <lastmod>2024-12-19</lastmod>
+    <loc>https://www.proxygirls.fr/articles/katherine-johnson.html</loc>
+    <lastmod>2025-11-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/margaret-hamilton.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/hedy-lamarr.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/joan-clarke.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/mary-kenneth-keller.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/frances-allen.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/radia-perlman.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/barbara-liskov.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/shafi-goldwasser.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.proxygirls.fr/articles/fei-fei-li.html</loc>
+    <lastmod>2025-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
 </urlset>

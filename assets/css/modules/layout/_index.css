@@ -1,0 +1,10 @@
+/* ============================================
+   LAYOUT - INDEX
+   ============================================ */
+
+@import '_navigation.css';
+@import '_hero.css';
+@import '_sections.css';
+@import '_footer.css';
+@import '_mentions-legales.css';
+@import '_article.css';

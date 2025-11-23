@@ -1,0 +1,114 @@
+/* ============================================
+   MODALES
+   ============================================ */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Rendre les modales accessibles via ancres (sans JS) */
+.modal:target {
+  display: flex;
+}
+
+/* Masquer les modales si JS est activé (le JS gère l'affichage) */
+.js-enabled .modal:target {
+  display: none;
+}
+
+.js-enabled .modal[style*='flex'] {
+  display: flex !important;
+}
+
+.modal-content {
+  margin: auto;
+  display: block;
+  width: 50%;
+  max-width: 500px;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-xl);
+  animation: fadeInUp 0.4s ease;
+}
+
+.modal-text {
+  background: var(--color-bg);
+  padding: var(--spacing-lg);
+  color: var(--color-text);
+  overflow-y: auto;
+  max-height: 85vh;
+  line-height: 1.8;
+}
+
+.modal-text h3 {
+  font-family: var(--font-primary);
+  font-size: 1.4rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-primary);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.modal-text h4 {
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-primary-dark);
+}
+
+.modal-text p {
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-sm);
+  text-align: justify;
+}
+
+.modal-text ul {
+  margin: var(--spacing-sm) 0 var(--spacing-md) var(--spacing-md);
+  padding-left: var(--spacing-md);
+}
+
+.modal-text li {
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-xs);
+  list-style-type: disc;
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 50px;
+  color: #fff;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 2001;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.close:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg) scale(1.1);
+}

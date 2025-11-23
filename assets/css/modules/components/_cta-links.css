@@ -1,0 +1,155 @@
+/* ============================================
+   LIENS CTA (Call-to-Action)
+   ============================================ */
+
+.budget-participatif,
+.visite-bpce,
+.meetup-webedia,
+.left-content a,
+.actualites-content a {
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  position: relative;
+  font-weight: 600;
+  padding: var(--spacing-sm) 0;
+  margin: var(--spacing-sm) var(--spacing-md) 0;
+  z-index: 2;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-primary);
+}
+
+.budget-participatif::before,
+.visite-bpce::before,
+.meetup-webedia::before,
+.left-content a::before,
+.actualites-content a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-accent),
+    var(--color-secondary)
+  );
+  border-radius: var(--border-radius-full);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.visite-bpce::before {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-accent),
+    var(--color-primary)
+  );
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.meetup-webedia::before {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-accent),
+    var(--color-primary)
+  );
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.budget-participatif span,
+.visite-bpce span,
+.meetup-webedia span,
+.left-content a span,
+.actualites-content a span {
+  position: relative;
+  display: inline-block;
+  transition: all 0.5s ease;
+  margin-left: 4px;
+}
+
+.budget-participatif span::before,
+.visite-bpce span::before,
+.meetup-webedia span::before,
+.left-content a span::before,
+.actualites-content a span::before {
+  content: '→ → →';
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-30px);
+  letter-spacing: 6px;
+  white-space: nowrap;
+}
+
+.budget-participatif:hover,
+.visite-bpce:hover,
+.meetup-webedia:hover,
+.left-content a:hover,
+.actualites-content a:hover {
+  color: var(--color-accent);
+}
+
+.budget-participatif:hover::before,
+.visite-bpce:hover::before,
+.meetup-webedia:hover::before,
+.left-content a:hover::before,
+.actualites-content a:hover::before {
+  width: 100%;
+}
+
+.budget-participatif:hover span,
+.visite-bpce:hover span,
+.meetup-webedia:hover span,
+.left-content a:hover span,
+.actualites-content a:hover span {
+  opacity: 0;
+  transform: translateX(10px);
+  transition-delay: 0.1s;
+}
+
+.budget-participatif:hover span::before,
+.visite-bpce:hover span::before,
+.meetup-webedia:hover span::before,
+.left-content a:hover span::before,
+.actualites-content a:hover span::before {
+  opacity: 1;
+  transform: translateX(0);
+  transition-delay: 0s;
+}
+
+/* Styles spécifiques pour left-content */
+.left-content a {
+  margin-top: var(--spacing-md);
+}
+
+/* Messages noscript pour accessibilité */
+.noscript-message {
+  margin: var(--spacing-sm) var(--spacing-md) 0;
+  padding: var(--spacing-sm);
+  background: rgba(121, 149, 174, 0.1);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+
+.noscript-message a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.noscript-message a:hover {
+  color: var(--color-accent);
+}

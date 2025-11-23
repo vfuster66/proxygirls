@@ -1,0 +1,134 @@
+/* ============================================
+   PAGE MENTIONS LÉGALES
+   ============================================ */
+
+/* Section principale pour mentions légales */
+.presentation.mentions-legales {
+  padding: calc(var(--nav-height) + var(--spacing-lg)) var(--spacing-lg)
+    var(--spacing-xl);
+  width: 100%;
+  max-width: 100%;
+}
+
+.presentation.mentions-legales .presentation-header h1 {
+  font-family: var(--font-primary);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-text);
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.presentation.mentions-legales .presentation-main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  width: 100%;
+}
+
+.presentation.mentions-legales .presentation-text-content {
+  width: 100%;
+}
+
+.presentation.mentions-legales .presentation-text-content h2 {
+  font-family: var(--font-primary);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-text);
+  font-weight: 600;
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.presentation.mentions-legales .presentation-text-content h2:first-of-type {
+  margin-top: 0;
+}
+
+.presentation.mentions-legales .presentation-text-content p {
+  color: var(--color-text-light);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md);
+}
+
+.presentation.mentions-legales .presentation-text-content a {
+  color: var(--color-white);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.presentation.mentions-legales .presentation-text-content a:hover {
+  color: var(--color-accent);
+}
+
+.presentation.mentions-legales .presentation-text-content strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Bouton de retour dans mentions légales - même style que le bouton Envoyer du formulaire */
+.presentation.mentions-legales .btn-primary {
+  margin: var(--spacing-sm) auto var(--spacing-xl);
+  width: 320px;
+  min-width: 320px;
+  padding: 16px 50px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 50%,
+    var(--color-accent) 100%
+  );
+  background-size: 200% 200%;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(121, 149, 174, 0.3),
+    0 4px 12px rgba(121, 149, 174, 0.2);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+  z-index: 1;
+}
+
+.presentation.mentions-legales .btn-primary:hover {
+  color: var(--color-white) !important;
+}
+
+.presentation.mentions-legales .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.presentation.mentions-legales .btn-primary:hover::before {
+  left: 100%;
+}
+
+.presentation.mentions-legales .btn-primary:hover {
+  color: var(--color-white) !important;
+  text-decoration: none;
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 12px 32px rgba(121, 149, 174, 0.4),
+    0 6px 16px rgba(255, 0, 230, 0.3);
+  background-position: right center;
+}
+
+.presentation.mentions-legales .btn-primary:active {
+  transform: translateY(-2px) scale(1.01);
+}

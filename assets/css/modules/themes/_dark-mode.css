@@ -1,0 +1,151 @@
+/* ============================================
+   MODE SOMBRE
+   ============================================ */
+
+/* Variables pour le mode sombre */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #e8e8f0;
+    --color-text-light: #b8b8c8;
+    --color-bg: #1a1a2e;
+    --color-bg-light: #16213e;
+    --color-bg-gradient: linear-gradient(
+      135deg,
+      #16213e 0%,
+      #1a1a2e 50%,
+      #16213e 100%
+    );
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Navigation */
+  nav {
+    background: rgba(26, 26, 46, 0.95);
+    border-bottom: 1px solid rgba(121, 149, 174, 0.3);
+  }
+
+  /* Logo de navigation - blanc en mode sombre */
+  .nav-logo {
+    color: var(--color-white) !important;
+  }
+
+  .nav-logo:hover {
+    color: var(--color-white) !important;
+  }
+
+  /* Hero section */
+  .hero::after {
+    opacity: 0.7;
+  }
+
+  /* Présentation */
+  .presentation {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+  }
+
+  /* Section femme */
+  .femme {
+    background: linear-gradient(
+      135deg,
+      rgba(22, 33, 62, 0.95) 0%,
+      rgba(26, 26, 46, 0.98) 50%,
+      rgba(22, 33, 62, 0.95) 100%
+    );
+  }
+
+  /* Actualités */
+  .actualites {
+    background: linear-gradient(
+        135deg,
+        rgba(22, 33, 62, 0.95) 0%,
+        rgba(26, 26, 46, 0.98) 50%,
+        rgba(22, 33, 62, 0.95) 100%
+      ),
+      url(/assets/img/decorative/bulles.webp) center/cover;
+  }
+
+  .actualites-content {
+    background: rgba(26, 26, 46, 0.95);
+    border-color: rgba(121, 149, 174, 0.3);
+  }
+
+  /* Contact */
+  .contact {
+    background: linear-gradient(
+      135deg,
+      rgba(22, 33, 62, 0.95) 0%,
+      rgba(26, 26, 46, 0.98) 50%,
+      rgba(22, 33, 62, 0.95) 100%
+    );
+  }
+
+  /* Formulaire */
+  input[type='text'],
+  input[type='email'],
+  textarea {
+    background: rgba(22, 33, 62, 0.9);
+    border-color: rgba(121, 149, 174, 0.3);
+    color: var(--color-text);
+  }
+
+  input[type='text']:focus,
+  input[type='email']:focus,
+  textarea:focus {
+    background: rgba(22, 33, 62, 1);
+    border-color: var(--color-primary);
+  }
+
+  input[type='text']:hover,
+  input[type='email']:hover,
+  textarea:hover {
+    border-color: rgba(121, 149, 174, 0.5);
+  }
+
+  /* Bouton primaire */
+  .btn-primary {
+    background: rgba(232, 232, 240, 0.95);
+    color: var(--color-text);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(
+      135deg,
+      var(--color-primary) 0%,
+      var(--color-accent) 50%,
+      var(--color-secondary) 100%
+    );
+    color: var(--color-white);
+  }
+
+  /* Mobile menu */
+  .mobile-menu-toggle {
+    background: rgba(26, 26, 46, 0.1);
+    border-color: rgba(121, 149, 174, 0.3);
+  }
+
+  .mobile-menu-toggle:hover {
+    background: rgba(26, 26, 46, 0.15);
+    border-color: rgba(121, 149, 174, 0.4);
+  }
+
+  .nav-menu {
+    background: rgba(26, 26, 46, 0.98);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-menu a {
+    color: var(--color-text);
+  }
+
+  .nav-menu a:hover,
+  .nav-menu a:focus {
+    background: rgba(121, 149, 174, 0.15);
+  }
+
+  .nav-menu a.active {
+    background: rgba(121, 149, 174, 0.2);
+  }
+}

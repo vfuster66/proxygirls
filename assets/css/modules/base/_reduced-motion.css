@@ -1,0 +1,100 @@
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .licorne,
+  .scene,
+  .sparkle {
+    display: none;
+  }
+
+  /* Maintenir une présence visuelle même sans animations */
+  .hero::after {
+    /* Garder le fond avec l'image même sans animation */
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  .hero::before {
+    /* Garder les gradients de couleur même sans animation */
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  .ada-description,
+  h1,
+  .hero-subtitle,
+  .fade-in,
+  .fade-in.visible {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero::before,
+  .hero::after,
+  .femme::before,
+  .femme::after,
+  .actualites::before,
+  .actualites::after,
+  .contact::before,
+  .contact::after,
+  .femme-img::before,
+  .femme-img::after {
+    animation: none !important;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn,
+  .femme-img,
+  .actualites-content,
+  .photo-item,
+  nav a,
+  .left-content a,
+  .actualites-content a {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .btn::before,
+  .btn::after,
+  nav a::before,
+  nav a::after,
+  .left-content a::before,
+  .left-content a span::before,
+  .actualites-content a::before,
+  .actualites-content a span::before,
+  .actualites-content::before,
+  .actualites-content::after {
+    display: none !important;
+  }
+
+  .femme-img:hover,
+  .actualites-content:hover,
+  .photo-item:hover,
+  .btn:hover {
+    transform: none !important;
+  }
+
+  .carousel-track {
+    transition: none !important;
+  }
+
+  .carousel-slide {
+    transition: none !important;
+  }
+
+  .carousel-btn:hover {
+    transform: translateY(-50%) !important;
+  }
+}

@@ -1,21 +1,65 @@
 <?php
 
-/**
- * Script de traitement du formulaire de contact
- * ProxyGirl's - contact@proxygirls.fr
- */
-
-// Headers de sécurité
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
+header('X-XSS-Protection: 1; mode=block');
 
-// Autoriser seulement les requêtes POST
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none';");
+
+header('Referrer-Policy: strict-origin-when-cross-origin');
+
+header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
+
+if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
+    header('Strict-Transport-Security: max-age=31536000; includeSubDomains; preload');
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode([
         'success' => false,
         'error' => 'Méthode non autorisée'
+    ]);
+    exit;
+}
+
+// Vérification de l'origine (CSRF protection)
+$allowed_origins = ['https://www.proxygirls.fr', 'https://proxygirls.fr', 'http://localhost', 'http://127.0.0.1'];
+$origin = $_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '';
+
+$origin_valid = false;
+if (!empty($origin)) {
+    foreach ($allowed_origins as $allowed) {
+        if (strpos($origin, $allowed) === 0) {
+            $origin_valid = true;
+            break;
+        }
+    }
+}
+
+// Si l'origine n'est pas valide, vérifier le Referer
+if (!$origin_valid && !empty($_SERVER['HTTP_REFERER'])) {
+    $referer = parse_url($_SERVER['HTTP_REFERER'], PHP_URL_HOST);
+    foreach ($allowed_origins as $allowed) {
+        $allowed_host = parse_url($allowed, PHP_URL_HOST) ?? $allowed;
+        if ($referer === $allowed_host || strpos($referer, $allowed_host) !== false) {
+            $origin_valid = true;
+            break;
+        }
+    }
+}
+
+// En développement local, autoriser sans vérification stricte
+if (!$origin_valid && (strpos($_SERVER['HTTP_HOST'] ?? '', 'localhost') !== false || strpos($_SERVER['HTTP_HOST'] ?? '', '127.0.0.1') !== false)) {
+    $origin_valid = true;
+}
+
+if (!$origin_valid) {
+    http_response_code(403);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Origine non autorisée'
     ]);
     exit;
 }
@@ -104,7 +148,55 @@ if (strlen($message) > 5000) {
     $errors['message'] = 'Le message est trop long (maximum 5000 caractères).';
 }
 
-session_start();
+// Configuration de la session avec sécurité renforcée
+if (session_status() === PHP_SESSION_NONE) {
+    // Configuration des cookies de session
+    ini_set('session.cookie_httponly', '1');
+    ini_set('session.cookie_samesite', 'Lax');
+
+    // Utiliser Secure uniquement en HTTPS
+    if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') {
+        ini_set('session.cookie_secure', '1');
+    }
+
+    // Protection contre la fixation de session
+    ini_set('session.use_strict_mode', '1');
+
+    session_start();
+
+    // Régénérer l'ID de session périodiquement pour plus de sécurité
+    if (!isset($_SESSION['created'])) {
+        $_SESSION['created'] = time();
+    } else if (time() - $_SESSION['created'] > 1800) {
+        // Régénérer toutes les 30 minutes
+        session_regenerate_id(true);
+        $_SESSION['created'] = time();
+    }
+}
+
+// Générer un token CSRF si non présent
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// Vérifier le token CSRF
+$csrf_token = $_POST['csrf_token'] ?? '';
+if (empty($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
+    // Logger la tentative de CSRF
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    error_log(sprintf(
+        '[SECURITY] Tentative CSRF bloquée - IP: %s - Time: %s',
+        $ip,
+        date('Y-m-d H:i:s')
+    ));
+
+    http_response_code(403);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Token de sécurité invalide. Veuillez recharger la page et réessayer.'
+    ]);
+    exit;
+}
 
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 $ipKey = 'submission_' . md5($ip);
@@ -179,8 +271,38 @@ if ($mail_sent) {
         'message' => 'Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.'
     ]);
 } else {
-    // Logger l'erreur (en production, utiliser un vrai système de logs)
-    error_log('Erreur envoi email formulaire contact : ' . error_get_last()['message']);
+    // Logger l'erreur avec plus de détails
+    $error_details = error_get_last();
+    $log_message = sprintf(
+        '[CONTACT_FORM_ERROR] Erreur envoi email - IP: %s - Email: %s - Time: %s - Error: %s',
+        $ip,
+        $safeEmail ?? 'unknown',
+        date('Y-m-d H:i:s'),
+        $error_details['message'] ?? 'Unknown error'
+    );
+    error_log($log_message);
+
+    // Optionnel : écrire dans un fichier de log dédié si possible
+    // IMPORTANT: En production, déplacer le dossier logs hors de la racine web
+    // Exemple: /var/log/proxygirls/contact_errors.log
+    $log_file = __DIR__ . '/logs/contact_errors.log';
+    $log_dir = __DIR__ . '/logs';
+
+    // Créer le dossier avec permissions restrictives
+    if (!is_dir($log_dir)) {
+        @mkdir($log_dir, 0700, true); // 0700 = rwx------ (propriétaire uniquement)
+    }
+
+    // Écrire le log si le dossier existe et est accessible
+    if (is_dir($log_dir) && is_writable($log_dir)) {
+        // S'assurer que le fichier a les bonnes permissions
+        if (file_exists($log_file)) {
+            @chmod($log_file, 0600); // 0600 = rw------- (propriétaire uniquement)
+        }
+        @file_put_contents($log_file, $log_message . PHP_EOL, FILE_APPEND | LOCK_EX);
+        // Réappliquer les permissions après écriture
+        @chmod($log_file, 0600);
+    }
 
     http_response_code(500);
     echo json_encode([
