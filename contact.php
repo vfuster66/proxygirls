@@ -240,22 +240,158 @@ if ($safeEmail === false) {
 
 $subject = $subject_prefix . ' - ' . $safeFirstname . ' ' . $safeName;
 
-$email_body = "Nouveau message depuis le formulaire de contact du site ProxyGirl's\n\n";
-$email_body .= "---\n";
-$email_body .= "Nom : " . $safeName . "\n";
-$email_body .= "Prénom : " . $safeFirstname . "\n";
-$email_body .= "Email : " . $safeEmail . "\n";
-$email_body .= "---\n\n";
-$email_body .= "Message :\n\n";
-$email_body .= $message . "\n";
-$email_body .= "---\n\n";
-$email_body .= "Date : " . date('d/m/Y à H:i:s') . "\n";
-$email_body .= "IP : " . $ip . "\n";
+// Version texte brut (fallback)
+$email_body_text = "Nouveau message depuis le formulaire de contact du site ProxyGirl's\n\n";
+$email_body_text .= "---\n";
+$email_body_text .= "Nom : " . $safeName . "\n";
+$email_body_text .= "Prénom : " . $safeFirstname . "\n";
+$email_body_text .= "Email : " . $safeEmail . "\n";
+$email_body_text .= "---\n\n";
+$email_body_text .= "Message :\n\n";
+$email_body_text .= $message . "\n";
+$email_body_text .= "---\n\n";
+$email_body_text .= "Date : " . date('d/m/Y à H:i:s') . "\n";
+$email_body_text .= "IP : " . $ip . "\n";
+
+// Version HTML avec design professionnel
+$message_html = nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
+$date_formatted = date('d/m/Y à H:i:s');
+
+$email_body_html = '<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau message de contact</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif; background-color: #f5f7fa; line-height: 1.6;">
+    <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #f5f7fa; padding: 20px 0;">
+        <tr>
+            <td align="center" style="padding: 20px 0;">
+                <table role="presentation" style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(121, 149, 174, 0.15); overflow: hidden;">
+                    <!-- En-tête avec gradient -->
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #7995ae 0%, #9dc5de 50%, #ff00e6 100%); padding: 40px 30px; text-align: center;">
+                            <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
+                                ProxyGirl\'s
+                            </h1>
+                            <p style="margin: 10px 0 0 0; color: #ffffff; font-size: 16px; opacity: 0.95;">
+                                Nouveau message de contact
+                            </p>
+                        </td>
+                    </tr>
+                    
+                    <!-- Contenu principal -->
+                    <tr>
+                        <td style="padding: 40px 30px;">
+                            <p style="margin: 0 0 20px 0; color: #232e54; font-size: 16px;">
+                                Vous avez reçu un nouveau message depuis le formulaire de contact du site ProxyGirl\'s.
+                            </p>
+                            
+                            <!-- Informations du contact -->
+                            <div style="background-color: #f8f9fa; border-left: 4px solid #7995ae; padding: 20px; border-radius: 8px; margin: 30px 0;">
+                                <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 8px 0; color: #514b69; font-size: 14px; font-weight: 600; width: 100px;">
+                                            Nom :
+                                        </td>
+                                        <td style="padding: 8px 0; color: #232e54; font-size: 14px;">
+                                            ' . htmlspecialchars($safeName, ENT_QUOTES, 'UTF-8') . '
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px 0; color: #514b69; font-size: 14px; font-weight: 600;">
+                                            Prénom :
+                                        </td>
+                                        <td style="padding: 8px 0; color: #232e54; font-size: 14px;">
+                                            ' . htmlspecialchars($safeFirstname, ENT_QUOTES, 'UTF-8') . '
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px 0; color: #514b69; font-size: 14px; font-weight: 600;">
+                                            Email :
+                                        </td>
+                                        <td style="padding: 8px 0;">
+                                            <a href="mailto:' . htmlspecialchars($safeEmail, ENT_QUOTES, 'UTF-8') . '" style="color: #7995ae; text-decoration: none; font-size: 14px;">
+                                                ' . htmlspecialchars($safeEmail, ENT_QUOTES, 'UTF-8') . '
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            
+                            <!-- Message -->
+                            <div style="margin: 30px 0;">
+                                <h2 style="margin: 0 0 15px 0; color: #232e54; font-size: 20px; font-weight: 600; border-bottom: 2px solid #7995ae; padding-bottom: 10px;">
+                                    Message
+                                </h2>
+                                <div style="background-color: #ffffff; border: 1px solid #e8ecf1; border-radius: 8px; padding: 20px; color: #232e54; font-size: 15px; line-height: 1.8;">
+                                    ' . $message_html . '
+                                </div>
+                            </div>
+                            
+                            <!-- Informations techniques -->
+                            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e8ecf1;">
+                                <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="padding: 5px 0; color: #514b69; font-size: 12px;">
+                                            <strong>Date :</strong> ' . htmlspecialchars($date_formatted, ENT_QUOTES, 'UTF-8') . '
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 5px 0; color: #514b69; font-size: 12px;">
+                                            <strong>IP :</strong> ' . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . '
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            
+                            <!-- Bouton de réponse -->
+                            <div style="margin-top: 30px; text-align: center;">
+                                <a href="mailto:' . htmlspecialchars($safeEmail, ENT_QUOTES, 'UTF-8') . '?subject=Re: ' . rawurlencode($subject) . '" style="display: inline-block; background: linear-gradient(135deg, #7995ae 0%, #9dc5de 50%, #ff00e6 100%); color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px rgba(121, 149, 174, 0.3);">
+                                    Répondre à ' . htmlspecialchars($safeFirstname, ENT_QUOTES, 'UTF-8') . '
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Pied de page -->
+                    <tr>
+                        <td style="background-color: #232e54; padding: 25px 30px; text-align: center;">
+                            <p style="margin: 0; color: #ffffff; font-size: 13px; opacity: 0.9;">
+                                Ce message a été envoyé depuis le formulaire de contact de <strong>ProxyGirl\'s</strong>
+                            </p>
+                            <p style="margin: 10px 0 0 0; color: #ffffff; font-size: 12px; opacity: 0.7;">
+                                <a href="https://www.proxygirls.fr" style="color: #9dc5de; text-decoration: none;">www.proxygirls.fr</a>
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>';
+
+// Créer un boundary unique pour le multipart
+$boundary = md5(time());
+
+// Corps de l'email en multipart/alternative
+$email_body = "--" . $boundary . "\r\n";
+$email_body .= "Content-Type: text/plain; charset=UTF-8\r\n";
+$email_body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+$email_body .= $email_body_text . "\r\n\r\n";
+$email_body .= "--" . $boundary . "\r\n";
+$email_body .= "Content-Type: text/html; charset=UTF-8\r\n";
+$email_body .= "Content-Transfer-Encoding: 8bit\r\n\r\n";
+$email_body .= $email_body_html . "\r\n\r\n";
+$email_body .= "--" . $boundary . "--";
 
 $headers = "From: " . $from . "\r\n";
 $headers .= "Reply-To: " . $safeEmail . "\r\n";
 $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
-$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+$headers .= "MIME-Version: 1.0\r\n";
+$headers .= "Content-Type: multipart/alternative; boundary=\"" . $boundary . "\"\r\n";
 $headers .= "Content-Transfer-Encoding: 8bit\r\n";
 
 // Envoi de l'email
