@@ -10,7 +10,7 @@
 
   .presentation-main {
     grid-template-columns: 1fr;
-    gap: var(--spacing-xl);
+    gap: var(--spacing-lg);
     padding: 0 var(--spacing-md) var(--spacing-lg) var(--spacing-md);
     margin: 0 auto;
   }
@@ -88,7 +88,25 @@
 
   .carousel-indicators {
     margin-top: var(--spacing-md);
-    gap: 8px;
+    gap: 4px;
+    max-width: 100%;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    flex-wrap: nowrap;
+    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .carousel-indicator {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    flex-shrink: 0;
+  }
+
+  .carousel-indicator[aria-selected='true'] {
+    width: 20px;
+    min-width: 20px;
   }
 
   .contact {
@@ -418,6 +436,8 @@
     width: 40px;
     height: 40px;
     font-size: 1.5rem;
+    top: 25%;
+    transform: translateY(-50%);
   }
 
   .carousel-btn-prev {
@@ -483,7 +503,25 @@
 
   .carousel-indicators {
     margin-top: var(--spacing-md);
-    gap: 8px;
+    gap: 4px;
+    max-width: 100%;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    flex-wrap: nowrap;
+    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .carousel-indicator {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    flex-shrink: 0;
+  }
+
+  .carousel-indicator[aria-selected='true'] {
+    width: 20px;
+    min-width: 20px;
   }
 
   .nav-logo {
@@ -526,6 +564,25 @@
   .form-grid {
     padding: 0 var(--spacing-md);
     box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .form-grid input[type='text'],
+  .form-grid input[type='email'],
+  .form-grid textarea {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  input[type='submit'] {
+    font-size: 1.1rem;
+    padding: 14px 40px;
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
   }
 
   .femme-content p,
@@ -617,6 +674,23 @@
   input[type='submit'] {
     font-size: 1.15rem;
     padding: 16px 50px;
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+
+  .form-grid {
+    max-width: 100%;
+  }
+
+  .form-grid input[type='text'],
+  .form-grid input[type='email'],
+  .form-grid textarea {
+    max-width: 100%;
+    width: 100%;
   }
 
   footer {
@@ -830,8 +904,30 @@
     grid-template-columns: 1fr;
     padding: 0 var(--spacing-md);
     margin: 0 auto;
-    gap: var(--spacing-lg);
+    gap: var(--spacing-sm);
     max-width: 100%;
+  }
+
+  .presentation-header {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .presentation-intro {
+    margin-bottom: var(--spacing-xs);
+    padding: 0 var(--spacing-sm);
+  }
+
+  .presentation-text-content {
+    padding: var(--spacing-xs) 0;
+  }
+
+  .presentation-text-content:last-child {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .presentation-gallery {
+    margin-top: var(--spacing-xs);
+    padding-top: var(--spacing-xs);
   }
 
   .presentation-text-content {
@@ -879,6 +975,25 @@
   .form-grid {
     padding: 0 var(--spacing-md);
     box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .form-grid input[type='text'],
+  .form-grid input[type='email'],
+  .form-grid textarea {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  input[type='submit'] {
+    font-size: 1rem;
+    padding: 12px 35px;
+    width: 180px;
+    min-width: 180px;
+    max-width: 180px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
   }
 
   .actualites-content p {
@@ -919,6 +1034,8 @@
     width: 36px;
     height: 36px;
     font-size: 1.25rem;
+    top: 25%;
+    transform: translateY(-50%);
   }
 
   .carousel-btn-prev {
@@ -984,12 +1101,21 @@
 
   .carousel-indicators {
     margin-top: var(--spacing-sm);
-    gap: 6px;
+    gap: 5px;
+    max-width: 100%;
+    padding: var(--spacing-sm) var(--spacing-sm);
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .carousel-indicator {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+  }
+
+  .carousel-indicator[aria-selected='true'] {
+    width: 20px;
   }
 
   .femme-section-title {

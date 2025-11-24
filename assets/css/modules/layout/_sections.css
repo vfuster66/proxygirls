@@ -80,6 +80,8 @@
   align-items: flex-start;
   padding: var(--spacing-sm) var(--spacing-xl) var(--spacing-xl);
   margin-top: calc(-1 * var(--spacing-lg));
+  /* Prévenir le CLS en réservant l'espace */
+  contain: layout;
 }
 
 .photo-item {

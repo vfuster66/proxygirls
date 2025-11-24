@@ -299,7 +299,7 @@ export function initCarousel() {
                 } else {
                     nextSlide();
                 }
-            }, 8000); // Change toutes les 8 secondes
+            }, 12000); // Change toutes les 12 secondes
         }
 
         function stopAutoplay() {

@@ -162,8 +162,8 @@ textarea {
 
 input[type='submit'] {
   margin: var(--spacing-sm) auto var(--spacing-xl);
-  width: 320px;
-  min-width: 320px;
+  width: 240px;
+  min-width: 240px;
   padding: 16px 50px;
   background: linear-gradient(
     135deg,
