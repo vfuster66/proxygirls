@@ -3,14 +3,16 @@ node_modules/
 
 # Fichiers de build et production
 dist/
+
+# Fichiers minifiés : ignorés, sauf les 5 fichiers construits par « npm run build »
+# qui sont versionnés (le site est déployé tel quel, sans étape de build sur le serveur)
 **/*.min.js
 **/*.min.css
-
-# Fichiers minifiés générés (conservés dans assets/ pour le dev local)
-# Patterns spécifiques pour assets/
-assets/css/*.min.css
-assets/js/*.min.js
-assets/js/modules/*.min.js
+!assets/css/style.min.css
+!assets/css/home.min.css
+!assets/css/critical.min.css
+!assets/js/home.min.js
+!assets/js/main.min.js
 
 # Logs
 logs/

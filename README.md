@@ -63,11 +63,14 @@ npm run build
 
 Le script de build effectue :
 
-- ✅ Bundling et minification du CSS avec PurgeCSS
-- ✅ Minification du CSS critique
-- ✅ Minification du JavaScript
-- ✅ Copie des assets (images, polices)
-- ✅ Copie des fichiers minifiés dans `assets/` pour le développement
+- ✅ Bundling, purge (PurgeCSS) et minification du CSS des portraits et des mentions légales (`style.min.css`)
+- ✅ Bundling et minification du CSS de l'accueil, en un seul fichier (`home.min.css`)
+- ✅ Minification du CSS critique (`critical.min.css`)
+- ✅ Bundling et minification du JavaScript avec esbuild (`home.min.js` pour l'accueil, `main.min.js` pour les autres pages)
+
+Les 5 fichiers construits (`assets/css/style.min.css`, `home.min.css`, `critical.min.css` et `assets/js/home.min.js`, `main.min.js`) **sont versionnés** : les pages HTML pointent dessus et le site est déployé tel quel.
+
+> **Règle : toujours lancer `npm run build` avant de commiter une modification de CSS ou de JavaScript.** Sinon les fichiers construits ne correspondent plus aux sources et le site en ligne n'affiche pas la modification.
 
 ## 🧪 Tester le site en local
 
