@@ -4,12 +4,14 @@
     "description": "Site web ProxyGirl's",
     "scripts": {
         "build": "./build.sh",
-        "postinstall": "echo 'Dépendances installées'"
+        "postinstall": "echo 'Dépendances installées'",
+        "validate": "html-validate index.html 'legal/*.html' 'articles/*.html'"
     },
     "devDependencies": {
         "@fullhuman/postcss-purgecss": "^6.0.0",
         "autoprefixer": "^10.4.22",
         "cssnano": "^7.0.5",
+        "html-validate": "^10.17.0",
         "postcss": "^8.4.35",
         "postcss-cli": "^11.0.0",
         "postcss-import": "^16.1.0"

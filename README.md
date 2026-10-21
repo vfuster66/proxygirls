@@ -87,6 +87,15 @@ Puis ouvrir http://localhost:8000.
 1. **Écrire un message d'au moins 10 caractères** : en dessous, le formulaire affiche l'erreur « Le message doit contenir au moins 10 caractères. » (le serveur refuse aussi le message avec une erreur 400).
 2. **Attendre 30 secondes entre deux envois réussis** : le serveur refuse un second envoi trop rapproché (erreur 429).
 
+**Valider le HTML** (accueil, mentions légales et portraits, avec [html-validate](https://html-validate.org), configuré dans `.htmlvalidate.json`) :
+
+```bash
+npm install --legacy-peer-deps   # une seule fois
+npm run validate
+```
+
+Seule l'alerte `no-inline-style` des mentions légales est attendue (voir l'action 2.5 du `PLAN.md`).
+
 ## 🎨 Technologies utilisées
 
 ### Frontend
