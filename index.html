@@ -47,386 +47,6 @@
     <link rel="icon" type="image/webp" href="./assets/img/icons/logo.webp" />
     <link rel="apple-touch-icon" href="./assets/img/icons/logo.webp" />
 
-    <style>
-      @keyframes fadeIn {
-        0% {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      @keyframes float {
-        0%,
-        to {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-      :root {
-        --color-primary: #7995ae;
-        --color-primary-light: #9dc5de;
-        --color-primary-dark: #5a7a95;
-        --color-secondary: #9dc5de;
-        --color-accent: #ff00e6;
-        --color-accent-light: #ff4df0;
-        --color-text: #232e54;
-        --color-text-light: #514b69;
-        --color-bg: #ffffff;
-        --color-bg-light: #f8f9fa;
-        --color-bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
-        --color-white: whitesmoke;
-        --color-gold: #ffd700;
-        --nav-height: 100px;
-        --font-primary: 'Anaktoria', -apple-system, BlinkMacSystemFont,
-          'Segoe UI', sans-serif;
-        --font-display: 'Amsterdam', -apple-system, BlinkMacSystemFont,
-          'Segoe UI', sans-serif;
-        --spacing-sm: 1rem;
-        --spacing-md: 2rem;
-        --spacing-lg: 4rem;
-        --border-radius: 16px;
-        --border-radius-sm: 8px;
-        --border-radius-full: 9999px;
-      }
-      *,
-      nav {
-        padding: 0;
-      }
-      *,
-      body {
-        margin: 0;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        padding: 0;
-        font-family: var(--font-primary);
-        background: var(--color-bg-gradient);
-        overflow-x: hidden;
-        line-height: 1.7;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-      nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(30px) saturate(200%);
-        -webkit-backdrop-filter: blur(30px) saturate(200%);
-        width: 100%;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        border-bottom: 1px solid rgba(121, 149, 174, 0.2);
-        z-index: 1000;
-        transform: translateY(0);
-        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-          opacity 0.3s ease;
-        opacity: 1;
-      }
-      nav.hidden {
-        transform: translateY(-100%);
-        opacity: 0;
-        pointer-events: none;
-      }
-      .nav-container {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 0 var(--spacing-lg);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        height: 80px;
-      }
-      .nav-logo {
-        color: var(--color-text) !important;
-      }
-      body,
-      nav a {
-        color: var(--color-text);
-      }
-      .nav-logo,
-      nav a {
-        text-decoration: none;
-      }
-      .nav-logo {
-        font-family: var(--font-display);
-        font-size: 2rem;
-        font-weight: 700;
-        letter-spacing: 2px;
-      }
-      .nav-menu {
-        display: flex;
-        list-style: none;
-        gap: 8px;
-        margin: 0;
-        padding: 0;
-      }
-      nav a {
-        padding: 12px 24px;
-        border-radius: var(--border-radius);
-        font-size: 1.1rem;
-        font-weight: 500;
-      }
-      .hero {
-        position: relative;
-        margin-top: 0;
-        height: 100vh;
-        min-height: 100vh;
-        padding: calc(var(--nav-height) + var(--spacing-md)) var(--spacing-md)
-          var(--spacing-md);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        contain: layout style paint;
-        content-visibility: auto;
-        --parallax-translate: 0px;
-        --parallax-opacity: 1;
-      }
-      .hero::after,
-      .hero::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        pointer-events: none;
-      }
-      .hero::after {
-        background: linear-gradient(
-            135deg,
-            rgba(35, 46, 84, 0.85) 0,
-            rgba(81, 75, 105, 0.9) 50%,
-            rgba(35, 46, 84, 0.85) 100%
-          ),
-          url(/assets/img/decorative/bg2.webp) center/cover;
-        background-size: cover;
-        background-position: center;
-        z-index: 0;
-        image-rendering: -webkit-optimize-contrast;
-        image-rendering: crisp-edges;
-      }
-      .hero::before {
-        background: radial-gradient(
-            circle at 20% 30%,
-            rgba(255, 0, 230, 0.15) 0,
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 80% 70%,
-            rgba(157, 197, 222, 0.2) 0,
-            transparent 50%
-          ),
-          radial-gradient(
-            circle at 50% 50%,
-            rgba(121, 149, 174, 0.1) 0,
-            transparent 70%
-          );
-        animation: float 6s ease-in-out infinite;
-        z-index: 1;
-      }
-      .hero-content,
-      .hero-subtitle,
-      h1 {
-        text-align: center;
-        position: relative;
-      }
-      .hero-content {
-        z-index: 2;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
-        height: 100%;
-        min-height: 100%;
-      }
-      .hero-content h1,
-      .hero-content h2 {
-        margin-bottom: var(--spacing-lg);
-      }
-      .hero-subtitle,
-      h1 {
-        color: var(--color-white);
-        z-index: 1;
-      }
-      h1 {
-        font-family: var(--font-display);
-        font-size: clamp(3rem, 8vw, 6rem);
-        margin: 0;
-        text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-        animation: fadeIn 0.8s ease;
-        letter-spacing: 2px;
-        font-weight: 700;
-        line-height: 1.1;
-      }
-      .hero-subtitle {
-        font-size: clamp(1rem, 2.5vw, 1.8rem);
-        margin: 0 0 var(--spacing-lg) 0;
-        text-transform: uppercase;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        animation: fadeIn 1s ease;
-        font-weight: 300;
-        letter-spacing: 4px;
-        opacity: 0.95;
-      }
-      .hero-cta {
-        display: flex;
-        gap: var(--spacing-md);
-        justify-content: center;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-      .hero-cta .btn,
-      .skip-link {
-        text-decoration: none;
-        font-weight: 600;
-      }
-      .hero-cta .btn,
-      .hero-cta .btn-primary,
-      .hero-cta .btn-secondary {
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        position: relative;
-        overflow: hidden;
-        letter-spacing: 0.5px;
-      }
-      .hero-cta .btn {
-        min-width: 240px;
-        width: auto;
-        padding: 18px 40px;
-        text-align: center;
-        font-size: 1.1rem;
-        border-radius: var(--border-radius-full);
-        box-shadow: var(--shadow-md);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid transparent;
-      }
-      .hero-cta .btn-primary,
-      .hero-cta .btn-secondary {
-        width: 320px;
-        min-width: 320px;
-        padding: 16px 50px;
-        background: linear-gradient(
-          135deg,
-          var(--color-primary) 0%,
-          var(--color-secondary) 50%,
-          var(--color-accent) 100%
-        );
-        background-size: 200% 200%;
-        color: var(--color-white);
-        font-size: 1.2rem;
-        border: 2px solid rgba(255, 255, 255, 0.3);
-        border-radius: var(--border-radius-lg);
-        cursor: pointer;
-        font-family: var(--font-primary);
-        font-weight: 700;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4),
-          0 6px 20px rgba(121, 149, 174, 0.5), 0 0 30px rgba(255, 0, 230, 0.3);
-        z-index: 1;
-      }
-      .hero-cta .btn-primary::before,
-      .hero-cta .btn-secondary::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.3),
-          transparent
-        );
-        transition: left 0.6s ease;
-        z-index: -1;
-      }
-      .hero-cta .btn-primary:hover::before,
-      .hero-cta .btn-secondary:hover::before {
-        left: 100%;
-      }
-      .hero-cta .btn-primary:hover {
-        transform: translateY(-5px) scale(1.03);
-        border-color: rgba(255, 255, 255, 0.6);
-        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5),
-          0 8px 24px rgba(121, 149, 174, 0.6), 0 0 40px rgba(255, 0, 230, 0.5);
-        background-position: right center;
-      }
-      .hero-cta .btn-primary:active {
-        transform: translateY(-2px) scale(1.01);
-      }
-      .hero-cta .btn-secondary:hover {
-        transform: translateY(-5px) scale(1.03);
-        border-color: rgba(255, 255, 255, 0.6);
-        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5),
-          0 8px 24px rgba(121, 149, 174, 0.6), 0 0 40px rgba(255, 0, 230, 0.5);
-        background-position: right center;
-      }
-      .hero-cta .btn-secondary:active {
-        transform: translateY(-2px) scale(1.01);
-      }
-      .skip-link {
-        position: absolute;
-        top: -100px;
-        left: 0;
-        background: var(--color-primary);
-        color: var(--color-white);
-        padding: 15px 20px;
-        z-index: 10000;
-        border-radius: 0 0 var(--border-radius-sm) 0;
-      }
-      .skip-link:focus {
-        top: 0;
-        outline: 3px solid var(--color-gold);
-        outline-offset: 2px;
-      }
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border-width: 0;
-      }
-      :focus-visible {
-        outline: 4px solid var(--color-primary);
-        outline-offset: 3px;
-        border-radius: var(--border-radius-sm);
-      }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 4px solid var(--color-gold);
-        outline-offset: 4px;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        ::after,
-        ::before {
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-          scroll-behavior: auto !important;
-        }
-      }
-    </style>
     <link
       rel="preload"
       href="./assets/fonts/AmsterdamThree.woff"
@@ -441,353 +61,218 @@
       type="font/woff"
       crossorigin="anonymous"
     />
-    <link
-      rel="stylesheet"
-      href="./assets/css/style.min.css"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript><link rel="stylesheet" href="./assets/css/style.css" /></noscript>
+    <link rel="stylesheet" href="./assets/css/home.css" />
   </head>
   <body>
-    <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+<a class="skip" href="#main-content">Passer au contenu principal</a>
 
-    <header>
-      <nav aria-label="Navigation principale">
-        <div class="nav-container">
-          <a href="/" class="nav-logo">ProxyGirl's</a>
-          <button
-            class="mobile-menu-toggle"
-            aria-label="Ouvrir le menu"
-            aria-expanded="false"
-            aria-controls="nav-menu"
-          >
-            <span class="sr-only">Menu</span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-          <ul class="nav-menu" id="nav-menu">
-            <li>
-              <a href="#presentation" aria-current="false">Qui sommes-nous ?</a>
-            </li>
-            <li><a href="#femme" aria-current="false">La femme du mois</a></li>
-            <li><a href="#actualites" aria-current="false">Actualités</a></li>
-            <li><a href="#contact" aria-current="false">Nous contacter</a></li>
-          </ul>
+<header class="entete">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ProxyGirl’s, accueil">
+      <img src="assets/img/icons/licorne.webp" alt="" width="54" height="54">
+      <span>ProxyGirl’s</span>
+    </a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#presentation">Qui sommes-nous ?</a></li>
+        <li><a href="#femme">La femme du mois</a></li>
+        <li><a href="#actualites">Actualités</a></li>
+        <li><a href="#soutenir">Adhérer / Donner</a></li>
+        <li><a class="btn btn-ciel" href="#contact">Nous rejoindre</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <section class="hero" aria-labelledby="hero-titre">
+    <div class="wrap">
+      <div>
+        <span class="badge">Association · 42 Perpignan</span>
+        <h1 id="hero-titre">
+          <span class="ligne">Le numérique,</span>
+          <span class="surligne">accessible à toutes.</span>
+        </h1>
+        <p class="chapo">Tu te demandes si la tech est faite pour toi ? Elle l’est. On s’entraide, on visite des entreprises, on se rencontre entre écoles, et on avance ensemble.</p>
+        <div class="actions">
+          <a class="btn btn-ciel" href="#contact">Rejoindre la communauté</a>
+          <a class="btn btn-blanc" href="#presentation">Découvrir nos actions</a>
         </div>
-      </nav>
-    </header>
+      </div>
 
-    <main id="main-content" role="main">
-      <section class="hero" aria-label="Section d'accueil">
-        <div class="hero-content">
-          <h1>ProxyGirl's</h1>
-          <p class="hero-subtitle">Le numérique accessible à toutes</p>
-          <div class="hero-cta">
-            <a href="#presentation" class="btn btn-primary"
-              >Découvrir nos actions</a
-            >
-            <a href="#contact" class="btn btn-secondary"
-              >Rejoindre la communauté</a
-            >
+      <div class="scene">
+        <div class="terminal" role="img" aria-label="Terminal : whoami, une femme qui a toute sa place dans la tech. Lancement de ProxyGirl’s : bienvenue dans la communauté.">
+          <div class="barre" aria-hidden="true"><i></i><i></i><i></i><span>~/42-perpignan</span></div>
+          <pre id="term" aria-hidden="true"></pre>
+        </div>
+        <figure class="polaroid" aria-hidden="true">
+          <img src="assets/img/events/barcelone1.webp" alt="">
+          <figcaption>Barcelone</figcaption>
+        </figure>
+        <div class="sticker st-power" aria-hidden="true">Girl<br>power !</div>
+        <img class="licorne-grande" src="assets/img/icons/licorne.webp" alt="" width="350" height="256" loading="eager" fetchpriority="high" decoding="async" aria-hidden="true">
+        <div class="sticker st-42" aria-hidden="true">git push --force 💪</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bandeau" aria-hidden="true">
+    <div class="piste">
+      <ul><li>Code</li><li>Entraide</li><li>Reconversion</li><li>Girl power</li><li>Ose la tech</li><li>Perpignan</li></ul>
+      <ul><li>Code</li><li>Entraide</li><li>Reconversion</li><li>Girl power</li><li>Ose la tech</li><li>Perpignan</li></ul>
+    </div>
+  </div>
+
+  <section id="presentation" aria-labelledby="qui-titre">
+    <div class="wrap">
+      <div class="entete-section">
+        <span class="prompt"><b>$</b> cat qui-sommes-nous.md</span>
+        <h2 class="titre-section" id="qui-titre">Qui sommes-nous ?</h2>
+      </div>
+
+      <div class="histoire">
+        <div>
+          <p class="grand">Deux femmes en reconversion à l’école 42 Perpignan, un constat : trop peu de femmes dans le numérique. Alors on a décidé de changer ça.</p>
+        </div>
+        <div class="mission">
+          <h3>Notre mission</h3>
+          <p>Promouvoir les métiers du numérique auprès des femmes et soutenir les étudiantes, grâce à un réseau de partage et d’entraide dans une filière encore trop peu féminisée.</p>
+        </div>
+      </div>
+
+      <h3 class="sr-only">Nos actions</h3>
+      <ul class="cartes">
+        <li class="carte">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6 1.5 0 2.9.6 4 1.5A6 6 0 0 1 22 20"/></svg></div>
+          <h3>Rencontres inter-écoles</h3>
+          <p>On crée des ponts entre étudiantes de différentes écoles du numérique.</p>
+        </li>
+        <li class="carte">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg></div>
+          <h3>Visites d’entreprises</h3>
+          <p>On pousse les portes des entreprises pour rencontrer celles qui y travaillent.</p>
+        </li>
+        <li class="carte">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg></div>
+          <h3>Soutien aux étudiantes</h3>
+          <p>Un cadre bienveillant et solidaire pour ne jamais coder seule à 42 Perpignan.</p>
+        </li>
+      </ul>
+
+      <div class="bientot">
+        <span class="etiquette">en cours de dev…</span>
+        <p><strong>Des ateliers ouverts à toutes les femmes</strong> pour découvrir les métiers du numérique et donner envie d’y construire sa carrière.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="galerie" aria-label="Nos événements en images">
+    <div class="wrap mur">
+      <figure><img loading="lazy" src="assets/img/events/barcelone.webp" alt="Événement ProxyGirl’s à Barcelone"><figcaption>Barcelone</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/events/francebleu1.webp" alt="Interview de ProxyGirl’s sur France Bleu"><figcaption>Sur France Bleu</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/events/barcelone2.webp" alt="Échange entre membres de ProxyGirl’s"><figcaption>Entre nous</figcaption></figure>
+      <figure><img loading="lazy" src="assets/img/misc/ImageExemple.webp" alt="Groupe de femmes en formation"><figcaption>En formation</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="femme" id="femme" aria-labelledby="femme-titre">
+    <div class="wrap">
+      <div class="entete-section">
+        <span class="prompt"><b>$</b> ./femme-du-mois --inspire</span>
+        <h2 class="titre-section" id="femme-titre">La femme du mois</h2>
+        <p class="intro">Chaque mois, le parcours d’une femme qui a trouvé sa place dans le numérique. La preuve qu’il n’y a pas un seul chemin.</p>
+      </div>
+      <!-- À mettre à jour chaque mois avec le portrait du mois (en attendant le passage aux fichiers de données, lot 3) -->
+      <article class="profil" aria-live="polite">
+        <img class="profil-licorne" src="assets/img/icons/licorne.webp" alt="" width="90" height="66" loading="lazy" aria-hidden="true">
+        <div class="profil-photo"><img id="fdm-img" src="./assets/img/articles/barbara.webp" alt="Portrait de Barbara Liskov, pionnière de la programmation orientée objet" width="600" height="600"></div>
+        <div>
+          <span class="mois" id="fdm-mois">Femme du mois · octobre 2026</span>
+          <h3 id="fdm-nom">Barbara Liskov</h3>
+          <p class="description" id="fdm-texte">Pionnière de la programmation orientée objet. Elle a introduit le Liskov Substitution Principle, fondement de l'ingénierie logicielle moderne, et est lauréate du prix Turing.</p>
+          <a class="lire" id="fdm-lien" href="articles/barbara-liskov.html">En savoir plus sur Barbara Liskov <span aria-hidden="true">→</span></a>
+          <div class="profil-nav">
+            <button class="rond" id="fdm-prec" type="button" aria-label="Portrait précédent"><span aria-hidden="true">‹</span></button>
+            <button class="rond" id="fdm-suiv" type="button" aria-label="Portrait suivant"><span aria-hidden="true">›</span></button>
+            <span class="compteur" id="fdm-compteur">1/12</span>
           </div>
         </div>
-        <div class="scene" aria-hidden="true">
-          <img
-            src="./assets/img/icons/licorne.webp"
-            alt=""
-            class="licorne"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            width="100"
-            height="100"
-            aria-hidden="true"
-            style="max-width: 100px; height: auto"
-          />
-          <div class="trail"></div>
-        </div>
-      </section>
-      <section
-        class="presentation"
-        id="presentation"
-        aria-labelledby="presentation-title"
-      >
-        <div class="presentation-header">
-          <h2 id="presentation-title">Qui sommes-nous ?</h2>
-          <p class="presentation-intro">
-            ProxyGirl's est une association fondée par deux femmes en
-            reconversion professionnelle à l'école 42 Perpignan. Conscientes du
-            manque de représentation féminine dans le secteur du numérique, nous
-            avons décidé de nous mobiliser pour changer cette réalité.
-          </p>
-        </div>
+      </article>
+    </div>
+  </section>
 
-        <div class="presentation-main">
-          <div class="presentation-text-content">
-            <h3>Notre Mission</h3>
-            <p>
-              Promouvoir les métiers du numérique auprès des femmes et soutenir
-              les étudiantes. En créant un réseau de partage et d'entraide, nous
-              offrons des opportunités pour s'épanouir dans cette filière encore
-              trop peu féminisée.
-            </p>
-            <h3>Nos actions</h3>
-            <ul>
-              <li>
-                <strong>Rencontres inter-écoles</strong> : Favoriser les
-                échanges entre étudiantes d'écoles différentes.
-              </li>
-              <li>
-                <strong>Visites d'entreprises</strong> : Découvrir le milieu
-                professionnel et rencontrer des professionnelles.
-              </li>
-              <li>
-                <strong>Soutien aux étudiantes</strong> : Créer un cadre
-                bienveillant et solidaire à 42 Perpignan.
-              </li>
-            </ul>
-            <h3>Nos projets à venir</h3>
-            <p>
-              Développer des ateliers de sensibilisation au numérique, ouverts à
-              toutes les femmes, pour faire découvrir les métiers du numérique
-              et encourager encore plus de femmes à envisager une carrière dans
-              ce domaine.
-            </p>
-          </div>
+  <section id="actualites" aria-labelledby="actu-titre">
+    <div class="wrap">
+      <div class="entete-section">
+        <span class="prompt"><b>$</b> git log --actus</span>
+        <h2 class="titre-section" id="actu-titre">Actualités</h2>
+      </div>
+      <div class="actus">
+        <article class="actu une">
+          <div class="logo-p"><img src="assets/img/partners/badge_bp.webp" alt="Badge du Budget participatif de la Région Occitanie"></div>
+          <span class="tag">Lauréate 🏆</span>
+          <h3>Soutenue par la Région Occitanie</h3>
+          <p>Notre association a été retenue par le Budget participatif de la Région Occitanie. De quoi lancer de nouvelles actions pour faire découvrir les métiers du numérique aux jeunes femmes.</p>
+          <button type="button" class="btn btn-blanc plus" data-ouvre="dlg-region">Lire l’annonce</button>
+        </article>
+        <article class="actu">
+          <div class="logo-p"><img src="assets/img/partners/bpce.webp" alt="Logo BPCE Systèmes d’Information"></div>
+          <span class="tag">Visite · 29 oct.</span>
+          <h3>Dans les coulisses de BPCE-SI</h3>
+          <p>Visite des locaux de Saint-Estève et échanges sur leurs innovations technologiques.</p>
+          <button type="button" class="btn btn-ciel plus" data-ouvre="dlg-bpce">Lire le récit</button>
+        </article>
+        <article class="actu">
+          <div class="logo-p"><img src="assets/img/partners/webedia.webp" alt="Logo Webedia"></div>
+          <span class="tag">Meetup · 17 juil.</span>
+          <h3>Meetup Women@Webedia</h3>
+          <p>Des collaboratrices de Webedia nous ont raconté leurs parcours, parfois atypiques, et leurs métiers.</p>
+          <button type="button" class="btn btn-ciel plus" data-ouvre="dlg-webedia">Lire le récit</button>
+        </article>
+      </div>
+    </div>
+  </section>
 
-          <div class="presentation-gallery">
-            <div class="photo-item photo-1">
-              <img
-                src="./assets/img/misc/ImageExemple.webp"
-                srcset="./assets/img/misc/ImageExemple.webp 1x"
-                sizes="280px"
-                alt="Événement ProxyGirl's - Groupe de femmes en formation"
-                loading="lazy"
-                decoding="async"
-                width="280"
-                height="200"
-              />
-            </div>
-            <div class="photo-item photo-2">
-              <img
-                src="./assets/img/events/barcelone1.webp"
-                srcset="./assets/img/events/barcelone1.webp 1x"
-                sizes="240px"
-                alt="Rencontre ProxyGirl's à Barcelone"
-                loading="lazy"
-                decoding="async"
-                width="240"
-                height="340"
-              />
-            </div>
-            <div class="photo-item photo-3">
-              <img
-                src="./assets/img/events/barcelone2.webp"
-                srcset="./assets/img/events/barcelone2.webp 1x"
-                sizes="320px"
-                alt="Échange entre membres de ProxyGirl's"
-                loading="lazy"
-                decoding="async"
-                width="320"
-                height="230"
-              />
-            </div>
-            <div class="photo-item photo-4">
-              <img
-                src="./assets/img/events/francebleu1.webp"
-                alt="Interview ProxyGirl's sur France Bleu"
-                loading="lazy"
-                decoding="async"
-                width="260"
-                height="190"
-              />
-            </div>
-            <div class="photo-item photo-5">
-              <img
-                src="./assets/img/events/francebleu2.webp"
-                alt="Émission radio ProxyGirl's"
-                loading="lazy"
-                decoding="async"
-                width="220"
-                height="320"
-              />
-            </div>
-            <div class="photo-item photo-6">
-              <img
-                src="./assets/img/events/barcelone.webp"
-                alt="Événement ProxyGirl's"
-                loading="lazy"
-                decoding="async"
-                width="300"
-                height="210"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+  <section class="soutenir" id="soutenir" aria-labelledby="soutenir-titre">
+    <div class="wrap">
+      <div class="entete-section">
+        <span class="prompt"><b>$</b> ./soutenir --proxygirls</span>
+        <h2 class="titre-section" id="soutenir-titre">Adhérer et soutenir</h2>
+        <p class="intro">Rejoins l’association ou aide-nous à financer nos actions : chaque geste compte pour donner envie à plus de femmes de se lancer dans la tech.</p>
+      </div>
+      <ul class="soutiens">
+        <li class="soutien soutien-adhesion">
+          <h3>Adhérer à ProxyGirl’s</h3>
+          <p>Deviens membre de l’association pour 2026 et fais partie de la communauté.</p>
+          <a class="btn btn-blanc" href="https://www.helloasso.com/beta/associations/proxygirl-s/adhesions/adhesions-2026" target="_blank" rel="noopener noreferrer">Adhérer en 2026<span class="sr-only"> (nouvelle fenêtre, HelloAsso)</span></a>
+        </li>
+        <li class="soutien soutien-don">
+          <h3>Faire un don</h3>
+          <p>Un don, même petit, nous aide à organiser des ateliers, des visites et des rencontres.</p>
+          <a class="btn btn-blanc" href="https://www.helloasso.com/associations/proxygirl-s/formulaires/1" target="_blank" rel="noopener noreferrer">Faire un don<span class="sr-only"> (nouvelle fenêtre, HelloAsso)</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-      <section class="femme" id="femme" aria-labelledby="femme-title">
-        <h2 id="femme-title" class="femme-section-title">La femme du mois</h2>
-        <div class="carousel-container">
-          <div class="carousel-wrapper">
-            <button
-              class="carousel-btn carousel-btn-prev"
-              aria-label="Femme précédente"
-              type="button"
-            >
-              <span aria-hidden="true">‹</span>
-            </button>
-            <div
-              class="carousel-track"
-              role="region"
-              aria-label="Carrousel des femmes du mois"
-            ></div>
-            <button
-              class="carousel-btn carousel-btn-next"
-              aria-label="Femme suivante"
-              type="button"
-            >
-              <span aria-hidden="true">›</span>
-            </button>
-          </div>
-          <div
-            class="carousel-indicators"
-            role="tablist"
-            aria-label="Indicateurs du carrousel"
-          ></div>
-        </div>
-        <img
-          class="slice-deco"
-          src="./assets/img/decorative/Slice_5.webp"
-          alt="Élément décoratif en forme de tranche"
-          role="presentation"
-          loading="lazy"
-          decoding="async"
-          aria-hidden="true"
-          width="1875"
-          height="375"
-        />
-      </section>
+  <section class="contact" id="contact" aria-labelledby="contact-titre">
+    <div class="wrap contact-grille">
+      <div>
+        <span class="prompt"><b>$</b> ping proxygirls</span>
+        <h2 class="titre-section" id="contact-titre">Rejoins le mouvement !</h2>
+        <p class="intro">Étudiante, en reconversion, entreprise partenaire ou juste curieuse : écris-nous, on te répond.</p>
+        <a class="mail" href="mailto:contact@proxygirls.fr">contact@proxygirls.fr</a>
+        <ul class="reseaux">
+          <li><a class="btn btn-blanc" href="https://www.linkedin.com/company/proxygirl-s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4 0 4.75 2.6 4.75 6v5.55h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6v4.98h-4z"/></svg>LinkedIn</a></li>
+          <li><a class="btn btn-ciel" href="https://www.instagram.com/proxygirls66" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></li>
+          <li><a class="btn btn-blanc" href="https://www.facebook.com/profile.php?id=61551244190491" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10.5 4 10.5 6.6v1.9H8v3.3h2.5v10h3.5v-10h2.7l.4-3.3z"/></svg>Facebook</a></li>
+        </ul>
+      </div>
 
-      <section
-        class="actualites"
-        id="actualites"
-        aria-labelledby="actualites-title"
-      >
-        <h2 id="actualites-title">Actualités</h2>
-        <div class="actualites-grid">
-          <article class="actualites-content">
-            <div class="photo">
-              <img
-                src="./assets/img/partners/bpce.webp"
-                alt="Logo BPCE Systèmes d'Information"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="240"
-              />
-            </div>
-            <div class="tag tag-visite">Visite</div>
-            <h3>Visite des locaux de la BPCE-SI de Saint-Estève</h3>
-            <p>
-              Le 29 octobre, ProxyGirl's a visité les locaux de la BPCE-SI à
-              Saint-Estève pour découvrir leurs infrastructures et échanger sur
-              leurs innovations technologiques. Une belle opportunité de
-              renforcer nos liens et de mieux comprendre leurs solutions
-              digitales.
-            </p>
-            <a
-              href="#modalBPCE"
-              class="visite-bpce"
-              aria-label="En savoir plus sur la visite BPCE-SI"
-              data-modal="modalBPCE"
-            >
-              En savoir plus <span aria-hidden="true">→</span>
-            </a>
-            <noscript>
-              <p class="noscript-message">
-                <a href="#modalBPCE"
-                  >Lire le contenu complet de la visite BPCE-SI</a
-                >
-              </p>
-            </noscript>
-          </article>
-          <article class="actualites-content">
-            <div class="photo">
-              <img
-                src="./assets/img/partners/badge_bp.webp"
-                alt="Flyer du budget participatif ProxyGirl's"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="240"
-              />
-            </div>
-            <div class="tag tag-vote">Lauréat</div>
-            <h3>ProxyGirl’s — Soutenue par la Région Occitanie</h3>
-            <p>
-              Notre association a été sélectionnée dans le cadre du Budget
-              Participatif de la Région Occitanie. Grâce à ce soutien, nous
-              pourrons développer de nouvelles actions pour encourager les
-              jeunes femmes à découvrir les métiers du numérique.
-            </p>
-            <a
-              href="#myModal"
-              class="budget-participatif"
-              aria-label="Voir le flyer du budget participatif"
-              data-modal="myModal"
-            >
-              En savoir plus <span aria-hidden="true">→</span>
-            </a>
-            <noscript>
-              <p class="noscript-message">
-                <a href="#myModal"
-                  >Lire le contenu complet du budget participatif</a
-                >
-              </p>
-            </noscript>
-          </article>
-          <article class="actualites-content">
-            <div class="photo">
-              <img
-                src="./assets/img/partners/webedia.webp"
-                alt="Logo Webedia"
-                loading="lazy"
-                decoding="async"
-                width="400"
-                height="240"
-              />
-            </div>
-            <div class="tag tag-meetup">Meetup</div>
-            <h3>Meetup Women@Webedia</h3>
-            <p>
-              Le 17 juillet, nous avons eu la chance d’échanger avec plusieurs
-              collaboratrices de Webedia, qui nous ont partagé leurs parcours –
-              parfois atypiques – et présenté leurs métiers au sein du groupe.
-            </p>
-            <a
-              href="#modalWebedia"
-              class="meetup-webedia"
-              aria-label="En savoir plus sur le meetup Webedia"
-              data-modal="modalWebedia"
-            >
-              En savoir plus <span aria-hidden="true">→</span>
-            </a>
-            <noscript>
-              <p class="noscript-message">
-                <a href="#modalWebedia"
-                  >Lire le contenu complet du meetup Webedia</a
-                >
-              </p>
-            </noscript>
-          </article>
-        </div>
-      </section>
-
-      <section class="contact" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contactez-nous !</h2>
+      <div class="form-carte">
+        <div class="barre" aria-hidden="true"><i></i><i></i><i></i>nouveau-message.txt</div>
         <form
           action="contact.php"
           method="post"
@@ -796,332 +281,168 @@
           aria-label="Formulaire de contact"
         >
           <input
-            type="text"
-            name="website"
-            id="website"
-            class="honeypot"
-            tabindex="-1"
-            autocomplete="off"
-            aria-hidden="true"
+      type="text"
+      name="website"
+      id="website"
+      class="honeypot"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
           />
           <div class="form-grid">
-            <div class="input-wrapper">
-              <label for="name">Nom <span class="required">*</span></label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                autocomplete="family-name"
-                required
-                aria-required="true"
-                aria-describedby="name-error"
-              />
-              <span
-                id="name-error"
-                class="error-message"
-                role="alert"
-                aria-live="polite"
-              ></span>
-            </div>
-            <div class="input-wrapper">
-              <label for="firstname"
-                >Prénom <span class="required">*</span></label
-              >
-              <input
-                type="text"
-                id="firstname"
-                name="firstname"
-                autocomplete="given-name"
-                required
-                aria-required="true"
-                aria-describedby="firstname-error"
-              />
-              <span
-                id="firstname-error"
-                class="error-message"
-                role="alert"
-                aria-live="polite"
-              ></span>
-            </div>
-            <div class="input-wrapper email-wrapper">
-              <label for="email">Email <span class="required">*</span></label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
-                required
-                aria-required="true"
-                aria-describedby="email-error"
-              />
-              <span
-                id="email-error"
-                class="error-message"
-                role="alert"
-                aria-live="polite"
-              ></span>
-            </div>
-            <div class="input-wrapper textarea-wrapper">
-              <label for="message"
-                >Votre message <span class="required">*</span></label
-              >
-              <textarea
-                id="message"
-                name="message"
-                class="textarea"
-                autocomplete="off"
-                required
-                aria-required="true"
-                aria-describedby="message-error"
-              ></textarea>
-              <span
-                id="message-error"
-                class="error-message"
-                role="alert"
-                aria-live="polite"
-              ></span>
-            </div>
+      <div class="input-wrapper">
+        <label for="name">Nom <span class="required">*</span></label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          autocomplete="family-name"
+          required
+          aria-required="true"
+          aria-describedby="name-error"
+        />
+        <span
+          id="name-error"
+          class="error-message"
+          role="alert"
+        ></span>
+      </div>
+      <div class="input-wrapper">
+        <label for="firstname"
+          >Prénom <span class="required">*</span></label
+        >
+        <input
+          type="text"
+          id="firstname"
+          name="firstname"
+          autocomplete="given-name"
+          required
+          aria-required="true"
+          aria-describedby="firstname-error"
+        />
+        <span
+          id="firstname-error"
+          class="error-message"
+          role="alert"
+        ></span>
+      </div>
+      <div class="input-wrapper email-wrapper">
+        <label for="email">Email <span class="required">*</span></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="email"
+          required
+          aria-required="true"
+          aria-describedby="email-error"
+        />
+        <span
+          id="email-error"
+          class="error-message"
+          role="alert"
+        ></span>
+      </div>
+      <div class="input-wrapper textarea-wrapper">
+        <label for="message"
+          >Votre message <span class="required">*</span></label
+        >
+        <textarea
+          id="message"
+          name="message"
+          class="textarea"
+          autocomplete="off"
+          required
+          aria-required="true"
+          aria-describedby="message-error"
+        ></textarea>
+        <span
+          id="message-error"
+          class="error-message"
+          role="alert"
+        ></span>
+      </div>
           </div>
           <div
-            class="form-status"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-            tabindex="-1"
+      class="form-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      tabindex="-1"
           ></div>
-          <input
-            type="submit"
-            value="Envoyer"
-            aria-label="Envoyer le formulaire de contact"
-          />
-        </form>
-      </section>
-    </main>
-
-    <footer>
-      <ul>
-        <li>
-          <a
-            href="https://www.linkedin.com/company/proxygirl-s"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Suivez-nous sur LinkedIn (nouvelle fenêtre)"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 640 640"
-              width="24"
-              height="24"
-              aria-hidden="true"
-            >
-              <path
-                d="M196.3 512L103.4 512L103.4 212.9L196.3 212.9L196.3 512zM149.8 172.1C120.1 172.1 96 147.5 96 117.8C96 103.5 101.7 89.9 111.8 79.8C121.9 69.7 135.6 64 149.8 64C164 64 177.7 69.7 187.8 79.8C197.9 89.9 203.6 103.6 203.6 117.8C203.6 147.5 179.5 172.1 149.8 172.1zM543.9 512L451.2 512L451.2 366.4C451.2 331.7 450.5 287.2 402.9 287.2C354.6 287.2 347.2 324.9 347.2 363.9L347.2 512L254.4 512L254.4 212.9L343.5 212.9L343.5 253.7L344.8 253.7C357.2 230.2 387.5 205.4 432.7 205.4C526.7 205.4 544 267.3 544 347.7L544 512L543.9 512z"
-                fill="currentColor"
-              />
-            </svg>
-            <span class="sr-only">LinkedIn</span>
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://www.instagram.com/proxygirls66"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Suivez-nous sur Instagram (nouvelle fenêtre)"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 640 640"
-              width="24"
-              height="24"
-              aria-hidden="true"
-            >
-              <path
-                d="M320.3 205C256.8 204.8 205.2 256.2 205 319.7C204.8 383.2 256.2 434.8 319.7 435C383.2 435.2 434.8 383.8 435 320.3C435.2 256.8 383.8 205.2 320.3 205zM319.7 245.4C360.9 245.2 394.4 278.5 394.6 319.7C394.8 360.9 361.5 394.4 320.3 394.6C279.1 394.8 245.6 361.5 245.4 320.3C245.2 279.1 278.5 245.6 319.7 245.4zM413.1 200.3C413.1 185.5 425.1 173.5 439.9 173.5C454.7 173.5 466.7 185.5 466.7 200.3C466.7 215.1 454.7 227.1 439.9 227.1C425.1 227.1 413.1 215.1 413.1 200.3zM542.8 227.5C541.1 191.6 532.9 159.8 506.6 133.6C480.4 107.4 448.6 99.2 412.7 97.4C375.7 95.3 264.8 95.3 227.8 97.4C192 99.1 160.2 107.3 133.9 133.5C107.6 159.7 99.5 191.5 97.7 227.4C95.6 264.4 95.6 375.3 97.7 412.3C99.4 448.2 107.6 480 133.9 506.2C160.2 532.4 191.9 540.6 227.8 542.4C264.8 544.5 375.7 544.5 412.7 542.4C448.6 540.7 480.4 532.5 506.6 506.2C532.8 480 541 448.2 542.8 412.3C544.9 375.3 544.9 264.5 542.8 227.5zM495 452C487.2 471.6 472.1 486.7 452.4 494.6C422.9 506.3 352.9 503.6 320.3 503.6C287.7 503.6 217.6 506.2 188.2 494.6C168.6 486.8 153.5 471.7 145.6 452C133.9 422.5 136.6 352.5 136.6 319.9C136.6 287.3 134 217.2 145.6 187.8C153.4 168.2 168.5 153.1 188.2 145.2C217.7 133.5 287.7 136.2 320.3 136.2C352.9 136.2 423 133.6 452.4 145.2C472 153 487.1 168.1 495 187.8C506.7 217.3 504 287.3 504 319.9C504 352.5 506.7 422.6 495 452z"
-                fill="currentColor"
-              />
-            </svg>
-            <span class="sr-only">Instagram</span>
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://www.facebook.com/profile.php?id=61551244190491"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Suivez-nous sur Facebook (nouvelle fenêtre)"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 640 640"
-              width="24"
-              height="24"
-              aria-hidden="true"
-            >
-              <path
-                d="M240 363.3L240 576L356 576L356 363.3L442.5 363.3L460.5 265.5L356 265.5L356 230.9C356 179.2 376.3 159.4 428.7 159.4C445 159.4 458.1 159.8 465.7 160.6L465.7 71.9C451.4 68 416.4 64 396.2 64C289.3 64 240 114.5 240 223.4L240 265.5L174 265.5L174 363.3L240 363.3z"
-                fill="currentColor"
-              />
-            </svg>
-            <span class="sr-only">Facebook</span>
-          </a>
-        </li>
-      </ul>
-      <div class="footer-info">
-        <p>
-          Contactez-nous :
-          <a href="mailto:contact@proxygirls.fr">contact@proxygirls.fr</a>
-        </p>
-        <p>
-          <a href="/legal/mentions-legales.html">Mentions légales</a>
-        </p>
-        <p><span aria-hidden="true">©</span> ProxyGirl's - 2024</p>
+          <button class="btn btn-ciel" type="submit">Envoyer le message <span aria-hidden="true">🚀</span></button>
+  </form>
       </div>
-    </footer>
-
-    <button
-      id="backToTopBtn"
-      aria-label="Retour en haut de la page"
-      title="Retour en haut"
-    >
-      <span class="sr-only">Retour en haut</span>
-      <span aria-hidden="true">&#8679;</span>
-    </button>
-
-    <div
-      id="myModal"
-      class="modal"
-      role="dialog"
-      aria-labelledby="modal-title"
-      aria-modal="true"
-    >
-      <button class="close" aria-label="Fermer la modale">&times;</button>
-      <div class="modal-content modal-text">
-        <h3 id="modal-title">ProxyGirl's, soutenue par la Région Occitanie</h3>
-        <p>
-          Nous sommes fières d'annoncer que ProxyGirl's fait partie des projets
-          retenus par la Région Occitanie dans le cadre du Budget Participatif
-          2024. Ce soutien marque une étape majeure pour notre association
-          engagée dans l'accompagnement et la promotion des jeunes femmes vers
-          les métiers du numérique.
-        </p>
-        <h4>Ce que ce soutien va permettre :</h4>
-        <ul>
-          <li>
-            développer des ateliers et initiations pour les étudiantes et jeunes
-            en reconversion ;
-          </li>
-          <li>
-            renforcer l'accompagnement (mentorat, orientation, insertion
-            professionnelle) ;
-          </li>
-          <li>
-            co-construire avec les partenaires locaux et les entreprises du
-            secteur numérique ;
-          </li>
-          <li>
-            proposer de nouveaux événements inspirants pour encourager davantage
-            de vocations.
-          </li>
-        </ul>
-        <h4>Une dynamique portée par la Région Occitanie</h4>
-        <p>
-          Ce financement offre à ProxyGirl's les moyens de déployer des actions
-          concrètes, inclusives et accessibles à toutes. Nous remercions
-          chaleureusement la Région Occitanie pour sa confiance et son
-          engagement dans les initiatives en faveur de l'égalité femmes-hommes
-          dans le numérique.
-        </p>
-        <h4>Merci à toutes et tous</h4>
-        <p>
-          Votre soutien, vos votes et votre enthousiasme ont permis à ce projet
-          de voir le jour. Les premières actions seront annoncées très
-          prochainement. Restez connectées !
-        </p>
       </div>
-    </div>
+  </section>
+</main>
 
-    <div
-      id="modalBPCE"
-      class="modal"
-      role="dialog"
-      aria-labelledby="modal-bpce-title"
-      aria-modal="true"
-    >
-      <button class="close" aria-label="Fermer la modale">&times;</button>
-      <div class="modal-content modal-text">
-        <h3 id="modal-bpce-title">
-          Visite des locaux de BPCE-SI à Saint-Estève
-        </h3>
-        <p>
-          Le 29 octobre, ProxyGirl's a eu le plaisir de visiter les locaux de
-          BPCE-Systèmes d'Information à Saint-Estève.
-        </p>
-        <p>
-          Cette rencontre nous a permis de découvrir leurs infrastructures,
-          d'explorer leurs environnements technologiques et d'échanger avec
-          leurs équipes sur les solutions digitales qu'ils conçoivent et
-          déploient au quotidien.
-        </p>
-        <h4>Au programme :</h4>
-        <ul>
-          <li>présentation des métiers et expertises de BPCE-SI,</li>
-          <li>immersion dans leurs espaces techniques,</li>
-          <li>échanges autour de leurs outils, innovations et pratiques,</li>
-          <li>
-            réflexion commune sur de futures collaborations autour du numérique
-            et de l'inclusion.
-          </li>
-        </ul>
-        <p>
-          Cette visite a été une belle opportunité de renforcer nos liens,
-          d'enrichir notre compréhension du numérique au sein d'un grand groupe,
-          et de nourrir nos initiatives en faveur des jeunes femmes que nous
-          accompagnons.
-        </p>
-      </div>
-    </div>
+<footer class="pied">
+  <div class="wrap">
+    <span>© ProxyGirl’s 2026 · Fait avec <span class="code">&lt;3</span> à Perpignan <img class="pied-licorne" src="assets/img/icons/licorne.webp" alt="" width="38" height="28" loading="lazy"></span>
+    <a href="/legal/mentions-legales.html">Mentions légales</a>
+  </div>
+</footer>
 
-    <div
-      id="modalWebedia"
-      class="modal"
-      role="dialog"
-      aria-labelledby="modal-webedia-title"
-      aria-modal="true"
-    >
-      <button class="close" aria-label="Fermer la modale">&times;</button>
-      <div class="modal-content modal-text">
-        <h3 id="modal-webedia-title">Meetup Women@Webedia</h3>
-        <p>
-          Le 17 juillet, ProxyGirl's a participé à un meetup inspirant avec les
-          équipes féminines de Webedia.
-        </p>
-        <p>
-          Cette rencontre nous a permis d'échanger avec plusieurs
-          collaboratrices aux parcours riches et souvent atypiques, chacune
-          évoluant dans des métiers variés du numérique et des médias.
-        </p>
-        <h4>Au fil des discussions, elles ont partagé :</h4>
-        <ul>
-          <li>leurs trajectoires professionnelles,</li>
-          <li>leurs reconversions ou choix de carrière,</li>
-          <li>leur quotidien au sein de Webedia,</li>
-          <li>les compétences et outils qu'elles mobilisent,</li>
-          <li>les défis et réussites rencontrés dans leur évolution.</li>
-        </ul>
-        <p>
-          Ce moment privilégié a offert une véritable immersion dans la
-          diversité des métiers du digital, tout en mettant en lumière des
-          modèles féminins accessibles, authentiques et inspirants.
-        </p>
-        <p>
-          Cette rencontre a renforcé notre conviction : les femmes ont toute
-          leur place dans la tech, quel que soit leur parcours d'origine. Un
-          grand merci aux équipes de Webedia pour leur accueil et la qualité de
-          ces échanges.
-        </p>
-      </div>
-    </div>
+<!-- ========== Détails des actualités ========== -->
+<dialog id="dlg-region" aria-labelledby="dlg-region-t">
+  <button type="button" class="fermer" aria-label="Fermer">×</button>
+  <div class="dlg">
+    <span class="tag">Lauréate 🏆</span>
+    <h2 id="dlg-region-t">ProxyGirl’s, soutenue par la Région Occitanie</h2>
+    <p>Nous sommes fières d’annoncer que ProxyGirl’s fait partie des projets retenus par la Région Occitanie dans le cadre du Budget participatif 2024. Ce soutien marque une étape majeure pour notre association, engagée dans l’accompagnement et la promotion des jeunes femmes vers les métiers du numérique.</p>
+    <h3>Ce que ce soutien va permettre</h3>
+    <ul>
+      <li>développer des ateliers et initiations pour les étudiantes et les jeunes en reconversion ;</li>
+      <li>renforcer l’accompagnement : mentorat, orientation, insertion professionnelle ;</li>
+      <li>co-construire avec les partenaires locaux et les entreprises du numérique ;</li>
+      <li>proposer de nouveaux événements inspirants pour encourager davantage de vocations.</li>
+    </ul>
+    <h3>Une dynamique portée par la Région Occitanie</h3>
+    <p>Ce financement donne à ProxyGirl’s les moyens de déployer des actions concrètes, inclusives et accessibles à toutes. Merci à la Région Occitanie pour sa confiance et son engagement en faveur de l’égalité femmes-hommes dans le numérique.</p>
+    <h3>Merci à toutes et tous</h3>
+    <p>Vos votes et votre enthousiasme ont permis à ce projet de voir le jour. Les premières actions arrivent très bientôt. Restez connectées !</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-bpce" aria-labelledby="dlg-bpce-t">
+  <button type="button" class="fermer" aria-label="Fermer">×</button>
+  <div class="dlg">
+    <span class="tag">Visite · 29 oct.</span>
+    <h2 id="dlg-bpce-t">Visite des locaux de BPCE-SI à Saint-Estève</h2>
+    <p>Le 29 octobre, ProxyGirl’s a eu le plaisir de visiter les locaux de BPCE-Systèmes d’Information à Saint-Estève.</p>
+    <p>Nous avons découvert leurs infrastructures, exploré leurs environnements technologiques et échangé avec leurs équipes sur les solutions digitales qu’elles conçoivent et déploient au quotidien.</p>
+    <h3>Au programme</h3>
+    <ul>
+      <li>présentation des métiers et expertises de BPCE-SI ;</li>
+      <li>immersion dans leurs espaces techniques ;</li>
+      <li>échanges autour de leurs outils, innovations et pratiques ;</li>
+      <li>réflexion commune sur de futures collaborations autour du numérique et de l’inclusion.</li>
+    </ul>
+    <p>Une belle occasion de renforcer nos liens et de nourrir nos initiatives en faveur des jeunes femmes que nous accompagnons.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-webedia" aria-labelledby="dlg-webedia-t">
+  <button type="button" class="fermer" aria-label="Fermer">×</button>
+  <div class="dlg">
+    <span class="tag">Meetup · 17 juil.</span>
+    <h2 id="dlg-webedia-t">Meetup Women@Webedia</h2>
+    <p>Le 17 juillet, ProxyGirl’s a participé à un meetup inspirant avec les équipes féminines de Webedia.</p>
+    <p>Nous avons échangé avec plusieurs collaboratrices aux parcours riches et souvent atypiques, qui évoluent dans des métiers variés du numérique et des médias.</p>
+    <h3>Elles nous ont partagé</h3>
+    <ul>
+      <li>leurs trajectoires professionnelles ;</li>
+      <li>leurs reconversions ou choix de carrière ;</li>
+      <li>leur quotidien au sein de Webedia ;</li>
+      <li>les compétences et outils qu’elles mobilisent ;</li>
+      <li>les défis et réussites de leur parcours.</li>
+    </ul>
+    <p>Notre conviction en sort renforcée : les femmes ont toute leur place dans la tech, quel que soit leur parcours d’origine. Merci aux équipes de Webedia pour leur accueil !</p>
+  </div>
+</dialog>
+
+    <img class="licorne-balade" src="assets/img/icons/licorne.webp" alt="" width="110" height="80" aria-hidden="true" />
 
     <script type="application/ld+json" nonce="proxygirls">
       {
@@ -1163,6 +484,6 @@
       }
     </script>
 
-    <script type="module" src="./assets/js/main.js"></script>
+    <script type="module" src="./assets/js/home.js"></script>
   </body>
 </html>

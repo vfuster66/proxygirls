@@ -1,0 +1,236 @@
+# Plan d'action unique — ProxyGirl's
+
+**Date :** 21 octobre 2026 · **Sources fusionnées :** [AUDIT.md](AUDIT.md) (technique, accessibilité, sécurité, RGPD…) et [AUDIT-SEO-IA.md](AUDIT-SEO-IA.md) (SEO, SEO local, données structurées, visibilité IA).
+**Règle suivie :** aucun fichier de code n'a été modifié pour écrire ce plan. Seule exception, un correctif de texte dans AUDIT-SEO-IA.md (voir « Corrections apportées aux audits »).
+**Écrit pour :** les bénévoles de l'association. Les termes techniques sont expliqués dans le lexique de chaque audit.
+
+## Comment lire ce plan
+
+**Identifiants.** Les deux audits utilisent des identifiants qui se **chevauchent** avec des sens différents (par exemple C1 = « balise `</div>` en trop » dans AUDIT.md, mais « title de l'accueil » dans AUDIT-SEO-IA.md). Chaque identifiant d'origine est donc préfixé :
+- **A·** = AUDIT.md (ex. `A·R1`) ;
+- **B·** = AUDIT-SEO-IA.md (ex. `B·L2`).
+
+Chaque action du plan a **un identifiant unique** (`1.1`, `2.3`…) et cite les identifiants d'origine. Quand les deux audits décrivent le même problème, ils sont regroupés sous un seul numéro (colonne « Origine », signe `=`).
+
+**Statuts**
+- ✅ **Fait** : présent dans le dossier de travail de la branche `refonte-charte`. **Attention : rien n'est commité** (la branche n'a aucun commit au-delà de `f8db574`) **ni publié** (le site en ligne est l'ancienne version). « Fait » veut donc dire « corrigé dans les fichiers locaux ».
+- 🟡 **Partiel** : commencé, reste à finir.
+- ⬜ **À faire.**
+- ❓ **Bloqué** : il manque une information ou une décision du bureau (voir la liste finale).
+
+Effort : **S** (< 1 h), **M** (demi-journée), **L** (plusieurs jours). Priorité : **P1** à faire en premier, **P2** ensuite, **P3** quand possible.
+
+### Ce qui est déjà fait sur la branche (vérifié dans les fichiers le 21/10/2026)
+
+| Action | Origine | Preuve |
+|---|---|---|
+| Balise `</div>` en trop supprimée | A·C1 | `index.html` : 48 `<div>` ouvertes, 48 fermées |
+| `aria-label` du bouton d'envoi retiré (nom accessible = texte visible) | A·A2 | plus d'`aria-label="Envoyer…"` dans `index.html` |
+| Messages d'erreur du formulaire : `role="alert"` seul, plus de `aria-live` contradictoire | A·A5 | `forms.js` (diff : les `setAttribute('aria-live', …)` sont supprimés) |
+| Tous les `<button>` ont un `type` ; `role="main"` redondant retiré | A·A8 | `index.html`, 12 articles, `mentions-legales.html` |
+| Bouton d'envoi passé de `<input type="submit">` à `<button>` (script adapté) | A·§5.6 | `forms.js` (diff) |
+| Liens HelloAsso annoncent « nouvelle fenêtre » | A·A4 (partiel) | `index.html:249,254` ; **réseaux sociaux : encore à faire** (voir 1.17) |
+| Données des 12 portraits sorties du carrousel vers un fichier de données | A·C6 (partiel) | `assets/js/modules/femmes-data.js` (voir 3.4) |
+| Génération de `home.min.css` ajoutée au script de build | A·P3 (partiel) | `build.sh` (diff) ; `index.html` pointe encore sur `home.css` (voir 1.6) |
+| Police JetBrains Mono (31 Ko, `woff2`) ajoutée pour le terminal | — | `_fonts.css`, `assets/fonts/JetBrainsMono.woff2` |
+| Ancien rapport Lighthouse `proxygirls.fr-20251124T130009.json` supprimé du suivi | A·§1 | `git status` : `D` |
+
+### Corrections apportées aux audits (à connaître)
+
+1. **`robots.txt` proposé par AUDIT-SEO-IA.md : erreur corrigée.** Voir la section « robots.txt corrigé » plus bas.
+2. **Page 404 : AUDIT-SEO-IA.md avait tort (B·T6 « OK »), AUDIT.md avait raison (A·S4).** Re-testé aujourd'hui : une adresse inexistante renvoie bien le code 404 mais avec le message « *Additionally, a 404 Not Found error was encountered while trying to use an ErrorDocument* » : la page d'erreur configurée est introuvable. Voir 1.7.
+3. **Notes de performance différentes entre les deux audits** : AUDIT.md mesure 56/100 mobile et un LCP de 7,8 s sur l'accueil en ligne ; mon passage dans AUDIT-SEO-IA.md donne 81/100 et 1,2 s (autres réglages de simulation réseau). **Le CLS (0,43 accueil, 1,65 article) est identique dans les deux mesures.** Retenir les chiffres les plus sévères d'AUDIT.md comme référence et re-mesurer après publication (action 1.21).
+4. **Exemple de JSON-LD d'AUDIT.md (A·S6)** : il contient `"startDate": "2025-10-29"`. **L'année n'est écrite nulle part sur le site** : elle est à confirmer avant tout usage (voir 3.5).
+5. **Portrait affiché par défaut** : AUDIT.md (A·P5) parlait d'Ada Lovelace ; le HTML contient désormais Barbara Liskov, « octobre 2026 ». Le problème est donc devenu : le HTML statique est figé sur octobre alors que le script choisit le portrait d'après le mois du visiteur (action 1.15).
+
+---
+
+## `robots.txt` corrigé
+
+**Pourquoi l'ancienne proposition était fausse.** Un robot qui trouve **son propre groupe** (par exemple `User-agent: ClaudeBot`) applique **uniquement** ce groupe et **ignore** le groupe `*`. Dans la version proposée, les robots IA nommés avaient un groupe réduit à `Allow: /` : ils n'auraient donc pas respecté `Disallow: /*.map$` ni `Disallow: /logs/`. Comme nous autorisons tous les robots de la même façon, **un seul groupe `*` suffit** : il s'applique à tous, y compris OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, GPTBot, ClaudeBot, Bingbot, Googlebot, CCBot…
+
+```
+# robots.txt — ProxyGirl's
+User-agent: *
+Allow: /
+Disallow: /*.map$
+Disallow: /logs/
+
+Sitemap: https://www.proxygirls.fr/sitemap.xml
+```
+
+Notes :
+- Le fichier actuel avait déjà la règle `Disallow: /*.map` séparée du `User-agent` par la ligne `Sitemap` : à ranger **sous** `User-agent` comme ci-dessus (B·T4).
+- `/logs/` est déjà interdit par le serveur (réponse 403 via `.htaccess`) ; la ligne `Disallow` est facultative.
+- **Si le bureau décide un jour de refuser l'entraînement des IA** (décision D1 en fin de document), il faudra ajouter des groupes nommés (`GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`, `Applebot-Extended`) contenant `Disallow: /`. Ces groupes remplacent `*` pour ces robots-là, ce qui est bien l'effet voulu (tout bloquer). Ne **jamais** créer de groupe nommé « autorisé » sans y répéter les `Disallow` du groupe `*`.
+- Tester après mise en ligne : `curl https://www.proxygirls.fr/robots.txt`, puis l'outil robots.txt de Google Search Console.
+
+---
+
+# Lot 1 — Corrections techniques rapides
+
+Objectif : publier une version propre, rapide et lisible par les robots. Durée estimée : 2 à 4 jours de travail réparties sur le mois 1.
+
+| ID | Action | Origine | Statut | Effort | Prio. |
+|---|---|---|---|---|---|
+| **1.1** | **Publier la refonte proprement** : commiter la branche, lancer `./build.sh`, déployer **tous** les fichiers nouveaux (`home.css`/`home.min.css`, `home.js`, modules, polices) puis seulement le nouvel `index.html`. Vérifier que ces fichiers répondent 200 en ligne (aujourd'hui `home.css` et `home.js` : 404). Documenter la procédure dans le README (qui publie, par quel moyen, avec quelles commandes), car un nouveau clone du dépôt donne des pages sans style (fichiers `*.min.css` ignorés par Git). | B·T1 = A·C2 | ⬜ | M | **P1** |
+| **1.2** | **Ménage du dépôt** : `git add` des fichiers non suivis (`JetBrainsMono.woff2`, `licorne.ico`…), retirer `dist/` (55 fichiers) et les `.DS_Store` du suivi Git, mettre à jour le README (mode sombre « manuel » inexistant, `home.css` non cité…). | B·T14, A·C3, A·C4 | ⬜ | S | P2 |
+| **1.3** | **Polices** : l'Anaktoria est téléchargée deux fois (.ttf 639 Ko choisi par le CSS + .woff 276 Ko préchargé) = ~960 Ko, 58 % de la page. Mettre `woff2` en premier, retirer le `.ttf` du CSS, alléger la police (sous-ensemble latin), précharger **le même fichier** que celui du CSS. Réduit le LCP et le CLS de l'accueil. | A·P1 = A·E1, A·P2 | ⬜ | S | **P1** |
+| **1.4** | **Sauts de mise en page (CLS) des 12 portraits et des mentions légales** : CLS 1,65 (portrait) et 0,57 (mentions légales) contre un seuil « bon » de 0,1. Cause : CSS chargé en différé (`media="print"` + `onload`) **et déclaré deux fois** (lignes 15-23 puis 56-62 de chaque portrait). Un seul bloc `<link rel="stylesheet">` normal ; réserver la place des images (`aspect-ratio`). CLS de l'accueil : 0,43 en ligne, 0,06 mesuré sur la refonte locale (à confirmer après publication). | A·P8 = B·T2 = B·T3 (+ A·P2 pour l'accueil) | ⬜ | M | **P1** |
+| **1.5** | **Cache sans version** : le serveur dit « garde ce fichier un an » mais les fichiers gardent le même nom : après chaque mise à jour, les visiteuses déjà venues gardent l'ancien CSS/JS. Ajouter `?v=AAAA-MM-JJ` aux liens (rapide) ou une empreinte dans le nom (build). À faire **avant** la publication de 1.1. | A·P7 | ⬜ | S | **P1** |
+| **1.6** | **CSS de l'accueil en un seul fichier** : `index.html` charge `home.css` qui fait 16 `@import` en cascade (retard ~4 s en mobile simulé). `build.sh` sait déjà générer `home.min.css` ; reste à faire pointer `index.html` dessus. | A·P3 | 🟡 | S | **P1** |
+| **1.7** | **Page 404 qui fonctionne** : créer `404.html` (menu + lien vers l'accueil et les portraits) et ajouter `ErrorDocument 404 /404.html` dans `.htaccess`. | A·S4 = B·T6 | ⬜ | S | P2 |
+| **1.8** | **Icônes du site** : `<link rel="icon">` manquant sur les 12 portraits et les mentions légales (`/favicon.ico` en erreur 404) ; favicon actuelle en `.webp` 1600×1600 ; `licorne.ico` (194 Ko) inutilisé. Créer `favicon.ico` + PNG 32/180/192 px et les déclarer partout. | A·S5 = B·T13 (+ A·P6) | ⬜ | S | P2 |
+| **1.9** | **Title, meta description et h1** : title de l'accueil sans « Perpignan » ni « association » ; descriptions trop longues (accueil 166 car., 8 portraits > 160) ; **faute « dans le tech »** (2 occurrences dans `index.html`, meta et JSON-LD) ; h1 sans nom ni ville ; `og:*`/`twitter:*` à aligner. Textes proposés : AUDIT-SEO-IA.md §4.3. Aussi : title du portrait de Mary Kenneth Keller (69 car., trop long) et description des mentions légales (62 car.). | B·C1 = A·S7 ; B·C2 ; B·C3 ; A·S1 | ⬜ | S | **P1** |
+| **1.10** | **Balises Twitter** : `property="twitter:…"` à remplacer par `name="twitter:…"` (5 balises dans `index.html`, 5 par portrait). | A·S2 | ⬜ | S | P3 |
+| **1.11** | **`robots.txt`** : remplacer par la version corrigée ci-dessus (un seul groupe `*`). C'est aussi la politique « tous les robots IA autorisés ». | B·T4 = B·G1 | ⬜ | S | P2 |
+| **1.12** | **`sitemap.xml`** : `lastmod` figé au 23/11/2025 ; mettre à jour à chaque publication ; supprimer `changefreq`/`priority` (ignorés par Google). Ajouter ensuite les nouvelles pages du lot 3. | A·S8 = B·T5 | ⬜ | S | P3 |
+| **1.13** | **Mentions légales complètes** : adresse du siège, n° RNA/SIREN, nom de la direction de la publication, **hébergeur nommé** (au lieu de « sur demande », exigé par la LCEN). Le modèle est dans AUDIT.md §5.5 (coordonnées de l'hébergeur à vérifier sur son site). | A·R1 = B·L2 (+ B·L1 pour l'adresse) | ❓ | S | **P1** |
+| **1.14** | **Liste des 12 portraits en HTML sur l'accueil** : seul « Barbara Liskov » est lié dans le HTML ; les 11 autres liens n'existent qu'après exécution de JavaScript. Ajouter une `<nav aria-label="Tous les portraits">` avec 12 liens (code : AUDIT-SEO-IA.md §4.2). | A·S3 = B·T10 (= B·T8) | ⬜ | S | **P1** |
+| **1.15** | **Portrait du mois cohérent** : le HTML est figé sur « octobre 2026 / Barbara Liskov » alors que le script choisit d'après le mois de la visiteuse ; un robot voit toujours octobre. De plus la photo initiale est chargée même quand un autre portrait s'affiche. Deux options : (a) retirer « octobre 2026 » du HTML statique et ne mettre aucun `src` initial, (b) choisir le portrait du mois à la publication (pas dans le navigateur). Inclure A·A3 : limiter `aria-live` au nom du portrait, pas à toute la carte. | A·P5 = B·T9 (+ A·A3) | ⬜ | S | P2 |
+| **1.16** | **Bouton « mettre en pause les animations »** (bandeau défilant et licorne baladeuse en mouvement permanent ; critère WCAG 2.2.2) et arrêt de la boucle JavaScript de la licorne hors écran. | A·A1 = A·E2 | ⬜ | S | P2 |
+| **1.17** | **Accessibilité, petits points restants** : liens LinkedIn/Instagram/Facebook en nouvel onglet à signaler « (nouvelle fenêtre) » (A·A4) ; cibles tactiles < 44 px (A·A6, suggestion) ; textes < 14 px (A·A7, suggestion) ; débordement horizontal de 7 à 29 px et licorne rognée à 1024 px (A·V1). | A·A4, A·A6, A·A7, A·V1 | ⬜ | S | P3 |
+| **1.18** | **Images** : redimensionner les 3 plus grosses (badge Budget participatif 2007×1106 affiché à ~190 px, `barcelone.webp`, `ada.webp`), ajouter `srcset` ; **renommer** les fichiers génériques (`ImageExemple.webp`, `bp.webp`, `Slice_1.webp`, `barcelone1.webp`) — après vérification que `ImageExemple.webp` montre bien l'association. | A·P4 ; B·C7 ; B·C8 | ❓ | S | P3 |
+| **1.19** | **Typographie et dates** : espaces insécables avant `? ! : ;` (20 occurrences) ; apostrophe unique (courbe `’` sur l'accueil, droite `'` ailleurs) selon la décision D2 ; « © 2024 » sur les 12 portraits et les mentions légales contre « 2026 » sur l'accueil ; **ajouter l'année aux dates** « 29 oct. », « 17 juil. » ; « Votre message » (vouvoiement) dans une page qui tutoie. | A·G2 (+ B·L5 pour l'apostrophe) ; A·R5 = B·C11 ; A·G3 ; A·G4 | ❓ | S | P3 |
+| **1.20** | **Liens internes** : uniformiser en chemins absolus (`/assets/…`, `/legal/…`) ; l'accueil de la refonte utilise `./assets/…`. | B·T11 | ⬜ | S | P3 |
+| **1.21** | **Vérifications avant et après publication** : tester **à la main** les 2 liens HelloAsso (réponse 403 aux robots, non vérifiables automatiquement) ; tester sur un vrai iPhone (Safari), Firefox et Edge ; re-mesurer Lighthouse (accueil et un portrait) et comparer au CLS 0,43 / 1,65 actuel. | A·§5.3, A·§5.7 | ⬜ | M | **P1** |
+
+---
+
+# Lot 2 — Sécurité et formulaire
+
+Objectif : protéger la boîte `contact@`, mettre le formulaire en conformité RGPD, durcir les en-têtes. Durée estimée : 3 à 5 jours (mois 1-2).
+
+| ID | Action | Origine | Statut | Effort | Prio. |
+|---|---|---|---|---|---|
+| **2.1** | **Anti-spam** : la limite d'envoi est stockée en session (contournable) et il n'y a pas de captcha. Ajouter une limite **par adresse IP** côté serveur (ex. 5 envois/heure) et un captcha respectueux (Cloudflare Turnstile ou ALTCHA auto-hébergé : décision D3). Si un service externe est choisi, adapter la CSP (2.5). | A·X2 | ❓ | M | **P1** |
+| **2.2** | **Contrôle d'origine du formulaire** : `strpos($origin, $allowed) === 0` accepte `https://www.proxygirls.fr.site-pirate.com`, et `localhost` est accepté en production. Comparer exactement le nom de domaine (`parse_url`). À corriger dans **les deux** scripts : `contact.php:28-54` et `get_csrf_token.php:5-32`. | A·X1 | ⬜ | S | P2 |
+| **2.3** | **Double échappement** des noms dans le mail (« D'Arc » arrive en `D&#039;Arc`) : échapper une seule fois, au moment d'écrire le mail HTML. | A·X3 | ⬜ | S | P3 |
+| **2.4** | **Politique de confidentialité en vraie page** : responsable du traitement, finalité, base légale, données (nom, prénom, e-mail, message, **adresse IP**), durée de conservation chiffrée, destinataires, droits, **droit de réclamation auprès de la CNIL**, cookie de session technique ; mentionner HelloAsso (paiement) et les réseaux sociaux comme services tiers. L'adresse IP ajoutée au mail (`contact.php:186, 254, 343`) doit y figurer **ou** être retirée. | A·R2 = A·X4 ; A·R3 | ❓ | S | **P1** |
+| **2.5** | **CSP durcie** : retirer `'unsafe-inline'`, ajouter `base-uri`, `form-action`, `object-src 'none'`, restreindre `img-src https:` ; la définir **à un seul endroit** (`.htaccess:13` et `contact.php:8` la dupliquent). **À faire après 1.4** : les portraits utilisent encore un `onload` inline sur le CSS, et les mentions légales ont un attribut `style` (`mentions-legales.html:128`) ; ils casseraient. Prévoir aussi l'outil d'audience éventuel (4.2). | A·X5 | ⬜ | S | P2 |
+| **2.6** | **Petits durcissements** : retirer l'en-tête `X-Mailer` (version de PHP exposée, `contact.php:392`) et `X-XSS-Protection` (abandonné) ; supprimer le double `session_start()` (`get_csrf_token.php:55-57`). | A·X6, A·X7 | ⬜ | S | P3 |
+| **2.7** | **Certificat HTTPS** (Let's Encrypt) : expire le **6 décembre 2026**, soit dans 6 semaines. Vérifier que le renouvellement automatique est actif chez o2switch. | A·§5.4 | ⬜ | S | **P1** |
+| **2.8** | **Droit à l'image** : conserver les autorisations des personnes reconnaissables sur les photos d'événements et de l'interview France Bleu. | A·R4 | ❓ | S | P2 |
+| **2.9** | **Historique Git** : `node_modules/` et `.vscode/` restent dans l'historique (aucun secret trouvé). Purge facultative (décision D10). | A·X8 | ❓ | M | P3 |
+
+---
+
+# Lot 3 — Nouvelles pages, contenu et données structurées
+
+Objectif : donner à l'association de vraies pages citables par Google et par les IA. Durée estimée : 2 à 3 semaines (mois 2). **Créer ces pages directement sur la nouvelle charte** (voir 3.9).
+
+| ID | Action | Origine | Statut | Effort | Prio. |
+|---|---|---|---|---|---|
+| **3.1** | **Arborescence cible** : Qui sommes-nous, Nos actions, Actualités, Femmes inspirantes, Partenaires, Nous rejoindre, FAQ, Presse. Pour chaque page : objectif, requêtes visées, title, meta description et plan des titres sont déjà rédigés dans AUDIT-SEO-IA.md §4.4-4.5 (liste de 26 requêtes cibles incluse). Aujourd'hui l'accueil est la seule page de contenu de l'association. | B·C5 | ⬜ | L | **P1** |
+| **3.2** | **Une page par actualité** (BPCE-SI, Meetup Women@Webedia, Budget participatif) : aujourd'hui leur texte est dans des fenêtres `<dialog>` : lisible par les robots mais sans adresse propre, donc impossible à citer ou partager. La carte de l'accueil devient un simple lien. Cela supprime aussi les `h2/h3` cachés des fenêtres et le problème de compatibilité des anciens iPhone avec `<dialog>`. Mettre à jour le fil d'Ariane. | B·T7 = B·C4 = A·C7 (+ B·D4) | ⬜ | M | **P1** |
+| **3.3** | **Page Femmes inspirantes** : hub des 12 portraits + femme du mois, avec liens en HTML pur ; maillage « Découvrez aussi » entre portraits ; bloc « pourquoi elle nous inspire » lié à l'association ; ancres de liens descriptives (« Lire le récit de la visite chez BPCE-SI » au lieu de « Lire le récit »). | B·C6 ; B·C9 ; B·C10 | ⬜ | M | P2 |
+| **3.4** | **Mise à jour du contenu sans toucher au code** : fichiers de données (JSON) pour actualités et portraits, ou petit CMS. Les portraits sont déjà dans `femmes-data.js` ; reste à faire les actualités (carte + bouton + fenêtre = 3 endroits à éditer aujourd'hui). Décision D9. | A·C6 | 🟡 | M-L | P2 |
+| **3.5** | **Données structurées, accueil** : remplacer le bloc `Organization` par la version enrichie `NGO` (fondatrices, `areaServed`, `sameAs` + HelloAsso/Wikidata, RNA, adresse) ; supprimer le `nonce="proxygirls"` inutile ; ajouter `WebSite`. Code prêt à coller : AUDIT-SEO-IA.md §4.6 A-B. **Ne pas publier l'exemple `Event` d'AUDIT.md tel quel** (année 2025 non vérifiée). | A·S6 = B·D1 = B·D6 ; B·D2 (+ B·L1) | ❓ | S | P2 |
+| **3.6** | **Données structurées, pages dédiées** : `Event` (visite BPCE-SI, meetup Webedia, Barcelone), `NewsArticle` par actualité, `FAQPage`, `BreadcrumbList` à jour ; portraits : vraies dates `datePublished` (toutes à « 2024-01-01 » aujourd'hui) et `about: Person`. `Person` pour une femme **vivante** seulement avec son accord écrit. Tester dans le Rich Results Test et validator.schema.org. | B·D3 ; B·D4 ; B·D5 | ❓ | M | P2 |
+| **3.7** | **Entité claire pour les IA** : adopter une forme officielle unique du nom et la **phrase de référence** (AUDIT-SEO-IA.md §5.3) en haut de l'accueil, dans les mentions légales, les réseaux et les annuaires ; lever l'ambiguïté avec les « serveurs proxy ». | B·G3 + B·L5 | ❓ | S | **P1** |
+| **3.8** | **Contenus citables et E-E-A-T** : réécrire les phrases vagues avec les vrais chiffres (rencontres, visites, membres) ; page **FAQ** de 12 questions (rédigées dans AUDIT-SEO-IA.md §5.4, à valider) ; présentation des fondatrices ; page Presse (interview France Bleu) ; « dernière mise à jour » datée sur les actualités ; n° RNA en pied de page. | B·G4 ; B·G5 ; B·G6 | ❓ | M-L | **P1** |
+| **3.9** | **Migrer les portraits et les mentions légales vers la nouvelle charte**, puis supprimer l'ancien CSS (`style.css` ~6 800 lignes, `critical.css`) et le code mort (`carousel.js`, `modals.js`). Les portraits n'ont ni le même habillage ni la licorne que l'accueil. Les nouvelles pages (3.1-3.3) doivent partir de ce modèle, pas de l'ancien. | A·G1 = A·C5 | ⬜ | L | P2 |
+| **3.10** | **`llms.txt`** à la racine (modèle : AUDIT-SEO-IA.md §5.2), **une fois les pages du 3.1 en ligne** (ne lister que des URL qui répondent 200). Rappel : proposition récente, **pas un standard adopté** par les assistants. | B·G2 | ⬜ | S | P3 |
+| **3.11** | **Mise à jour du sitemap** avec toutes les nouvelles pages et les vraies dates (suite de 1.12). | A·S8 / B·T5 | ⬜ | S | P2 |
+
+---
+
+# Lot 4 — Référencement externe et suivi IA
+
+Objectif : être cité par d'autres sites, mesurer les progrès. Durée estimée : continue, mois 3 puis tous les trimestres.
+
+| ID | Action | Origine | Statut | Effort | Prio. |
+|---|---|---|---|---|---|
+| **4.1** | **Google Search Console + Bing Webmaster Tools** : propriété « Domaine » `proxygirls.fr` (vérification DNS chez o2switch), envoi du sitemap, import dans Bing, IndexNow. À faire **dès le mois 1** pour avoir un état initial. | B·M1 | ❓ | S | **P1** |
+| **4.2** | **Mesure d'audience sans cookie** (Plausible, Matomo configuré sans cookie ou Umami — décision D4) : indicateurs et suivi des référents `chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`, `copilot.microsoft.com`. Mettre à jour la CSP (2.5) et les mentions légales. Le formulaire n'est pas mesuré non plus (B·M2). | B·M1, B·M2 ; A·§5.5 | ❓ | M | P3 |
+| **4.3** | **Fiche officielle et annuaires** : Journal officiel des associations (n° RNA), page publique HelloAsso complétée, profils LinkedIn/Instagram/Facebook alignés (même nom, même phrase de présentation, lien vers le site ; vérifier que Facebook est bien une *Page* et non un profil), Ville de Perpignan, Région Occitanie, 42 Perpignan, annuaires associatifs. Liste complète : AUDIT-SEO-IA.md §3.3. | B·L4 = B·G7 ; B·L5 ; B·L6 | ❓ | M | P2 |
+| **4.4** | **Liens entrants réalistes** (objectif : 8 à 12 liens qualifiés en 3 mois) : demander un lien à 42 Perpignan, Région Occitanie, BPCE-SI, Webedia ; communiqué à L'Indépendant et France Bleu Roussillon ; écoles et lycées ; réseaux femmes et numérique. Pas d'achat de liens. | B·§3.4 | ❓ | M | P2 |
+| **4.5** | **Google Business Profile** : à ne créer **que** si l'association a une permanence à une adresse précise (décision D7) ; sinon, concentrer l'effort sur 4.3. | B·L3 | ❓ | S | P3 |
+| **4.6** | **Wikidata** : créer l'élément « ProxyGirl's » quand 2 ou 3 sources indépendantes existent (Journal officiel, Région, presse). | B·§5.3 | ⬜ | S | P3 |
+| **4.7** | **Test de visibilité IA trimestriel** : 15 questions × ChatGPT, Perplexity, Claude, Gemini, Google AI Overviews, tableau de suivi (AUDIT-SEO-IA.md §5.5). **Premier passage avant les modifications du lot 3** pour avoir un point de départ, puis à M+3, M+6, M+9. | B·§5.5 | ⬜ | S | P2 |
+
+---
+
+## Ordre conseillé et dépendances
+
+1. **Lot 1** d'abord, dans cet ordre : 1.5 (version des fichiers) → 1.3, 1.4, 1.6 → 1.1 (publication) → 1.21 (vérifications). 1.9, 1.11, 1.13, 1.14 peuvent partir avec la même publication.
+2. **4.1 et le premier test de 4.7** dès le mois 1 (ils ne dépendent de rien).
+3. **2.7 (certificat)** : avant le 6 décembre 2026.
+4. **2.5 (CSP)** seulement après 1.4 (suppression des `onload` inline) ; **3.9** avant ou pendant 3.1-3.3.
+5. **3.10 (`llms.txt`)** et **3.11 (sitemap)** en dernier du lot 3.
+
+---
+
+# Informations à demander au bureau (liste unique)
+
+**Identité et mentions légales** (1.13, 2.4, 3.5)
+1. Date exacte de création / déclaration en préfecture.
+2. Numéro RNA (W66…) et, s'il existe, SIREN/SIRET.
+3. Adresse du siège social, et si l'association accepte de la publier ou de ne publier que « Perpignan ».
+4. Nom et fonction de la personne directrice de la publication.
+5. Objet statutaire.
+6. Coordonnées de l'hébergeur (o2switch d'après les en-têtes du serveur : à confirmer par le bureau et à reprendre du site de l'hébergeur).
+
+**Personnes** (3.5, 3.8)
+7. Prénoms, noms, rôles, photos et liens LinkedIn des deux fondatrices, avec leur **accord écrit** pour être nommées et balisées.
+8. Accord de toute femme vivante qui serait présentée comme « femme du mois » (balisage `Person`, photo).
+
+**Le nom et la présentation** (1.19, 3.7)
+9. Explication réelle du nom « ProxyGirl's » (pour la FAQ et pour lever la confusion avec les serveurs proxy).
+10. URL exactes de LinkedIn, Instagram, HelloAsso et **de la Page Facebook** (si elle existe).
+
+**Chiffres réels** (3.8, 4.4) — aucun chiffre n'a été inventé dans les audits
+11. Nombre de membres, d'étudiantes touchées, de rencontres et de visites organisées, de participantes par événement, de partenaires.
+
+**Événements** (1.19, 3.2, 3.6)
+12. **Année** de la visite BPCE-SI (29 octobre) et du meetup Webedia (17 juillet) ; année et date du déplacement à Barcelone ; lieux exacts et programmes.
+13. Calendrier des prochains rendez-vous et des ateliers annoncés « en cours de dev… ».
+14. Photos libres de droits et autorisations de droit à l'image des personnes visibles ; l'image `ImageExemple.webp` (« Groupe de femmes en formation ») est-elle une vraie photo de l'association ? (1.18, 2.8)
+
+**Financement et partenaires** (3.8, 4.4)
+15. Budget participatif : intitulé du projet lauréat, montant (si public), lien officiel de la Région.
+16. Accord des partenaires (42 Perpignan, Région Occitanie, BPCE-SI, Webedia) pour afficher leur logo et le nom du partenariat, et personne à contacter chez chacun pour demander un lien.
+
+**Presse** (3.8, 4.4)
+17. Date et lien de l'interview **France Bleu Roussillon** (photos sur le site), ainsi que de toute autre mention presse.
+
+**Adhésion et dons** (3.8, 2.4)
+18. Montant de la cotisation, qui peut adhérer (toute femme ? étudiantes seulement ?), reçus fiscaux et déductibilité des dons (ne rien affirmer sans confirmation).
+19. Confirmation, après test à la main, que les liens HelloAsso fonctionnent (1.21).
+
+**Portraits** (3.6)
+20. Critères de choix de la femme du mois, noms des auteures des textes, **dates réelles de publication** des 12 portraits (tous à « 2024-01-01 » dans le balisage, probablement inexact).
+
+**Formulaire et RGPD** (2.1, 2.4)
+21. Durée de conservation des messages reçus (12 mois ?) et base légale choisie ; qui lit la boîte `contact@`.
+
+**Accès techniques** (1.1, 2.7, 4.1)
+22. Accès à l'hébergement o2switch (FTP et DNS) et confirmation du renouvellement automatique du certificat ; accès administrateur aux comptes LinkedIn, Instagram, Facebook et HelloAsso ; qui publie le site aujourd'hui et comment.
+
+**Local** (4.5)
+23. L'association a-t-elle une permanence ou un lieu de rencontre régulier à une adresse précise ?
+
+---
+
+# Décisions que le bureau doit prendre
+
+| # | Décision | Options | Recommandation | Concerne |
+|---|---|---|---|---|
+| **D1** | Autoriser ou refuser l'**entraînement** des IA sur le contenu du site | Tout autoriser / bloquer GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended | Tout autoriser (contenu public et promotionnel). Bloquer l'entraînement n'empêche pas les citations en direct. | 1.11 |
+| **D2** | **Forme officielle du nom** | « ProxyGirl's » avec apostrophe droite ou courbe ; « ProxyGirls » pour les adresses web | « ProxyGirl's » partout dans les textes, une seule apostrophe | 1.19, 3.7, 4.3 |
+| **D3** | **Anti-spam du formulaire** | Limite par IP seule / Cloudflare Turnstile (service tiers) / ALTCHA (auto-hébergé) | ALTCHA ou Turnstile + limite par IP | 2.1 |
+| **D4** | **Mesure d'audience** | Aucune / Plausible / Matomo sans cookie / Umami | Un outil sans cookie, pour rester cohérent avec « pas de traceur » | 4.2 |
+| **D5** | Publier l'**adresse du siège** ? | Adresse complète / ville seulement | À décider selon la confidentialité des locaux ; les mentions légales exigent l'adresse du siège | 1.13, 3.5 |
+| **D6** | Publier les **noms des fondatrices** ? | Oui avec accord / non | Oui : c'est un fort signal de confiance | 3.5, 3.8 |
+| **D7** | **Fiche Google Business Profile** | Créer / ne pas créer | Seulement si permanence à une adresse précise | 4.5 |
+| **D8** | **URL des portraits** | Garder `/articles/…` / passer à `/femmes-inspirantes/…` (avec redirections 301) | Garder `/articles/` tant que rien ne l'impose | 3.1-3.3 |
+| **D9** | **Mise à jour du contenu** par les bénévoles | Fichiers JSON / générateur de site statique / petit CMS | JSON d'abord (effort moyen) | 3.4 |
+| **D10** | **Purger l'historique Git** (`node_modules`, `.vscode`) | Oui / non | Non, sauf contrainte de poids du dépôt | 2.9 |
+| **D11** | **Déploiement** | Manuel par FTP documenté / automatique (GitHub Actions) | Documenter d'abord, automatiser ensuite | 1.1 |
+| **D12** | **Femme du mois** | Rotation automatique selon le mois / portrait choisi à la main à chaque publication | Choix à la publication (cohérent pour les robots) | 1.15 |
+| **D13** | **Wikidata** | Créer l'élément quand les sources existent / ne pas créer | Créer au mois 3 | 4.6 |
+| **D14** | **Tutoiement ou vouvoiement** sur le site | Tu partout / vous partout | Tu partout (ton de la page) | 1.19 |
+
+---
+
+*Les audits d'origine restent inchangés, sauf la proposition de `robots.txt` et la ligne « page 404 » d'AUDIT-SEO-IA.md, corrigées pour ne pas laisser d'erreur dans le dépôt.*

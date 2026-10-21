@@ -74,11 +74,9 @@ export function initForm() {
                 if (isValid) {
                     input.setAttribute('aria-invalid', 'false');
                     errorElement.textContent = '';
-                    errorElement.setAttribute('aria-live', 'off');
                 } else {
                     input.setAttribute('aria-invalid', 'true');
                     errorElement.textContent = errorMessage;
-                    errorElement.setAttribute('aria-live', 'polite');
                 }
 
                 return isValid;
@@ -121,8 +119,8 @@ export function initForm() {
                 return;
             }
 
-            const submitBtn = form.querySelector('input[type="submit"]');
-            const originalText = submitBtn.value;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalHTML = submitBtn.innerHTML;
 
             // Créer ou récupérer le spinner
             let spinner = submitBtn.parentElement.querySelector('.submit-spinner');
@@ -134,7 +132,7 @@ export function initForm() {
             }
             spinner.classList.remove('hidden');
 
-            submitBtn.value = 'Envoi en cours...';
+            submitBtn.textContent = 'Envoi en cours...';
             submitBtn.disabled = true;
             formStatus.textContent = '';
             formStatus.className = 'form-status';
@@ -200,7 +198,7 @@ export function initForm() {
                             }
                         });
 
-                        submitBtn.value = originalText;
+                        submitBtn.innerHTML = originalHTML;
                         submitBtn.disabled = false;
                     } else {
                         // Masquer le spinner avant d'afficher les erreurs
@@ -216,7 +214,6 @@ export function initForm() {
                                 if (field && errorElement) {
                                     field.setAttribute('aria-invalid', 'true');
                                     errorElement.textContent = data.errors[fieldName];
-                                    errorElement.setAttribute('aria-live', 'polite');
                                 }
                             });
                             formStatus.textContent = 'Veuillez corriger les erreurs dans le formulaire.';
@@ -225,7 +222,7 @@ export function initForm() {
                             formStatus.setAttribute('tabindex', '-1');
                             formStatus.focus();
 
-                            submitBtn.value = originalText;
+                            submitBtn.innerHTML = originalHTML;
                             submitBtn.disabled = false;
                         } else {
                             throw new Error(data.error || 'Erreur lors de l\'envoi');
@@ -261,7 +258,7 @@ export function initForm() {
 
                     // Fallback : si ni erreur ni succès n'ont été gérés, restaurer l'état
                     if (!hasError && !hasSuccess) {
-                        submitBtn.value = originalText;
+                        submitBtn.innerHTML = originalHTML;
                         submitBtn.disabled = false;
                         if (spinner) {
                             spinner.classList.add('hidden');

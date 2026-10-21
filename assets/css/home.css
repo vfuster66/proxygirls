@@ -1,0 +1,9 @@
+/* ============================================
+   HOME.CSS - Page d'accueil
+   Importe les modules de la page d'accueil
+   (les articles et mentions légales restent sur style.css)
+   ============================================ */
+
+@import 'modules/base/_fonts.css';
+@import 'modules/components/_notifications.css';
+@import 'modules/home/_index.css';

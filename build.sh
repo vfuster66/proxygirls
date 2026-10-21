@@ -74,6 +74,14 @@ else
     rm "$TEMP_CSS"
 fi
 
+# Bundler et minifier le CSS de la page d'accueil (home.css)
+echo "📦 Bundling et minification du CSS de la page d'accueil..."
+TEMP_HOME_CSS=$(mktemp)
+CSS_PROCESSED=""
+(cd assets/css && resolve_css_imports "$(pwd)/home.css" "$(pwd)") > "$TEMP_HOME_CSS"
+csso "$TEMP_HOME_CSS" --output dist/assets/css/home.min.css
+rm "$TEMP_HOME_CSS"
+
 # Minifier le CSS critique
 echo "📦 Minification du CSS critique..."
 csso assets/css/critical.css --output dist/assets/css/critical.min.css

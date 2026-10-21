@@ -1,0 +1,133 @@
+/* ============================================
+   HOME - FEMME DU MOIS
+   ============================================ */
+
+.femme {
+  background: var(--nuit-bleu);
+  color: var(--blanc);
+  position: relative;
+  overflow: hidden;
+  --focus: var(--accent-light);
+}
+
+.femme .titre-section {
+  color: var(--blanc);
+}
+
+.femme .intro,
+.femme .prompt {
+  color: #b8b8c8;
+}
+
+.femme .prompt b {
+  color: var(--accent-light);
+}
+
+.profil {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  background: var(--blanc);
+  color: var(--nuit-bleu);
+  border: 4px solid var(--blanc);
+  border-radius: 28px;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  box-shadow: 10px 10px 0 var(--accent-doux);
+  --focus: var(--nuit-bleu);
+}
+
+.profil-photo {
+  aspect-ratio: 1;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--primary-pale);
+  border: 3px solid var(--nuit-bleu);
+}
+
+.profil-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profil .mois {
+  display: inline-block;
+  font: 700 0.9rem var(--mono);
+  background: var(--primary-dark);
+  color: var(--blanc);
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  margin-bottom: 0.9rem;
+}
+
+.profil h3 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  margin-bottom: 0.8rem;
+}
+
+.profil .description {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.2rem, 1.9vw, 1.4rem);
+  line-height: 1.5;
+}
+
+.profil .lire {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  font-weight: 700;
+  color: var(--nuit-bleu);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.profil-nav {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.rond {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 14px;
+  border: 3px solid var(--nuit-bleu);
+  background: var(--ciel);
+  color: var(--nuit-bleu);
+  font: 700 1.6rem var(--body);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--nuit-bleu);
+}
+
+.rond:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--nuit-bleu);
+}
+
+.compteur {
+  margin-left: 0.4rem;
+  font: 700 0.95rem var(--mono);
+}
+
+/* Clin d'œil : la licorne perchée sur la carte */
+.profil-licorne {
+  position: absolute;
+  top: -3.2rem;
+  right: 1.2rem;
+  width: 6.5rem;
+  height: auto;
+  transform: rotate(8deg);
+  filter: var(--contour-licorne) drop-shadow(0 0 10px rgba(255, 158, 245, 0.6));
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .profil {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profil-photo {
+    max-width: 220px;
+  }
+}

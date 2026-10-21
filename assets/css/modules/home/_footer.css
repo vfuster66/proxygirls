@@ -1,0 +1,49 @@
+/* ============================================
+   HOME - PIED DE PAGE
+   ============================================ */
+
+.pied {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--nuit-bleu) 100%);
+  color: var(--blanc);
+  padding-block: 2.6rem;
+  font-size: 1.15rem;
+  --focus: #ffffff;
+}
+
+.pied::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(/assets/img/decorative/bulles.webp) center/cover;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.pied .wrap {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.pied a {
+  color: var(--blanc);
+}
+
+.pied .code {
+  font-family: var(--mono);
+  color: var(--blanc);
+}
+
+.pied-licorne {
+  display: inline-block;
+  width: 2.4rem;
+  height: auto;
+  vertical-align: middle;
+  margin-inline: 0.3rem;
+  filter: var(--contour-licorne);
+}

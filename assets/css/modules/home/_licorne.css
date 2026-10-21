@@ -1,0 +1,21 @@
+/* ============================================
+   HOME - LICORNE BALADEUSE
+   ============================================ */
+
+.licorne-balade {
+  position: fixed;
+  left: 0;
+  bottom: 0.8rem;
+  z-index: 15;
+  width: clamp(72px, 9vw, 110px);
+  height: auto;
+  pointer-events: none;
+  will-change: transform;
+  filter: var(--contour-licorne) drop-shadow(0 0 14px rgba(255, 158, 245, 0.85));
+}
+
+@media print {
+  .licorne-balade {
+    display: none;
+  }
+}

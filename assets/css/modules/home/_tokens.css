@@ -1,0 +1,75 @@
+/* ============================================
+   HOME - VARIABLES (charte ProxyGirl's)
+   ============================================ */
+
+:root {
+  /* Couleurs de la charte */
+  --primary: #7995ae;
+  --primary-dark: #5a7a95;
+  --ciel: #9dc5de;
+  --accent: #ff00e6;
+  --accent-light: #ff4df0;
+  --nuit-bleu: #232e54; /* --color-text */
+  --mauve: #514b69; /* --color-text-light */
+  --nuit: #1a1a2e; /* fond sombre, texte posé sur le magenta */
+  --blanc: #ffffff;
+
+  /* Teintes dérivées des couleurs de la charte */
+  --primary-pale: #c9d5df; /* #7995ae mélangé à 60 % de blanc */
+  --accent-pale: #ffe0fc; /* #ff00e6 mélangé à 88 % de blanc */
+  --accent-doux: #ff9ef5; /* #ff00e6 mélangé à 62 % de blanc : grands aplats */
+  --accent-voile: #ffccfa; /* #ff00e6 mélangé à 80 % de blanc : fond du contact */
+  --accent-fonce: #b300a1; /* #ff00e6 assombri, pour du texte sur fond clair */
+  --succes: #2f7d32; /* #4caf50 assombri, pour du texte sur fond clair */
+  --erreur: #d32f2f;
+
+  /* Thème clair */
+  --fond: #f8f9fa;
+  --surface: #ffffff;
+  --texte: #232e54;
+  --texte-doux: #514b69;
+  --contour: #232e54;
+  --accent-texte: #b300a1;
+  --focus: #ff00e6;
+  --ombre: 6px 6px 0 var(--contour);
+  --ombre-s: 4px 4px 0 var(--contour);
+
+  --display: 'Amsterdam', 'Brush Script MT', cursive; /* réservé au logo « ProxyGirl's » */
+  --body: 'Anaktoria', Georgia, 'Times New Roman', serif;
+  --font-primary: var(--body); /* utilisé par les notifications partagées */
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Fin contour bleu nuit pour que la licorne nacrée ressorte sur fond clair */
+  --contour-licorne: drop-shadow(2px 0 0 #232e54) drop-shadow(-2px 0 0 #232e54)
+    drop-shadow(0 2px 0 #232e54) drop-shadow(0 -2px 0 #232e54);
+
+  --gouttiere: clamp(1.1rem, 4vw, 3rem);
+  --max: 1200px;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --fond: #1a1a2e;
+    --surface: #16213e;
+    --texte: #e8e8f0;
+    --texte-doux: #b8b8c8;
+    --contour: #e8e8f0;
+    --accent-texte: #ff00e6;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --fond: #1a1a2e;
+  --surface: #16213e;
+  --texte: #e8e8f0;
+  --texte-doux: #b8b8c8;
+  --contour: #e8e8f0;
+  --accent-texte: #ff00e6;
+  color-scheme: dark;
+}

@@ -1,0 +1,238 @@
+/* ============================================
+   HOME - SECTIONS (présentation, galerie)
+   ============================================ */
+
+section {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.entete-section {
+  max-width: 760px;
+  margin-bottom: clamp(2.2rem, 4vw, 3.2rem);
+}
+
+.prompt {
+  display: inline-block;
+  font: 700 0.95rem var(--mono);
+  color: var(--texte-doux);
+  margin-bottom: 1.2rem;
+}
+
+.prompt b {
+  color: var(--accent-texte);
+}
+
+.titre-section {
+  font-size: clamp(2.5rem, 5.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.intro {
+  font-size: clamp(1.25rem, 1.8vw, 1.4rem);
+  color: var(--texte-doux);
+  max-width: 60ch;
+}
+
+/* Qui sommes-nous */
+.histoire {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.histoire .grand {
+  font: 400 clamp(1.6rem, 2.8vw, 2.2rem) / 1.35 var(--body);
+  margin: 0;
+}
+
+.mission {
+  background: var(--ciel);
+  color: var(--nuit-bleu);
+  border: 3px solid var(--contour);
+  border-radius: 22px;
+  padding: 1.6rem 1.7rem;
+  box-shadow: var(--ombre);
+  transform: rotate(1deg);
+  position: relative;
+}
+
+.mission h3 {
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.mission p {
+  margin: 0;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carte {
+  border: 3px solid var(--contour);
+  border-radius: 22px;
+  padding: 1.7rem;
+  box-shadow: var(--ombre);
+  color: var(--nuit-bleu);
+  transition: transform 0.2s ease;
+}
+
+.carte:hover {
+  transform: rotate(-1.5deg) translateY(-4px);
+}
+
+.carte:nth-child(1) {
+  background: var(--primary-pale);
+}
+
+.carte:nth-child(2) {
+  background: var(--accent-pale);
+}
+
+.carte:nth-child(3) {
+  background: var(--blanc);
+}
+
+.carte .ico {
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--nuit-bleu);
+  margin-bottom: 1.2rem;
+  background: var(--ciel);
+}
+
+.carte:nth-child(2) .ico {
+  background: var(--primary-dark);
+  color: var(--blanc);
+}
+
+.carte:nth-child(3) .ico {
+  background: var(--accent-doux);
+  color: var(--nuit);
+}
+
+.carte .ico svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.carte h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.carte p {
+  margin: 0;
+  color: var(--mauve);
+}
+
+.bientot {
+  margin-top: 2.2rem;
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  border: 3px dashed var(--contour);
+  border-radius: 22px;
+  padding: 1.4rem 1.6rem;
+}
+
+.bientot .etiquette {
+  flex: none;
+  font: 700 0.85rem var(--mono);
+  background: var(--nuit-bleu);
+  color: var(--ciel);
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+}
+
+.bientot p {
+  margin: 0;
+}
+
+@media (max-width: 880px) {
+  .histoire,
+  .cartes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bientot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Galerie */
+.galerie {
+  padding-top: 0;
+}
+
+.mur {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+
+.mur figure {
+  margin: 0;
+  background: var(--blanc);
+  border: 3px solid var(--contour);
+  padding: 8px 8px 2.3rem;
+  border-radius: 6px;
+  box-shadow: var(--ombre-s);
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.mur figure:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.mur figure:nth-child(even) {
+  transform: rotate(2deg) translateY(14px);
+}
+
+.mur figure:hover {
+  transform: rotate(0) scale(1.03);
+  z-index: 2;
+}
+
+.mur img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: 100%;
+}
+
+.mur figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 0.4rem;
+  color: var(--nuit-bleu);
+  font: 700 1.05rem var(--body);
+}
+
+@media (max-width: 880px) {
+  .mur {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte,
+  .mur figure {
+    transition: none;
+  }
+}

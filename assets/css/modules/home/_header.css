@@ -1,0 +1,132 @@
+/* ============================================
+   HOME - EN-TÊTE
+   ============================================ */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--primary-dark);
+}
+
+.entete {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--primary-dark);
+  border-bottom: 3px solid var(--nuit-bleu);
+  --focus: #ffffff;
+}
+
+.entete .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5rem;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--blanc);
+  font: 400 2.3rem/1.8 var(--display);
+  padding-top: 0.35rem;
+}
+
+.logo img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  background: var(--ciel);
+  border: 3px solid var(--nuit-bleu);
+  border-radius: 50%;
+  padding: 5px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.logo:hover img {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.nav ul {
+  display: flex;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav a:not(.btn) {
+  color: var(--blanc);
+  text-decoration: none;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.nav a:not(.btn):hover {
+  background: var(--nuit-bleu);
+}
+
+.nav .btn {
+  padding: 0.7rem 1.1rem;
+  margin-left: 0.5rem;
+  box-shadow: 3px 3px 0 var(--nuit-bleu);
+  font-size: 1.1rem;
+}
+
+.menu-btn {
+  display: none;
+  background: var(--ciel);
+  border: 3px solid var(--nuit-bleu);
+  color: var(--nuit-bleu);
+  border-radius: 12px;
+  padding: 0.5rem 0.9rem;
+  font: 700 1.1rem var(--body);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--nuit-bleu);
+}
+
+@media (max-width: 880px) {
+  .logo {
+    font-size: 1.9rem;
+  }
+
+  .menu-btn {
+    display: inline-block;
+  }
+
+  .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--primary-dark);
+    border-bottom: 3px solid var(--nuit-bleu);
+    display: none;
+  }
+
+  .nav.ouvert {
+    display: block;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem var(--gouttiere) 1.4rem;
+  }
+
+  .nav a:not(.btn) {
+    padding: 0.85rem 0.5rem;
+    font-size: 1.3rem;
+  }
+
+  .nav .btn {
+    margin: 0.6rem 0 0;
+    justify-content: center;
+  }
+}
