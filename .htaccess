@@ -67,6 +67,13 @@ RedirectMatch 403 ^/\.git/.*$
 </IfModule>
 
 <IfModule mod_headers.c>
+    # HTML : toujours revalider, pour que les nouveaux ?v= des CSS/JS soient pris en compte
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # CSS, JS, images, polices : un an. Les CSS/JS changent d'adresse (?v=) à chaque modification ;
+    # une image ou une police ne doit jamais être remplacée sous le même nom (voir README)
     <FilesMatch "\.(css|js|webp|png|jpg|jpeg|svg|woff|woff2|ttf)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>

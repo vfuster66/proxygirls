@@ -8,8 +8,11 @@ echo "🚀 Démarrage du build..."
 
 # Fonctionne aussi bien depuis un clone neuf : tout passe par npm (npm install)
 ESBUILD="npx --no-install esbuild"
-# Navigateurs visés par les bundles JS et CSS
-TARGET="--target=chrome90,firefox90,safari14,edge90"
+# Navigateurs visés par les bundles JS et CSS.
+# Safari 14.1 est le minimum : Safari 14.0 n'est de toute façon pas pleinement pris en charge
+# (les <dialog> exigent iOS 15.4, action C7) et esbuild le classe parmi les navigateurs sans
+# déstructuration fiable.
+TARGET="--target=chrome90,firefox90,safari14.1,edge90"
 
 # CSS principal (portraits et mentions légales) : bundle, purge et minification
 echo "📦 Bundling, purge et minification du CSS..."
@@ -32,5 +35,5 @@ $ESBUILD assets/js/home.js --bundle --minify --format=esm $TARGET --legal-commen
 $ESBUILD assets/js/main.js --bundle --minify --format=esm $TARGET --legal-comments=none \
     --outfile=assets/js/main.min.js --log-level=warning
 
-echo "✅ Build terminé !"
+echo "✅ Compilation terminée"
 echo "📝 Fichiers générés dans assets/ : style.min.css, home.min.css, critical.min.css, home.min.js, main.min.js"

@@ -67,10 +67,15 @@ Le script de build effectue :
 - ✅ Bundling et minification du CSS de l'accueil, en un seul fichier (`home.min.css`)
 - ✅ Minification du CSS critique (`critical.min.css`)
 - ✅ Bundling et minification du JavaScript avec esbuild (`home.min.js` pour l'accueil, `main.min.js` pour les autres pages)
+- ✅ Versionnage (`scripts/version.js`) : ajoute à chaque lien CSS/JS des pages HTML un `?v=` égal à l'empreinte du fichier (8 caractères), et met à jour les `lastmod` du `sitemap.xml`. Le script s'arrête avec une erreur si un lien CSS/JS n'a pas de `?v=` (pour un nouveau lien, écrire `?v=00000000`, le build mettra la bonne valeur)
 
 Les 5 fichiers construits (`assets/css/style.min.css`, `home.min.css`, `critical.min.css` et `assets/js/home.min.js`, `main.min.js`) **sont versionnés** : les pages HTML pointent dessus et le site est déployé tel quel.
 
 > **Règle : toujours lancer `npm run build` avant de commiter une modification de CSS ou de JavaScript.** Sinon les fichiers construits ne correspondent plus aux sources et le site en ligne n'affiche pas la modification.
+
+**Cache du navigateur** (`.htaccess`) : le HTML n'est jamais mis en cache (`no-cache`), donc une visiteuse reçoit toujours les derniers `?v=`. Les CSS, JS, images et polices sont gardés un an (`immutable`) : leur adresse doit donc changer quand leur contenu change. Pour les CSS et JS, c'est le `?v=` qui s'en charge.
+
+> **Règle : ne jamais remplacer une image ou une police sous le même nom : la renommer** (par exemple `ada.webp` → `ada-2.webp`) et mettre à jour les pages qui l'utilisent. Les images et polices n'ont pas de `?v=` : sous le même nom, les visiteuses déjà venues garderaient l'ancienne pendant un an.
 
 ## 🧪 Tester le site en local
 
