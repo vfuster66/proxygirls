@@ -45,7 +45,7 @@ proxygirls/
 │   └── img/                  # Images optimisées (WebP)
 ├── articles/                 # Articles sur les femmes du numérique
 ├── legal/                    # Pages légales
-├── dist/                     # Fichiers de production (générés)
+├── DEPLOIEMENT.md            # Procédure de mise en ligne
 ├── build.sh                  # Script de build
 ├── postcss.config.js         # Configuration PostCSS
 └── package.json              # Dépendances et scripts
@@ -181,26 +181,9 @@ Les classes suivantes sont préservées par PurgeCSS :
 
 ## 🚢 Déploiement
 
-Les fichiers de production sont générés dans le dossier `dist/` :
+Le site est publié tel qu’il est dans le dépôt : il n’y a pas de dossier `dist/` ni de build sur le serveur. Les fichiers construits (`*.min.css`, `*.min.js`) sont commités avec les sources.
 
-- Fichiers HTML
-- Assets minifiés (CSS, JS)
-- Images et polices
-
-### Production
-
-1. Exécuter le build :
-
-   ```bash
-   npm run build
-   ```
-
-2. Déployer le contenu du dossier `dist/` sur votre serveur
-
-3. Configurer le serveur pour :
-   - Compression gzip/brotli
-   - Cache des assets statiques
-   - Redirection HTTPS
+La procédure complète (préparation, fichiers à envoyer, contrôles, retour en arrière) est dans [DEPLOIEMENT.md](DEPLOIEMENT.md).
 
 ## 📊 Performance
 

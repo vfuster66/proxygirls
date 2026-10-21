@@ -1,0 +1,233 @@
+// Tests dans le navigateur headless : npm run test:navigateur
+// Démarre le serveur PHP local, ouvre les pages dans Chrome, puis arrête le serveur.
+// Chrome doit être installé (variable CHROME_PATH pour indiquer un autre exécutable).
+import { spawn } from 'node:child_process';
+import { chromium } from 'playwright-core';
+
+const PORT = process.env.PORT || '8765';
+const BASE = `http://localhost:${PORT}`;
+const PAGES = [
+    { nom: 'accueil', chemin: '/' },
+    { nom: 'portrait', chemin: '/articles/barbara-liskov.html' },
+    { nom: 'mentions légales', chemin: '/legal/mentions-legales.html' },
+];
+const TAILLES = [
+    { nom: '1280 px', width: 1280, height: 800 },
+    { nom: '390 px', width: 390, height: 844 },
+];
+// Défauts déjà notés au PLAN.md : signalés « connus », ils ne font pas échouer les tests.
+const CONNUS = [
+    { motif: /\/favicon\.ico$/, plan: '1.8' },
+];
+
+const resultats = [];
+function noter(nom, ok, detail = '') {
+    resultats.push({ nom, ok, detail });
+    console.log(`${ok ? '✅' : '❌'} ${nom}${detail ? ` — ${detail}` : ''}`);
+}
+
+function demarrerServeur() {
+    const serveur = spawn('php', ['-d', 'sendmail_path=/usr/bin/true', '-S', `localhost:${PORT}`], {
+        env: { ...process.env, PHP_CLI_SERVER_WORKERS: '4' },
+        stdio: 'ignore',
+    });
+    serveur.on('error', e => { console.error(`PHP introuvable : ${e.message}`); process.exit(2); });
+    return serveur;
+}
+
+async function attendreServeur() {
+    for (let i = 0; i < 50; i++) {
+        try {
+            const r = await fetch(`${BASE}/`);
+            if (r.ok) return;
+        } catch { /* pas encore prêt */ }
+        await new Promise(r => setTimeout(r, 100));
+    }
+    throw new Error(`Le serveur PHP ne répond pas sur ${BASE}`);
+}
+
+// Ouvre une page en relevant erreurs de console, erreurs JavaScript et requêtes en échec
+async function ouvrir(context, chemin) {
+    const page = await context.newPage();
+    const problemes = [];
+    const connus = [];
+    const signaler = (texte, url = '') => {
+        const connu = CONNUS.find(c => c.motif.test(url));
+        (connu ? connus : problemes).push(connu ? `${texte} (connu, PLAN ${connu.plan})` : texte);
+    };
+    page.on('console', m => {
+        if (m.type() !== 'error') return;
+        // Le message « Failed to load resource » est déjà couvert par l'écouteur de réponses
+        if (/Failed to load resource/.test(m.text())) return;
+        signaler(`console : ${m.text()}`);
+    });
+    page.on('pageerror', e => signaler(`erreur JS : ${e.message}`));
+    page.on('requestfailed', r => signaler(`requête en échec : ${r.url()}`, r.url()));
+    page.on('response', r => {
+        if (r.status() >= 400) signaler(`HTTP ${r.status()} : ${r.url()}`, r.url());
+    });
+    const reponse = await page.goto(BASE + chemin, { waitUntil: 'load' });
+    return { page, reponse, problemes, connus };
+}
+
+async function testerPages(browser) {
+    for (const t of TAILLES) {
+        const context = await browser.newContext({ viewport: { width: t.width, height: t.height } });
+        for (const p of PAGES) {
+            const { page, reponse, problemes, connus } = await ouvrir(context, p.chemin);
+            await page.waitForTimeout(300);
+            const titre = await page.title();
+            const h1 = await page.locator('h1').count();
+            const erreurs = [...problemes];
+            if (reponse.status() !== 200) erreurs.push(`statut ${reponse.status()}`);
+            if (!titre) erreurs.push('title vide');
+            if (h1 !== 1) erreurs.push(`${h1} h1 au lieu de 1`);
+            const detail = erreurs.length ? erreurs.join(' ; ') : connus.join(' ; ');
+            noter(`${p.nom} à ${t.nom}`, erreurs.length === 0, detail);
+            await page.close();
+        }
+        await context.close();
+    }
+}
+
+async function tester404(browser) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const reponse = await page.goto(`${BASE}/page-qui-n-existe-pas.html`);
+    noter('adresse inexistante : statut 404', reponse.status() === 404, `reçu ${reponse.status()}`);
+    await context.close();
+}
+
+async function testerMenuMobile(browser) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const { page } = await ouvrir(context, '/');
+    const bouton = page.locator('.menu-btn');
+    await bouton.click();
+    const ouvert = (await bouton.getAttribute('aria-expanded')) === 'true'
+        && await page.locator('#nav.ouvert').count() === 1;
+    await page.keyboard.press('Escape');
+    const ferme = (await bouton.getAttribute('aria-expanded')) === 'false'
+        && await page.locator('#nav.ouvert').count() === 0;
+    const focus = await page.evaluate(() => document.activeElement?.classList.contains('menu-btn'));
+    noter('menu mobile : ouvre, ferme avec Échap, rend le focus au bouton', ouvert && ferme && focus,
+        `ouvert=${ouvert} fermé=${ferme} focus=${focus}`);
+    await context.close();
+}
+
+// Le portrait écrit dans le HTML doit être celui que le script affiche pour le même mois
+async function testerFemmeDuMois(browser) {
+    const lire = page => page.evaluate(() => ({
+        mois: document.getElementById('fdm-mois').textContent.trim(),
+        nom: document.getElementById('fdm-nom').textContent.trim(),
+        texte: document.getElementById('fdm-texte').textContent.trim(),
+        href: document.getElementById('fdm-lien').getAttribute('href'),
+        lien: document.getElementById('fdm-lien').textContent.replace(/\s+/g, ' ').trim(),
+        src: document.getElementById('fdm-img').getAttribute('src'),
+        alt: document.getElementById('fdm-img').getAttribute('alt'),
+        compteur: document.getElementById('fdm-compteur').textContent.trim(),
+    }));
+
+    const sansScript = await browser.newContext({ javaScriptEnabled: false });
+    const pageHtml = await sansScript.newPage();
+    await pageHtml.goto(BASE + '/');
+    const html = await lire(pageHtml);
+    await sansScript.close();
+
+    const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const m = html.mois.match(/· (\S+) (\d{4})$/);
+    if (!m || !MOIS.includes(m[1])) {
+        noter('femme du mois : HTML = affichage après script', false, `mois illisible : « ${html.mois} »`);
+        return;
+    }
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.clock.setFixedTime(new Date(Number(m[2]), MOIS.indexOf(m[1]), 15, 12));
+    await page.goto(BASE + '/');
+    await page.waitForTimeout(300);
+    const script = await lire(page);
+    const differences = Object.keys(html).filter(k => html[k] !== script[k]);
+    noter('femme du mois : HTML = affichage après script', differences.length === 0,
+        differences.length ? `champs différents : ${differences.join(', ')}` : `${m[1]} ${m[2]}`);
+    await context.close();
+}
+
+async function testerFormulaire(browser) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const { page } = await ouvrir(context, '/');
+    let appels = 0;
+    let reponseContact = { status: 200, body: { success: true, message: 'Message envoyé (simulé).' } };
+    await page.route('**/get_csrf_token.php', r => r.fulfill({ json: { csrf_token: 'jeton-de-test' } }));
+    await page.route('**/contact.php', r => {
+        appels++;
+        if (reponseContact === 'coupure') return r.abort('failed');
+        return r.fulfill({ status: reponseContact.status, json: reponseContact.body });
+    });
+    const remplir = async () => {
+        await page.fill('#name', 'Dupont');
+        await page.fill('#firstname', 'Marie');
+        await page.fill('#email', 'marie+asso@example.fr');
+        await page.fill('#message', 'Bonjour, ceci est un message de test.');
+    };
+    const envoyer = () => page.locator('form button[type="submit"]').click();
+    const bouton = page.locator('form button[type="submit"]');
+    const statut = page.locator('.form-status');
+
+    // 1. Champs vides : refus dans le navigateur, aucun appel au serveur
+    await envoyer();
+    await page.waitForTimeout(200);
+    noter('formulaire : champs vides refusés sans appel serveur',
+        appels === 0 && await statut.evaluate(e => e.classList.contains('error')), `appels=${appels}`);
+
+    // 2. Succès simulé : message affiché, champs vidés, bouton utilisable
+    await remplir();
+    await envoyer();
+    await page.waitForSelector('.form-status.success');
+    noter('formulaire : succès simulé (200)',
+        (await page.inputValue('#name')) === '' && await bouton.isEnabled(), 'champs vidés, bouton actif');
+
+    // 3. Refus 400 : l'erreur s'affiche sous le champ
+    reponseContact = { status: 400, body: { success: false, errors: { message: 'Le message doit contenir au moins 10 caractères.' } } };
+    await remplir();
+    await envoyer();
+    await page.waitForSelector('#message-error:not(:empty)');
+    noter('formulaire : erreur 400 sous le champ',
+        (await page.textContent('#message-error')).includes('au moins 10') && await bouton.isEnabled());
+
+    // 4. Erreur 500 : bouton réactivé, saisie conservée
+    reponseContact = { status: 500, body: { success: false, error: 'Erreur serveur simulée.' } };
+    await envoyer();
+    await page.waitForSelector('.form-status.error');
+    noter('formulaire : erreur 500, bouton réactivé et saisie conservée',
+        await bouton.isEnabled() && (await page.inputValue('#name')) === 'Dupont');
+
+    // 5. Coupure réseau : même exigence
+    reponseContact = 'coupure';
+    await envoyer();
+    await page.waitForFunction(() => /connexion/.test(document.querySelector('.form-status').textContent));
+    noter('formulaire : coupure réseau, bouton réactivé et saisie conservée',
+        await bouton.isEnabled() && (await page.inputValue('#message')).startsWith('Bonjour'));
+    await context.close();
+}
+
+const serveur = demarrerServeur();
+let browser;
+try {
+    await attendreServeur();
+    browser = await chromium.launch(process.env.CHROME_PATH
+        ? { executablePath: process.env.CHROME_PATH }
+        : { channel: 'chrome' });
+    await testerPages(browser);
+    await tester404(browser);
+    await testerMenuMobile(browser);
+    await testerFemmeDuMois(browser);
+    await testerFormulaire(browser);
+} catch (e) {
+    noter('exécution des tests', false, e.message);
+} finally {
+    if (browser) await browser.close();
+    serveur.kill();
+}
+
+const echecs = resultats.filter(r => !r.ok);
+console.log(`\n${resultats.length - echecs.length}/${resultats.length} contrôles réussis`);
+process.exit(echecs.length ? 1 : 0);

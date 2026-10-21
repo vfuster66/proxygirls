@@ -9,7 +9,9 @@
     "scripts": {
         "build": "./build.sh && node scripts/version.js",
         "postinstall": "echo 'Dépendances installées'",
-        "validate": "html-validate index.html 'legal/*.html' 'articles/*.html'"
+        "validate": "html-validate index.html 'legal/*.html' 'articles/*.html'",
+        "test:navigateur": "node tests/navigateur/run.mjs",
+        "femme-du-mois": "node scripts/femme-du-mois.js"
     },
     "devDependencies": {
         "@fullhuman/postcss-purgecss": "^6.0.0",
