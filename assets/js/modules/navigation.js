@@ -200,29 +200,30 @@ export function initSmoothScroll() {
         });
 
         if (navLinks.length > 0) {
-            const sections = Array.from(navLinks).map(link => {
-                const href = link.getAttribute('href');
-                return href && href !== '#' ? document.querySelector(href) : null;
-            }).filter(Boolean);
+            // Seuls les liens d'ancre de la page courante (« #… ») sont suivis ;
+            // les liens vers une autre page (« /#presentation ») sont laissés au navigateur.
+            const tracked = Array.from(navLinks)
+                .map(link => {
+                    const href = link.getAttribute('href');
+                    const section = href && href.startsWith('#') && href !== '#' ? document.querySelector(href) : null;
+                    return section ? { link, section } : null;
+                })
+                .filter(Boolean);
 
             window.addEventListener('scroll', function () {
                 const scrollPos = window.pageYOffset + 100;
 
-                sections.forEach((section, index) => {
-                    if (!section) return;
-
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.offsetHeight;
+                tracked.forEach(item => {
+                    const sectionTop = item.section.offsetTop;
+                    const sectionHeight = item.section.offsetHeight;
 
                     if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-                        navLinks.forEach(link => {
-                            link.classList.remove('active');
-                            link.removeAttribute('aria-current');
+                        navLinks.forEach(l => {
+                            l.classList.remove('active');
+                            l.removeAttribute('aria-current');
                         });
-                        if (navLinks[index]) {
-                            navLinks[index].classList.add('active');
-                            navLinks[index].setAttribute('aria-current', 'page');
-                        }
+                        item.link.classList.add('active');
+                        item.link.setAttribute('aria-current', 'page');
                     }
                 });
             });
