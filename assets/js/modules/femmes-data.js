@@ -5,14 +5,14 @@
 export const femmes = [
     {
         name: 'Ada Lovelace',
-        description: 'Ada Lovelace est une pionnière de la science informatique. Elle est principalement connue pour avoir réalisé le premier véritable programme informatique, lors de son travail sur un ancêtre de l\'ordinateur : la machine analytique de Charles Babbage.',
+        description: 'Ada Lovelace est une pionnière de la science informatique. Elle est principalement connue pour avoir réalisé le premier véritable programme informatique, lors de son travail sur un ancêtre de l’ordinateur : la machine analytique de Charles Babbage.',
         image: './assets/img/articles/ada.webp',
         link: 'articles/ada-lovelace.html',
         alt: 'Portrait d\'Ada Lovelace, pionnière de l\'informatique'
     },
     {
         name: 'Grace Hopper',
-        description: 'Pionnière du langage machine vers langage naturel. Elle a inventé le premier compilateur et contribué au langage COBOL, rendant la programmation accessible à un plus grand nombre de personnes.',
+        description: 'Pionnière de la programmation, elle a conçu l’un des premiers compilateurs et contribué au langage COBOL, rendant la programmation accessible à un plus grand nombre de personnes.',
         image: './assets/img/articles/grace.webp',
         link: 'articles/grace-hopper.html',
         alt: 'Portrait de Grace Hopper, pionnière de la programmation'
@@ -26,49 +26,49 @@ export const femmes = [
     },
     {
         name: 'Margaret Hamilton',
-        description: 'Cheffe de l\'équipe logiciel d\'Apollo. Elle a inventé le concept de "software engineering" et conçu le programme embarqué du module lunaire, essentiel au succès de la mission Apollo 11.',
+        description: 'Cheffe de l’équipe logiciel d’Apollo. Elle a inventé le concept de "software engineering" et conçu le programme embarqué du module lunaire, essentiel au succès de la mission Apollo 11.',
         image: './assets/img/articles/margaret.webp',
         link: 'articles/margaret-hamilton.html',
         alt: 'Portrait de Margaret Hamilton, pionnière du software engineering'
     },
     {
         name: 'Hedy Lamarr',
-        description: 'Inventrice du saut de fréquence, technologie à l\'origine du Wi-Fi, du Bluetooth et du GPS. Actrice hollywoodienne et inventrice de génie, elle a révolutionné les télécommunications modernes.',
+        description: 'Inventrice du saut de fréquence, technique dont s’inspirent le Bluetooth et certaines normes Wi-Fi. Actrice hollywoodienne et inventrice de génie, elle a révolutionné les télécommunications modernes.',
         image: './assets/img/articles/hedy.webp',
         link: 'articles/hedy-lamarr.html',
         alt: 'Portrait d\'Hedy Lamarr, inventrice du saut de fréquence'
     },
     {
         name: 'Joan Clarke',
-        description: 'Crypto-analyste à Bletchley Park et collaboratrice d\'Alan Turing. Elle a contribué au décryptage d\'Enigma pendant la Seconde Guerre mondiale, raccourcissant la guerre de plusieurs années.',
+        description: 'Crypto-analyste à Bletchley Park et collaboratrice d’Alan Turing. Elle a contribué au décryptage d’Enigma pendant la Seconde Guerre mondiale, raccourcissant la guerre de plusieurs années.',
         image: './assets/img/articles/joan.webp',
         link: 'articles/joan-clarke.html',
         alt: 'Portrait de Joan Clarke, crypto-analyste de Bletchley Park'
     },
     {
         name: 'Mary Kenneth Keller',
-        description: 'Première femme docteure en informatique aux États-Unis. Elle a participé au développement du langage BASIC pour démocratiser la programmation et rendre l\'informatique accessible à tous.',
+        description: 'Première femme docteure en informatique aux États-Unis. Elle a participé au développement du langage BASIC pour démocratiser la programmation et rendre l’informatique accessible à tous.',
         image: './assets/img/articles/mary.webp',
         link: 'articles/mary-kenneth-keller.html',
         alt: 'Portrait de Mary Kenneth Keller, première docteure en informatique'
     },
     {
         name: 'Frances Allen',
-        description: 'Pionnière des optimisations de compilateurs. Première femme à recevoir le prestigieux prix Turing pour ses contributions fondamentales à l\'optimisation de compilateurs et à l\'ingénierie logicielle.',
+        description: 'Pionnière des optimisations de compilateurs. Première femme à recevoir le prestigieux prix Turing pour ses contributions fondamentales à l’optimisation de compilateurs et à l’ingénierie logicielle.',
         image: './assets/img/articles/frances.webp',
         link: 'articles/frances-allen.html',
         alt: 'Portrait de Frances Allen, première femme prix Turing'
     },
     {
         name: 'Radia Perlman',
-        description: 'Surnommée la "mère de l\'Internet". Elle a inventé le protocole STP (Spanning Tree Protocol), essentiel au fonctionnement des réseaux modernes et utilisé dans pratiquement tous les réseaux Ethernet du monde.',
+        description: 'Surnommée la "mère de l’Internet". Elle a inventé le protocole STP (Spanning Tree Protocol), essentiel au fonctionnement des réseaux modernes et utilisé dans pratiquement tous les réseaux Ethernet du monde.',
         image: './assets/img/articles/radia.webp',
         link: 'articles/radia-perlman.html',
         alt: 'Portrait de Radia Perlman, mère de l\'Internet'
     },
     {
         name: 'Barbara Liskov',
-        description: 'Pionnière de la programmation orientée objet. Elle a introduit le Liskov Substitution Principle, fondement de l\'ingénierie logicielle moderne, et est lauréate du prix Turing.',
+        description: 'Pionnière de la programmation orientée objet. Elle a introduit le Liskov Substitution Principle, fondement de l’ingénierie logicielle moderne, et est lauréate du prix Turing.',
         image: './assets/img/articles/barbara.webp',
         link: 'articles/barbara-liskov.html',
         alt: 'Portrait de Barbara Liskov, pionnière de la programmation orientée objet'
@@ -82,7 +82,7 @@ export const femmes = [
     },
     {
         name: 'Fei-Fei Li',
-        description: 'Pionnière de l\'intelligence artificielle moderne et de la vision par ordinateur. Créatrice d\'ImageNet, base de données qui a révolutionné le deep learning et marqué le début de l\'ère moderne de l\'IA.',
+        description: 'Pionnière de l’intelligence artificielle moderne et de la vision par ordinateur. Créatrice d’ImageNet, base de données qui a révolutionné le deep learning et marqué le début de l’ère moderne de l’IA.',
         image: './assets/img/articles/fei.webp',
         link: 'articles/fei-fei-li.html',
         alt: 'Portrait de Fei-Fei Li, pionnière de l\'intelligence artificielle'
