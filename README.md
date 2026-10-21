@@ -90,11 +90,13 @@ Puis ouvrir http://localhost:8000.
 **Valider le HTML** (accueil, mentions légales et portraits, avec [html-validate](https://html-validate.org), configuré dans `.htmlvalidate.json`) :
 
 ```bash
-npm install --legacy-peer-deps   # une seule fois
+npm install   # une seule fois (npm 11 ou plus récent, voir ci-dessous)
 npm run validate
 ```
 
 Seule l'alerte `no-inline-style` des mentions légales est attendue (voir l'action 2.5 du `PLAN.md`).
+
+> **npm 11 minimum.** Avec npm 10 (fourni avec Node 20), `npm install` échoue sur une erreur `Cannot read properties of null (reading 'edgesOut')` : c'est un défaut d'npm 10 dans la résolution des dépendances optionnelles de html-validate, corrigé dans npm 11. Pour mettre npm à jour : `npm install -g npm@11`. Le fichier `package-lock.json` est versionné pour que tout le monde installe exactement les mêmes versions.
 
 ## 🎨 Technologies utilisées
 

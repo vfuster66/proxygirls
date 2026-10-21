@@ -2,6 +2,9 @@
     "name": "proxygirls",
     "version": "1.0.0",
     "description": "Site web ProxyGirl's",
+    "engines": {
+        "npm": ">=11"
+    },
     "scripts": {
         "build": "./build.sh",
         "postinstall": "echo 'Dépendances installées'",
