@@ -69,6 +69,24 @@ Le script de build effectue :
 - ✅ Copie des assets (images, polices)
 - ✅ Copie des fichiers minifiés dans `assets/` pour le développement
 
+## 🧪 Tester le site en local
+
+Le formulaire de contact a besoin de PHP. Depuis la racine du dépôt :
+
+```bash
+PHP_CLI_SERVER_WORKERS=4 php -d sendmail_path=/usr/bin/true -S localhost:8000
+```
+
+Puis ouvrir http://localhost:8000.
+
+- `PHP_CLI_SERVER_WORKERS=4` : le serveur PHP intégré traite sinon une seule connexion à la fois et peut se bloquer quand le navigateur en ouvre plusieurs.
+- `sendmail_path=/usr/bin/true` : aucun vrai mail n'est envoyé (sans cela, l'envoi échoue en local avec une erreur 500, faute de serveur de messagerie).
+
+**Deux précautions pour tester l'envoi du formulaire :**
+
+1. **Écrire un message d'au moins 10 caractères** : en dessous, le formulaire affiche l'erreur « Le message doit contenir au moins 10 caractères. » (le serveur refuse aussi le message avec une erreur 400).
+2. **Attendre 30 secondes entre deux envois réussis** : le serveur refuse un second envoi trop rapproché (erreur 429).
+
 ## 🎨 Technologies utilisées
 
 ### Frontend

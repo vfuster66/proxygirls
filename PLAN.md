@@ -13,7 +13,7 @@
 Chaque action du plan a **un identifiant unique** (`1.1`, `2.3`…) et cite les identifiants d'origine. Quand les deux audits décrivent le même problème, ils sont regroupés sous un seul numéro (colonne « Origine », signe `=`).
 
 **Statuts**
-- ✅ **Fait** : présent dans le dossier de travail de la branche `refonte-charte`. **Attention : rien n'est commité** (la branche n'a aucun commit au-delà de `f8db574`) **ni publié** (le site en ligne est l'ancienne version). « Fait » veut donc dire « corrigé dans les fichiers locaux ».
+- ✅ **Fait** : présent dans la branche `refonte-charte`. Les commits `ed4cf88` (refonte, audits, plan, formulaire) et `b864585` (suppression d'un ancien rapport Lighthouse) sont sur GitHub ; les corrections faites depuis sont dans le dossier de travail tant qu'elles ne sont pas commitées. **Rien n'est encore publié** : le site en ligne est toujours l'ancienne version, et `main` n'a pas été modifiée.
 - 🟡 **Partiel** : commencé, reste à finir.
 - ⬜ **À faire.**
 - ❓ **Bloqué** : il manque une information ou une décision du bureau (voir la liste finale).
@@ -34,6 +34,7 @@ Effort : **S** (< 1 h), **M** (demi-journée), **L** (plusieurs jours). Priorit�
 | Génération de `home.min.css` ajoutée au script de build | A·P3 (partiel) | `build.sh` (diff) ; `index.html` pointe encore sur `home.css` (voir 1.6) |
 | Police JetBrains Mono (31 Ko, `woff2`) ajoutée pour le terminal | — | `_fonts.css`, `assets/fonts/JetBrainsMono.woff2` |
 | Ancien rapport Lighthouse `proxygirls.fr-20251124T130009.json` supprimé du suivi | A·§1 | `git status` : `D` |
+| Erreurs du serveur (400, 403, 429) affichées sous le champ ou en clair ; message de 10 à 5000 caractères vérifié dans le navigateur comme sur le serveur ; e-mail vérifié de façon permissive (le serveur décide) | Test local | `forms.js`, `index.html` (`minlength`, `maxlength`) ; 24 contrôles automatisés réussis |
 
 ### Corrections apportées aux audits (à connaître)
 
@@ -94,6 +95,7 @@ Objectif : publier une version propre, rapide et lisible par les robots. Durée 
 | **1.19** | **Typographie et dates** : espaces insécables avant `? ! : ;` (20 occurrences) ; apostrophe unique (courbe `’` sur l'accueil, droite `'` ailleurs) selon la décision D2 ; « © 2024 » sur les 12 portraits et les mentions légales contre « 2026 » sur l'accueil ; **ajouter l'année aux dates** « 29 oct. », « 17 juil. » ; « Votre message » (vouvoiement) dans une page qui tutoie. | A·G2 (+ B·L5 pour l'apostrophe) ; A·R5 = B·C11 ; A·G3 ; A·G4 | ❓ | S | P3 |
 | **1.20** | **Liens internes** : uniformiser en chemins absolus (`/assets/…`, `/legal/…`) ; l'accueil de la refonte utilise `./assets/…`. | B·T11 | ⬜ | S | P3 |
 | **1.21** | **Vérifications avant et après publication** : tester **à la main** les 2 liens HelloAsso (réponse 403 aux robots, non vérifiables automatiquement) ; tester sur un vrai iPhone (Safari), Firefox et Edge ; re-mesurer Lighthouse (accueil et un portrait) et comparer au CLS 0,43 / 1,65 actuel. | A·§5.3, A·§5.7 | ⬜ | M | **P1** |
+| **1.22** | **Erreurs du formulaire de contact** : un refus 400 du serveur s'affichait « Erreur serveur (400) » sans dire pourquoi. Corrigé dans `forms.js` : les erreurs du serveur s'affichent sous le champ concerné ; les messages 403 et 429 du serveur sont affichés tels quels. Règles du message (10 à 5000 caractères) ajoutées au navigateur : `minlength`/`maxlength` sur le champ + même validation et même texte que `contact.php`, annoncé en `role="alert"`. Vérification de l'e-mail dans le navigateur volontairement permissive (texte, `@`, un point dans le domaine, aucune espace) : sur 62 adresses comparées au serveur, aucune adresse acceptée par le serveur n'est refusée par le navigateur (l'ancienne règle refusait par exemple `marie+asso@…`) ; le serveur décide et ses refus s'affichent sous le champ. Plus d'erreur pendant la frappe : le champ n'est re-vérifié que s'il est déjà signalé. | Test local du formulaire (hors audits) | ✅ | S | P2 |
 
 ---
 
@@ -112,6 +114,8 @@ Objectif : protéger la boîte `contact@`, mettre le formulaire en conformité R
 | **2.7** | **Certificat HTTPS** (Let's Encrypt) : expire le **6 décembre 2026**, soit dans 6 semaines. Vérifier que le renouvellement automatique est actif chez o2switch. | A·§5.4 | ⬜ | S | **P1** |
 | **2.8** | **Droit à l'image** : conserver les autorisations des personnes reconnaissables sur les photos d'événements et de l'interview France Bleu. | A·R4 | ❓ | S | P2 |
 | **2.9** | **Historique Git** : `node_modules/` et `.vscode/` restent dans l'historique (aucun secret trouvé). Purge facultative (décision D10). | A·X8 | ❓ | M | P3 |
+| **2.10** | **Longueur du message en caractères** : `contact.php` compte des **octets** (`strlen`, `contact.php:142` et `:147`) alors que le navigateur compte des caractères ; un message accentué est compté plus long que ce que voit la visiteuse (limite de 5000 atteinte plus tôt, minimum de 10 atteint plus tôt). Utiliser `mb_strlen($message, 'UTF-8')` pour le minimum (10) et le maximum (5000). | Test local du formulaire | ⬜ | S | P2 |
+| **2.11** | **Limiter la longueur du nom et du prénom à 100 caractères** : aucune limite aujourd'hui ni côté serveur ni côté navigateur. Ajouter `maxlength="100"` sur les champs `#name` et `#firstname`, la même vérification dans `forms.js` et, dans `contact.php`, un contrôle `mb_strlen(...) > 100` avec un message d'erreur par champ (« Le nom est trop long (maximum 100 caractères). »). À faire avec 2.10 et 2.3 (mêmes lignes de `contact.php`). | Test local du formulaire | ⬜ | S | P2 |
 
 ---
 

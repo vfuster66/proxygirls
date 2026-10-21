@@ -39,6 +39,15 @@ export function showNotification(message, type = 'info') {
     }
 }
 
+// Adresse e-mail : vérification volontairement permissive (texte, @, un point dans le domaine,
+// aucune espace). C'est le serveur (contact.php) qui décide : le navigateur ne doit jamais
+// refuser une adresse que le serveur accepterait, et les refus du serveur s'affichent sous le champ.
+const EMAIL_PATTERN = /^\S+@\S+\.\S+$/;
+
+function isValidEmail(value) {
+    return EMAIL_PATTERN.test(value);
+}
+
 export function initForm() {
     try {
         const form = document.querySelector('form');
@@ -64,11 +73,17 @@ export function initForm() {
                     isValid = false;
                     errorMessage = 'Ce champ est obligatoire.';
                 } else if (input.type === 'email' && value) {
-                    const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-                    if (!emailPattern.test(value)) {
+                    if (!isValidEmail(value)) {
                         isValid = false;
                         errorMessage = 'Veuillez entrer une adresse email valide.';
                     }
+                } else if (input.minLength > 0 && value.length < input.minLength) {
+                    // Mêmes règles et mêmes messages que contact.php
+                    isValid = false;
+                    errorMessage = `Le message doit contenir au moins ${input.minLength} caractères.`;
+                } else if (input.maxLength > 0 && value.length > input.maxLength) {
+                    isValid = false;
+                    errorMessage = `Le message est trop long (maximum ${input.maxLength} caractères).`;
                 }
 
                 if (isValid) {
@@ -76,7 +91,9 @@ export function initForm() {
                     errorElement.textContent = '';
                 } else {
                     input.setAttribute('aria-invalid', 'true');
-                    errorElement.textContent = errorMessage;
+                    if (errorElement.textContent !== errorMessage) {
+                        errorElement.textContent = errorMessage;
+                    }
                 }
 
                 return isValid;
@@ -95,7 +112,8 @@ export function initForm() {
             });
 
             input.addEventListener('input', function () {
-                if (input.value.trim()) {
+                // Pas d'erreur pendant la frappe : on ne re-vérifie que si le champ est déjà signalé
+                if (input.getAttribute('aria-invalid') === 'true') {
                     validateField(input, errorElement);
                 }
             });
@@ -163,16 +181,15 @@ export function initForm() {
                     });
                 })
                 .then(response => {
-                    if (!response.ok) {
+                    // Un 400 contient les erreurs champ par champ : traité plus bas comme une réponse normale
+                    if (!response.ok && response.status !== 400) {
                         return response.json()
+                            .catch(() => ({}))
                             .then(data => {
-                                throw new Error(data.error || `Erreur serveur (${response.status})`);
-                            })
-                            .catch(() => {
-                                throw new Error(`Erreur serveur (${response.status}). Veuillez réessayer.`);
+                                throw new Error(data.error || `Erreur serveur (${response.status}). Veuillez réessayer.`);
                             });
                     }
-                    return response.json();
+                    return response.json().catch(() => ({ success: false }));
                 })
                 .then(data => {
                     if (data.success) {
