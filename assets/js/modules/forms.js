@@ -189,7 +189,9 @@ export function initForm() {
                                 throw new Error(data.error || `Erreur serveur (${response.status}). Veuillez réessayer.`);
                             });
                     }
-                    return response.json().catch(() => ({ success: false }));
+                    return response.json().catch(() => {
+                        throw new Error('Réponse inattendue du serveur. Réessaie dans quelques instants ou écris-nous à contact@proxygirls.fr.');
+                    });
                 })
                 .then(data => {
                     if (data.success) {
@@ -248,7 +250,10 @@ export function initForm() {
                 })
                 .catch(error => {
                     logError('Erreur formulaire:', error);
-                    const errorMessage = error.message || 'Une erreur est survenue lors de l\'envoi du message. Veuillez réessayer plus tard ou nous contacter directement à contact@proxygirls.fr';
+                    // « Failed to fetch », « Load failed », « NetworkError… » : coupure réseau
+                    const errorMessage = error instanceof TypeError
+                        ? 'Impossible d’envoyer le message : vérifie ta connexion internet, puis réessaie. Ton texte est conservé.'
+                        : error.message || 'Une erreur est survenue lors de l\'envoi du message. Veuillez réessayer plus tard ou nous contacter directement à contact@proxygirls.fr';
 
                     showNotification(errorMessage, 'error');
                     formStatus.textContent = errorMessage;
