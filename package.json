@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "description": "Site web ProxyGirl's",
     "engines": {
+        "node": ">=20",
         "npm": ">=11"
     },
     "scripts": {
