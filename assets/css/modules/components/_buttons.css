@@ -76,6 +76,7 @@
 }
 
 #backToTopBtn {
+  /* Masqué par défaut ; backToTop.js passe en display:flex après défilement */
   display: none;
   position: fixed !important;
   bottom: 30px;
@@ -102,7 +103,6 @@
     0 6px 20px rgba(121, 149, 174, 0.5), 0 0 30px rgba(255, 0, 230, 0.3);
   width: 60px;
   height: 60px;
-  display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;

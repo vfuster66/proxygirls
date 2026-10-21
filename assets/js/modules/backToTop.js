@@ -8,13 +8,12 @@ export function initBackToTop() {
     const backToTopBtn = document.getElementById('backToTopBtn');
     if (!backToTopBtn) return;
 
-    window.addEventListener('scroll', function () {
-        if (window.pageYOffset > 100) {
-            backToTopBtn.style.display = 'flex';
-        } else {
-            backToTopBtn.style.display = 'none';
-        }
-    });
+    function updateVisibility() {
+        backToTopBtn.style.display = window.pageYOffset > 100 ? 'flex' : 'none';
+    }
+
+    window.addEventListener('scroll', updateVisibility);
+    updateVisibility();
 
     backToTopBtn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: shouldAnimate() ? 'smooth' : 'auto' });

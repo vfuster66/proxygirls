@@ -257,6 +257,10 @@ export function initForm() {
                     formStatus.setAttribute('tabindex', '-1');
                     formStatus.focus();
 
+                    // Erreur générale (réseau, serveur) : le bouton redevient utilisable, la saisie est conservée
+                    submitBtn.innerHTML = originalHTML;
+                    submitBtn.disabled = false;
+
                     // Masquer le spinner seulement après avoir affiché le message d'erreur
                     const spinner = submitBtn.parentElement.querySelector('.submit-spinner');
                     if (spinner) {
