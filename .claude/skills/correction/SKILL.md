@@ -27,6 +27,7 @@ Une action à la fois. Argument : `$ARGUMENTS`. S’il est vide, prendre dans `P
 ## Règles
 
 - Étape d’analyse obligatoire : présenter le constat, les fichiers concernés et le changement prévu, puis attendre l’accord avant toute modification.
+- Avant d’appliquer, noter dans `PLAN.md`, sur la ligne de l’action, le changement validé (liste courte), pour qu’une nouvelle session puisse le retrouver après un `/clear`.
 - Modifier les fichiers avec l’outil d’édition (`Edit`), jamais avec `sed`, `awk`, `perl -i` ou une redirection.
 - Ne jamais enchaîner une modification et un commit dans une même commande.
 - Pas de commit ni de push sans accord explicite, même si l’action semble triviale.
