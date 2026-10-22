@@ -46,8 +46,6 @@ if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.use_strict_mode', '1');
 
     session_start();
-} else {
-    session_start();
 }
 
 if (!isset($_SESSION['csrf_token'])) {
