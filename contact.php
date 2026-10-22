@@ -384,10 +384,8 @@ $email_body .= "--" . $boundary . "--";
 
 $headers = "From: " . $from . "\r\n";
 $headers .= "Reply-To: " . $safeEmail . "\r\n";
-$headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: multipart/alternative; boundary=\"" . $boundary . "\"\r\n";
-$headers .= "Content-Transfer-Encoding: 8bit\r\n";
 
 // Envoi de l'email
 $mail_sent = @mail($to, $subject, $email_body, $headers);
