@@ -111,11 +111,11 @@ Autres contrôles :
 
 - Tous les `?v=` relevés à l’étape 1 répondent `200` (jamais `404`) : sinon un fichier manque sur le serveur.
 - `https://www.proxygirls.fr/logs/` répond `403`, ainsi que les fichiers précis :
-  `curl -sI https://www.proxygirls.fr/logs/ratelimit.json https://www.proxygirls.fr/logs/.ratelimit_salt | grep -i '^HTTP'`
-  doit afficher deux `403` (à faire **avant** d’envoyer `contact.php`, puis de nouveau après le message de test).
+  `curl -sI https://www.proxygirls.fr/logs/ratelimit.json https://www.proxygirls.fr/logs/.ratelimit_salt https://www.proxygirls.fr/logs/contact_errors.log | grep -i '^HTTP'`
+  doit afficher trois `403` (à faire **avant** d’envoyer `contact.php`, puis de nouveau après le message de test).
 - **Limite d’envois (2.1a), à contrôler après un message de test** envoyé depuis le site : avec le client
   FTP, vérifier que `logs/ratelimit.json` **a été créé** (et `logs/.ratelimit_salt` avec lui), et que
-  les deux adresses ci-dessus répondent toujours `403`. Si le fichier n’apparaît pas, la limite est
+  les trois adresses ci-dessus répondent toujours `403`. Si le fichier n’apparaît pas, la limite est
   inactive sans que le formulaire le montre (le formulaire continue d’envoyer) : chercher « [RATELIMIT] »
   dans le journal d’erreurs PHP de l’hébergeur (droits d’écriture sur `logs/`).
 - **Fichiers internes inaccessibles** : ces adresses doivent répondre `403` (la règle du `.htaccess`
