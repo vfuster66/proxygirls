@@ -2,6 +2,38 @@
    HOME - VARIABLES (charte ProxyGirl's)
    ============================================ */
 
+/* Police de secours d’Anaktoria, pour éviter le saut de mise en page (CLS)
+   quand Anaktoria arrive après le premier rendu (réseau lent).
+   Georgia est ajustée pour occuper la même place qu’Anaktoria : sans cet
+   ajustement, les lignes changent de largeur et de hauteur au swap.
+   Valeurs calculées avec fontTools (unitsPerEm = 2048 pour les deux polices),
+   sur la largeur moyenne des caractères d’une phrase type de l’accueil
+   (« Les femmes qui ont construit l’informatique, ensemble, à Perpignan. »…) :
+     largeur moyenne : Anaktoria 0,3711 em, Georgia 0,4469 em
+     size-adjust      = 0,3711 / 0,4469          = 83,1 %
+     ascent-override  = hhea.ascent d’Anaktoria (0,9307) / 0,831   = 112,1 %
+     descent-override = -hhea.descent d’Anaktoria (0,3418) / 0,831 = 41,2 %
+   Si Anaktoria change (nouveau fichier, sous-ensemble, woff2), les recalculer :
+     from fontTools.ttLib import TTFont
+     def mesure(chemin, texte):
+         f = TTFont(chemin, fontNumber=0)
+         em, cmap, hmtx = f['head'].unitsPerEm, f.getBestCmap(), f['hmtx']
+         largeurs = [hmtx[cmap[ord(c)]][0] / em for c in texte if ord(c) in cmap]
+         return sum(largeurs) / len(largeurs), f['hhea'].ascent / em, -f['hhea'].descent / em
+     (largeur_a, asc_a, desc_a), (largeur_g, _, _) = mesure(Anaktoria, texte), mesure(Georgia, texte)
+     size_adjust = largeur_a / largeur_g ; ascent = asc_a / size_adjust ; descent = desc_a / size_adjust
+   Contrôle : CLS de l’accueil en réseau ralenti (Chrome, 400 ms, 50 Ko/s).
+   Limite : sans effet si Georgia est absente (Android, Linux) ; le navigateur
+   prend alors la police suivante de la liste, non ajustée. */
+@font-face {
+  font-family: 'Anaktoria Secours';
+  src: local('Georgia');
+  size-adjust: 83.1%;
+  ascent-override: 112.1%;
+  descent-override: 41.2%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Couleurs de la charte */
   --primary: #7995ae;
@@ -35,7 +67,7 @@
   --ombre-s: 4px 4px 0 var(--contour);
 
   --display: 'Amsterdam', 'Brush Script MT', cursive; /* réservé au logo « ProxyGirl's » */
-  --body: 'Anaktoria', Georgia, 'Times New Roman', serif;
+  --body: 'Anaktoria', 'Anaktoria Secours', Georgia, 'Times New Roman', serif;
   --font-primary: var(--body); /* utilisé par les notifications partagées */
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
