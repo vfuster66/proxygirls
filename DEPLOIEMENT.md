@@ -36,7 +36,8 @@ recevrait des fichiers différents de ceux du dépôt.
 |---|---|
 | `index.html`, `articles/`, `legal/` | `node_modules/`, `.git/`, `dist/` |
 | `assets/` : les 5 fichiers construits, images, polices | `scripts/`, `build.sh`, `postcss.config.js` |
-| `contact.php`, `get_csrf_token.php` | `package.json`, `package-lock.json` |
+| `contact.php`, `ratelimit.php`, `get_csrf_token.php` | `package.json`, `package-lock.json` |
+| `logs/.htaccess` (le seul fichier de `logs/`) | `tests/`, le reste de `logs/` |
 | `.htaccess`, `robots.txt`, `sitemap.xml` | `*.md` (README, PLAN, AUDIT…), `CLAUDE.md` |
 
 Notes :
@@ -46,8 +47,27 @@ Notes :
   `assets/js/modules/`, `style.css`, `main.js`…) ne servent à rien en ligne : ne pas les envoyer
   (cela évite aussi de les retrouver dans le nettoyage de l’étape 4).
 - `.htaccess` est un fichier caché : vérifier que le client FTP affiche et envoie les fichiers cachés.
-- Le dossier `logs/` est créé par `contact.php` au premier envoi en erreur ; ne pas l’envoyer
-  (il contient des journaux locaux). `.htaccess` en interdit l’accès (403).
+- Le dossier `logs/` contient des fichiers locaux (journaux) qu’il ne faut pas envoyer, **sauf
+  `logs/.htaccess`**, qui refuse tout accès web au dossier (`Require all denied`). Le serveur y crée
+  lui-même `ratelimit.json` (limite d’envois par adresse, 5 par heure) et `.ratelimit_salt` (sel secret
+  des empreintes d’adresses) au premier message. Si `logs/.htaccess` manque, le sel serait lisible depuis
+  le web.
+- **Avant de publier 2.1a : vérifier que `REMOTE_ADDR` est bien l’adresse de la visiteuse.** Si le
+  serveur voit l’adresse d’un proxy ou d’un répartiteur de charge, toutes les visiteuses partageraient
+  le même quota de 5 messages par heure. Contrôle :
+  1. Créer en local un fichier PHP **au nom aléatoire** (par exemple `ip-k7q2m9x4.php`) contenant
+     uniquement `<?php echo $_SERVER['REMOTE_ADDR'];`.
+  2. L’envoyer à la racine du site, puis l’ouvrir **depuis un téléphone en 4G** (wifi coupé, pour ne pas
+     passer par la même box que l’ordinateur).
+  3. Comparer l’adresse affichée à celle d’un site « quelle est mon IP » ouvert sur le même téléphone
+     (en IPv6, comparer les 4 premiers groupes, qui forment le /64).
+  4. **Supprimer immédiatement le fichier du serveur**, puis vérifier avec `curl -sI` qu’il répond `404`.
+  Si l’adresse affichée est celle d’un proxy (différente de celle du téléphone), **ne pas publier 2.1a**
+  et le signaler : il faudrait lire l’adresse dans un en-tête de l’hébergeur, ce qui ne se fait qu’après
+  avoir confirmé lequel est fiable.
+- **Ordre d’envoi pour la limite d’envois (2.1a)** : d’abord `logs/.htaccess` (créer le dossier `logs/`
+  sur le serveur si besoin), vérifier qu’il refuse l’accès, **ensuite** `ratelimit.php`, puis
+  `contact.php`. Ne jamais envoyer `contact.php` avant `logs/.htaccess` et `ratelimit.php`.
 - **Ordre d’envoi** : d’abord `assets/` (nouveaux CSS/JS/images), ensuite les pages HTML. Ainsi, une
   visiteuse qui reçoit la nouvelle page trouve déjà les nouveaux fichiers qu’elle réclame.
 - **Ne jamais remplacer une image ou une police sous le même nom** : le serveur les fait garder un
@@ -90,7 +110,23 @@ Résultat attendu :
 Autres contrôles :
 
 - Tous les `?v=` relevés à l’étape 1 répondent `200` (jamais `404`) : sinon un fichier manque sur le serveur.
-- `https://www.proxygirls.fr/logs/` répond `403`.
+- `https://www.proxygirls.fr/logs/` répond `403`, ainsi que les fichiers précis :
+  `curl -sI https://www.proxygirls.fr/logs/ratelimit.json https://www.proxygirls.fr/logs/.ratelimit_salt | grep -i '^HTTP'`
+  doit afficher deux `403` (à faire **avant** d’envoyer `contact.php`, puis de nouveau après le message de test).
+- **Limite d’envois (2.1a), à contrôler après un message de test** envoyé depuis le site : avec le client
+  FTP, vérifier que `logs/ratelimit.json` **a été créé** (et `logs/.ratelimit_salt` avec lui), et que
+  les deux adresses ci-dessus répondent toujours `403`. Si le fichier n’apparaît pas, la limite est
+  inactive sans que le formulaire le montre (le formulaire continue d’envoyer) : chercher « [RATELIMIT] »
+  dans le journal d’erreurs PHP de l’hébergeur (droits d’écriture sur `logs/`).
+- **Fichiers internes inaccessibles** : ces adresses doivent répondre `403` (la règle du `.htaccess`
+  répond `403` même si le fichier n’existe pas sur le serveur, ce qui prouve qu’elle est active) :
+  ```bash
+  for u in PLAN.md AUDIT.md README.md CLAUDE.md package.json package-lock.json tests/ scripts/version.js .claude/settings.json node_modules/ .git/config; do
+    printf '%s ' "$u"; curl -s -o /dev/null -w '%{http_code}\n' "https://www.proxygirls.fr/$u"
+  done
+  ```
+  Et ces pages doivent toujours répondre `200` : `/`, `/articles/ada-lovelace.html`,
+  `/legal/mentions-legales.html`, `/get_csrf_token.php` (avec `-H 'Origin: https://www.proxygirls.fr'`).
 - Les 2 liens HelloAsso se testent **à la main** dans un navigateur (ils répondent 403 aux robots).
 - Envoyer un message par le formulaire de contact et vérifier qu’il arrive.
 - Le contrôle d’origine refuse un `Host` local : `curl -I -H 'Host: localhost' https://www.proxygirls.fr/get_csrf_token.php` doit répondre `403`.

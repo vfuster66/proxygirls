@@ -229,6 +229,28 @@ if ($safeEmail === false) {
     exit;
 }
 
+// Limite d'envois par adresse IP (5 par heure), stockée côté serveur
+require_once __DIR__ . '/ratelimit.php';
+$ratelimit_dir = __DIR__ . '/logs';
+if ($is_local_server && getenv('PROXYGIRLS_LOGS_DIR')) {
+    // Uniquement avec le serveur intégré de PHP : permet aux tests d'utiliser un dossier à part
+    $ratelimit_dir = getenv('PROXYGIRLS_LOGS_DIR');
+}
+$ratelimit = ratelimit_verifier($ratelimit_dir, $ip);
+if (!$ratelimit['autorise']) {
+    http_response_code(429);
+    header('Retry-After: ' . $ratelimit['attente']);
+    // Même délai que Retry-After, arrondi à la minute supérieure
+    $minutes = (int) ceil($ratelimit['attente'] / 60);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Trop de messages ont été envoyés depuis ta connexion. Tu pourras réessayer dans '
+            . $minutes . ($minutes > 1 ? ' minutes' : ' minute')
+            . ', ou nous écrire directement à contact@proxygirls.fr.'
+    ]);
+    exit;
+}
+
 $subject = $subject_prefix . ' - ' . $safeFirstname . ' ' . $safeName;
 
 // Version texte brut (fallback)

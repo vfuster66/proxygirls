@@ -95,6 +95,12 @@ Puis ouvrir http://localhost:8000.
 1. **Écrire un message d'au moins 10 caractères** : en dessous, le formulaire affiche l'erreur « Le message doit contenir au moins 10 caractères. » (le serveur refuse aussi le message avec une erreur 400).
 2. **Attendre 30 secondes entre deux envois réussis** : le serveur refuse un second envoi trop rapproché (erreur 429).
 
+**Tester la limite d'envois par adresse** (5 messages par heure, voir `ratelimit.php`) : à relancer après toute modification de `contact.php` ou `ratelimit.php`. Les tests utilisent un dossier temporaire et un serveur PHP à part (port 8766) : ils n'écrivent rien dans `logs/`.
+
+```bash
+npm run test:limite
+```
+
 **Valider le HTML** (accueil, mentions légales et portraits, avec [html-validate](https://html-validate.org), configuré dans `.htmlvalidate.json`) :
 
 ```bash

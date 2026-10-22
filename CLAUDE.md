@@ -29,6 +29,7 @@ Node 20 ou plus, **npm 11 ou plus** (`engines` de `package.json`). `npm install`
 npm run build
 npm run validate    # html-validate
 npm run test:navigateur   # Chrome headless + serveur PHP local (Chrome installé)
+npm run test:limite   # limite d’envois par adresse (ratelimit.php, contact.php) ; PHP installé
 PHP_CLI_SERVER_WORKERS=4 php -d sendmail_path=/usr/bin/true -S localhost:8000
 ```
 

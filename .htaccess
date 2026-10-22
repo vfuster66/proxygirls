@@ -39,6 +39,10 @@ RewriteRule ^(.*)$ https://www.proxygirls.fr/$1 [L,R=301]
 RedirectMatch 403 ^/logs/.*$
 RedirectMatch 403 ^/\.git/.*$
 
+# Outils de développement et documents internes : jamais servis, même s'ils sont envoyés par erreur
+RedirectMatch 403 ^/(tests|scripts|\.claude|node_modules)(/.*)?$
+RedirectMatch 403 ^/(.*/)?[^/]*\.md$
+
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType text/css "access plus 1 year"
