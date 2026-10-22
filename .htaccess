@@ -8,6 +8,9 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^proxygirls\.fr$ [NC]
 RewriteRule ^(.*)$ https://www.proxygirls.fr/$1 [L,R=301]
 
+# Page affichée pour une adresse inexistante (le code reste 404)
+ErrorDocument 404 /404.html
+
 # En-têtes de sécurité globaux
 <IfModule mod_headers.c>
     Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none';"

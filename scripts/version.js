@@ -19,7 +19,7 @@ const ROOT = path.resolve(__dirname, '..');
 const INIT = process.argv.includes('--init');
 const SITE = 'https://www.proxygirls.fr/';
 
-const pages = ['index.html']
+const pages = ['index.html', '404.html']
     .concat(['articles', 'legal'].flatMap((dir) =>
         fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`)));
 

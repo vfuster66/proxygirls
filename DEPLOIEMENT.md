@@ -110,6 +110,10 @@ Résultat attendu :
 Autres contrôles :
 
 - Tous les `?v=` relevés à l’étape 1 répondent `200` (jamais `404`) : sinon un fichier manque sur le serveur.
+- **Page 404 (1.7)** : `curl -sI https://www.proxygirls.fr/page-inexistante | grep -i '^HTTP'` doit renvoyer `404`.
+  Ouvrir ensuite cette adresse dans le navigateur : la page affichée doit être la nôtre (« Oups, cette page
+  s’est perdue en chemin. », avec la licorne), jamais le message d’Apache « error was encountered while trying
+  to use an ErrorDocument ». Sinon, vérifier que `404.html` est bien sur le serveur, à la racine.
 - `https://www.proxygirls.fr/logs/` répond `403`, ainsi que les fichiers précis :
   `curl -sI https://www.proxygirls.fr/logs/ratelimit.json https://www.proxygirls.fr/logs/.ratelimit_salt https://www.proxygirls.fr/logs/contact_errors.log | grep -i '^HTTP'`
   doit afficher trois `403` (à faire **avant** d’envoyer `contact.php`, puis de nouveau après le message de test).

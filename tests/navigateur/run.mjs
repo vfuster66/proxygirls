@@ -13,6 +13,7 @@ const PAGES = [
         'joan-clarke', 'katherine-johnson', 'margaret-hamilton', 'mary-kenneth-keller', 'radia-perlman', 'shafi-goldwasser',
     ].map(slug => ({ nom: `portrait ${slug}`, chemin: `/articles/${slug}.html` })),
     { nom: 'mentions légales', chemin: '/legal/mentions-legales.html' },
+    { nom: 'page 404', chemin: '/404.html' },
 ];
 const TAILLES = [
     { nom: '1280 px', width: 1280, height: 800 },
@@ -50,8 +51,9 @@ async function attendreServeur() {
     throw new Error(`Le serveur PHP ne répond pas sur ${BASE}`);
 }
 
-// Pas de test de la page 404 : le serveur PHP intégré renvoie l'accueil (200) pour une adresse inexistante.
-// Le code 404 dépend d'Apache et de .htaccess (PLAN 1.7) : à contrôler en ligne avec curl -I.
+// La page 404 est testée comme une page ordinaire (/404.html, statut 200). Le code 404 renvoyé pour une
+// adresse inexistante n'est pas testé : le serveur PHP intégré répond autrement qu'Apache et ignore .htaccess
+// (PLAN 1.7) ; à contrôler en ligne avec curl -sI (DEPLOIEMENT.md).
 // Ouvre une page en relevant erreurs de console, erreurs JavaScript et requêtes en échec
 async function ouvrir(context, chemin) {
     const page = await context.newPage();
@@ -106,9 +108,9 @@ async function testerPages(browser) {
     }
 }
 
-async function testerMenuMobile(browser) {
+async function testerMenuMobile(browser, nomPage, chemin) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    const { page } = await ouvrir(context, '/');
+    const { page } = await ouvrir(context, chemin);
     const bouton = page.locator('.menu-btn');
     await bouton.click();
     const ouvert = (await bouton.getAttribute('aria-expanded')) === 'true'
@@ -117,7 +119,7 @@ async function testerMenuMobile(browser) {
     const ferme = (await bouton.getAttribute('aria-expanded')) === 'false'
         && await page.locator('#nav.ouvert').count() === 0;
     const focus = await page.evaluate(() => document.activeElement?.classList.contains('menu-btn'));
-    noter('menu mobile : ouvre, ferme avec Échap, rend le focus au bouton', ouvert && ferme && focus,
+    noter(`menu mobile (${nomPage}) : ouvre, ferme avec Échap, rend le focus au bouton`, ouvert && ferme && focus,
         `ouvert=${ouvert} fermé=${ferme} focus=${focus}`);
     await context.close();
 }
@@ -225,7 +227,8 @@ try {
         ? { executablePath: process.env.CHROME_PATH }
         : { channel: 'chrome' });
     await testerPages(browser);
-    await testerMenuMobile(browser);
+    await testerMenuMobile(browser, 'accueil', '/');
+    await testerMenuMobile(browser, 'page 404', '/404.html');
     await testerFemmeDuMois(browser);
     await testerFormulaire(browser);
 } catch (e) {
