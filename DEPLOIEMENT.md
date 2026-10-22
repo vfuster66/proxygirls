@@ -93,6 +93,7 @@ Autres contrôles :
 - `https://www.proxygirls.fr/logs/` répond `403`.
 - Les 2 liens HelloAsso se testent **à la main** dans un navigateur (ils répondent 403 aux robots).
 - Envoyer un message par le formulaire de contact et vérifier qu’il arrive.
+- Le contrôle d’origine refuse un `Host` local : `curl -I -H 'Host: localhost' https://www.proxygirls.fr/get_csrf_token.php` doit répondre `403`.
 
 Si `Cache-Control` est absent ou différent : l’hébergeur n’applique pas `.htaccess` (module `mod_headers`
 inactif ou `AllowOverride` désactivé). Le signaler à l’hébergeur avant d’aller plus loin : sans cela,

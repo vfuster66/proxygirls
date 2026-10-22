@@ -25,33 +25,25 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Vérification de l'origine (CSRF protection)
-$allowed_origins = ['https://www.proxygirls.fr', 'https://proxygirls.fr', 'http://localhost', 'http://127.0.0.1'];
+$allowed_origins = ['https://www.proxygirls.fr', 'https://proxygirls.fr'];
+
+// Les origines locales ne sont acceptées qu'avec le serveur intégré de PHP (php -S),
+// jamais en production : PHP_SAPI ne dépend pas du client.
+$is_local_server = PHP_SAPI === 'cli-server';
+if ($is_local_server) {
+    $allowed_origins[] = 'http://localhost';
+    $allowed_origins[] = 'http://127.0.0.1';
+}
+
+// Comparaison exacte du schéma et du nom de domaine (pas de préfixe)
 $origin = $_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '';
+$origin_parts = parse_url($origin);
 
 $origin_valid = false;
-if (!empty($origin)) {
-    foreach ($allowed_origins as $allowed) {
-        if (strpos($origin, $allowed) === 0) {
-            $origin_valid = true;
-            break;
-        }
-    }
-}
-
-// Si l'origine n'est pas valide, vérifier le Referer
-if (!$origin_valid && !empty($_SERVER['HTTP_REFERER'])) {
-    $referer = parse_url($_SERVER['HTTP_REFERER'], PHP_URL_HOST);
-    foreach ($allowed_origins as $allowed) {
-        $allowed_host = parse_url($allowed, PHP_URL_HOST) ?? $allowed;
-        if ($referer === $allowed_host || strpos($referer, $allowed_host) !== false) {
-            $origin_valid = true;
-            break;
-        }
-    }
-}
-
-// En développement local, autoriser sans vérification stricte
-if (!$origin_valid && (strpos($_SERVER['HTTP_HOST'] ?? '', 'localhost') !== false || strpos($_SERVER['HTTP_HOST'] ?? '', '127.0.0.1') !== false)) {
+if (is_array($origin_parts) && isset($origin_parts['scheme'], $origin_parts['host'])) {
+    $origin_valid = in_array(strtolower($origin_parts['scheme'] . '://' . $origin_parts['host']), $allowed_origins, true);
+} elseif ($origin === '' && $is_local_server) {
+    // En développement local, autoriser un appel sans Origin ni Referer
     $origin_valid = true;
 }
 
