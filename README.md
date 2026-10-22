@@ -102,9 +102,46 @@ npm install   # une seule fois (npm 11 ou plus récent, voir ci-dessous)
 npm run validate
 ```
 
-Seule l'alerte `no-inline-style` des mentions légales est attendue (voir l'action 2.5 du `PLAN.md`).
+Aucune alerte n'est attendue.
+
+**Tests dans le navigateur** (Chrome headless, serveur PHP local démarré puis arrêté par la commande) :
+
+```bash
+npm run test:navigateur
+```
+
+Il faut Google Chrome installé (ou `CHROME_PATH=/chemin/vers/chrome` pour un autre exécutable) et PHP. Le port 8765 est utilisé (`PORT=… npm run test:navigateur` pour en changer). Les tests ouvrent l'accueil, un portrait et les mentions légales à 1280 et 390 px (statut 200, erreurs de console et de JavaScript, requêtes en échec ou 404, un seul `h1`), ouvrent et ferment le menu mobile, comparent la femme du mois écrite dans le HTML à celle affichée par le script, et essaient le formulaire avec des réponses du serveur simulées (succès, erreur 400, erreur 500, coupure réseau) : aucun message réel n'est envoyé. La commande se termine par le nombre de contrôles réussis et un code d'erreur s'il y en a d'échoués. Le code 404 d'une adresse inexistante n'est pas testé : le serveur PHP intégré répond autrement qu'Apache (action 1.7 du `PLAN.md`, à contrôler en ligne avec `curl -I`).
+
+L'outil est `playwright-core`, en version exacte dans `package.json` (aucun navigateur n'est téléchargé : Chrome installé est utilisé).
 
 > **npm 11 minimum.** Avec npm 10 (fourni avec Node 20), `npm install` échoue sur une erreur `Cannot read properties of null (reading 'edgesOut')` : c'est un défaut d'npm 10 dans la résolution des dépendances optionnelles de html-validate, corrigé dans npm 11. Pour mettre npm à jour : `npm install -g npm@11`. Le fichier `package-lock.json` est versionné pour que tout le monde installe exactement les mêmes versions.
+
+## 🤖 Agents et skills
+
+Le dossier `.claude/` contient la méthode de travail pour [Claude Code](https://claude.com/claude-code) : des **skills** (marche à suivre qui se charge dans la conversation) et des **agents** (relecteurs en lecture seule qui rendent un rapport). Les règles générales sont dans `CLAUDE.md`, que Claude Code relit à chaque session.
+
+**Skills** (`.claude/skills/<nom>/SKILL.md`). Ceux marqués « sur appel » ne se lancent que si on tape la commande.
+
+| Skill | Rôle | Comment l'appeler |
+|---|---|---|
+| `correction` | Prend l'action suivante du `PLAN.md` (ou celle qu'on nomme) : analyse, diff, attente de validation, build, validate, commit, push, mise à jour du plan | `/correction` ou `/correction 1.7` (sur appel) |
+| `verifier` | Build, validation HTML, `?v=`, tests dans le navigateur ; rapport en tableau ; signale si les fichiers construits n'étaient pas à jour | `/verifier` ou « vérifie le site » |
+| `mise-en-ligne` | Checklist de `DEPLOIEMENT.md` et contrôles `curl -I` après publication ; n'envoie jamais de fichier | `/mise-en-ligne` (sur appel) |
+| `femme-du-mois` | Met à jour le portrait écrit en dur dans `index.html` pour un mois et vérifie qu'il est identique à l'affichage après script | `/femme-du-mois 11 2026` ou « passe à novembre » |
+| `actualite` | Ajoute une actualité (carte, bouton, fenêtre) après avoir demandé date, lieu, partenaire et texte validés | `/actualite` (sur appel) |
+| `redaction-proxygirls` | Charte éditoriale : typographie, ton, longueurs des `title` et descriptions | Automatique à l'écriture de textes de `index.html`, `articles/`, `legal/` |
+| `assets-css-js`, `portrait`, `formulaire-contact` | CSS/JS/build, pages de portraits, formulaire de contact | Automatiques selon le sujet |
+
+**Agents** (`.claude/agents/<nom>.md`). Ils ne modifient rien et ne commitent pas : la session principale applique les corrections.
+
+| Agent | Rôle | Comment l'appeler |
+|---|---|---|
+| `relecteur-accessibilite` | RGAA 4.1 / WCAG 2.2 AA sur un diff ou une page. Lit seulement avec `git diff`, `git log`, `git show` | « Fais relire l'accessibilité du dernier commit par relecteur-accessibilite » |
+| `verificateur-faits` | Signale les affirmations douteuses ou non sourcées des portraits et actualités | « Fais vérifier les faits du portrait de Hedy Lamarr par verificateur-faits » |
+| `gardien-securite` | Contrôle tout changement de `contact.php`, `get_csrf_token.php`, `.htaccess`, `forms.js` et refuse les assouplissements. Même limite de commandes que ci-dessus | À appeler dès qu'un de ces fichiers change |
+| `auditeur-seo-ia` | `title`, descriptions, Open Graph, JSON-LD, sitemap, `robots.txt`, `llms.txt` selon `AUDIT-SEO-IA.md` | « Fais auditer le SEO de l'accueil par auditeur-seo-ia » |
+
+La commande `/agents` de Claude Code liste les agents disponibles. Sans identifiant, mot de passe ni accès FTP : aucun de ces fichiers n'en contient, et il ne faut jamais en ajouter.
 
 ## 🎨 Technologies utilisées
 

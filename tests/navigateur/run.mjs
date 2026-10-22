@@ -30,6 +30,7 @@ function demarrerServeur() {
     const serveur = spawn('php', ['-d', 'sendmail_path=/usr/bin/true', '-S', `localhost:${PORT}`], {
         env: { ...process.env, PHP_CLI_SERVER_WORKERS: '4' },
         stdio: 'ignore',
+        detached: true, // groupe de processus à part : PHP_CLI_SERVER_WORKERS crée des processus enfants à arrêter aussi
     });
     serveur.on('error', e => { console.error(`PHP introuvable : ${e.message}`); process.exit(2); });
     return serveur;
@@ -46,6 +47,8 @@ async function attendreServeur() {
     throw new Error(`Le serveur PHP ne répond pas sur ${BASE}`);
 }
 
+// Pas de test de la page 404 : le serveur PHP intégré renvoie l'accueil (200) pour une adresse inexistante.
+// Le code 404 dépend d'Apache et de .htaccess (PLAN 1.7) : à contrôler en ligne avec curl -I.
 // Ouvre une page en relevant erreurs de console, erreurs JavaScript et requêtes en échec
 async function ouvrir(context, chemin) {
     const page = await context.newPage();
@@ -88,14 +91,6 @@ async function testerPages(browser) {
         }
         await context.close();
     }
-}
-
-async function tester404(browser) {
-    const context = await browser.newContext();
-    const page = await context.newPage();
-    const reponse = await page.goto(`${BASE}/page-qui-n-existe-pas.html`);
-    noter('adresse inexistante : statut 404', reponse.status() === 404, `reçu ${reponse.status()}`);
-    await context.close();
 }
 
 async function testerMenuMobile(browser) {
@@ -217,7 +212,6 @@ try {
         ? { executablePath: process.env.CHROME_PATH }
         : { channel: 'chrome' });
     await testerPages(browser);
-    await tester404(browser);
     await testerMenuMobile(browser);
     await testerFemmeDuMois(browser);
     await testerFormulaire(browser);
@@ -225,7 +219,7 @@ try {
     noter('exécution des tests', false, e.message);
 } finally {
     if (browser) await browser.close();
-    serveur.kill();
+    try { process.kill(-serveur.pid); } catch { /* déjà arrêté */ }
 }
 
 const echecs = resultats.filter(r => !r.ok);

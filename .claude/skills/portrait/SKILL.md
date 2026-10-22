@@ -3,8 +3,9 @@ name: portrait
 description: >-
   Ajoute ou modifie un portrait du site ProxyGirl’s : page articles/*.html,
   carrousel femmes-data.js, image WebP, métadonnées, JSON-LD et sitemap.
-  À utiliser dès qu’on parle d’un article, d’une biographie, de la femme du
-  mois ou d’un portrait.
+  À utiliser dès qu’on parle d’un article, d’une biographie ou d’un portrait.
+  Pour changer seulement le portrait affiché par défaut sur l’accueil pour un
+  mois donné, utiliser le skill femme-du-mois.
 ---
 
 # Portrait
@@ -24,6 +25,8 @@ Modèle de page : `articles/barbara-liskov.html`. Ne pas copier `articles/ada-lo
 - Apostrophe typographique ’. Ne pas inventer de dates ni de faits absents de la source fournie.
 
 ## Femme du mois
+
+Pour changer le portrait écrit dans `index.html` sans toucher aux données : skill `femme-du-mois`.
 
 `assets/js/modules/femmes-data.js` : tableau `femmes`, une entrée `{ name, description, image, link, alt }`.
 
