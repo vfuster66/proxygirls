@@ -8,6 +8,7 @@
       "Bash(git push * --force-with-lease*)",
       "Bash(git push * -f)",
       "Bash(git push * -f *)",
+      "Bash(git push * +*)",
       "Bash(git reset --hard *)",
       "Bash(git reset --hard)",
       "Bash(git clean *)",
