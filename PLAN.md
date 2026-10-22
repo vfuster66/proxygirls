@@ -181,7 +181,8 @@ Trois catégories. Le détail des gestes de mise en ligne est dans `DEPLOIEMENT.
 - **1.13** (mentions légales complètes) : **à lancer tout de suite auprès du bureau**, car la réponse dépend de personnes extérieures au dépôt.
 - **2.2** (contrôle d'origine) et **2.13** (frontière MIME) : corrections de sécurité, publiables indépendamment de la refonte.
 - **1.4** (sauts de mise en page des portraits), **1.7** (page 404), **1.8** (icônes), **1.14** (liste des 12 portraits en HTML).
-- **1.3** (polices) **après vérification de la licence** des polices Anaktoria et Amsterdam Three avant de les convertir ou de les alléger.
+- **Vérifier que les licences des polices autorisent leur usage sur le site d'une association** (Anaktoria et Amsterdam Three) : aucun fichier de licence n'est dans le dépôt ; les seules indications sont dans les métadonnées des fichiers de police (voir le résultat de la recherche du 22/10/2026 : à faire confirmer auprès des auteurs ou de la source de téléchargement, et à conserver). À faire **avant 1.3**.
+- **1.3** (polices), seulement une fois la vérification de licence ci-dessus faite, car elle convertit et allège les fichiers.
 
 **Après publication** : tout le reste du plan (reste du lot 1, de 2.1 et 2.3 à 2.12, lots 3 et 4), dans l'ordre ci-dessous.
 
