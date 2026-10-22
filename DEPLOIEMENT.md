@@ -114,6 +114,11 @@ Autres contrôles :
   Ouvrir ensuite cette adresse dans le navigateur : la page affichée doit être la nôtre (« Oups, cette page
   s’est perdue en chemin. », avec la licorne), jamais le message d’Apache « error was encountered while trying
   to use an ErrorDocument ». Sinon, vérifier que `404.html` est bien sur le serveur, à la racine.
+- **En-têtes sur les erreurs (2.22)** : `curl -sI https://www.proxygirls.fr/page-inexistante | grep -i -E '^(HTTP|content-security-policy|strict-transport-security)'` doit afficher `404`, `Content-Security-Policy` et `Strict-Transport-Security`.
+  Doublons sur `contact.php` : `curl -sI https://www.proxygirls.fr/contact.php` doit répondre `405` (requête non POST), et chaque en-tête de sécurité doit y figurer **une seule fois** :
+  `curl -sI https://www.proxygirls.fr/contact.php | grep -i -E '^(content-security-policy|referrer-policy|permissions-policy|x-content-type-options|x-frame-options|strict-transport-security)' | cut -d: -f1 | tr 'A-Z' 'a-z' | sort | uniq -c`
+  doit afficher `1` devant chacun des six noms. Si un doublon apparaît en ligne, le noter et le traiter avec 2.5 (CSP définie à un seul endroit).
+  Aucun doublon sur le formulaire : `curl -sI https://www.proxygirls.fr/get_csrf_token.php | grep -i -E '^(content-security-policy|x-frame-options|x-content-type-options|strict-transport-security)' | sort | uniq -d` ne doit rien afficher.
 - `https://www.proxygirls.fr/logs/` répond `403`, ainsi que les fichiers précis :
   `curl -sI https://www.proxygirls.fr/logs/ratelimit.json https://www.proxygirls.fr/logs/.ratelimit_salt https://www.proxygirls.fr/logs/contact_errors.log | grep -i '^HTTP'`
   doit afficher trois `403` (à faire **avant** d’envoyer `contact.php`, puis de nouveau après le message de test).
