@@ -366,7 +366,10 @@ $email_body_html = '<!DOCTYPE html>
 </html>';
 
 // Créer un boundary unique pour le multipart
-$boundary = md5(time());
+// Imprévisible, et absente du contenu du message (donc non injectable)
+do {
+    $boundary = 'pg_' . bin2hex(random_bytes(16));
+} while (strpos($email_body_text, $boundary) !== false || strpos($email_body_html, $boundary) !== false);
 
 // Corps de l'email en multipart/alternative
 $email_body = "--" . $boundary . "\r\n";
