@@ -8,7 +8,10 @@ const PORT = process.env.PORT || '8765';
 const BASE = `http://localhost:${PORT}`;
 const PAGES = [
     { nom: 'accueil', chemin: '/' },
-    { nom: 'portrait', chemin: '/articles/barbara-liskov.html' },
+    ...[
+        'ada-lovelace', 'barbara-liskov', 'fei-fei-li', 'frances-allen', 'grace-hopper', 'hedy-lamarr',
+        'joan-clarke', 'katherine-johnson', 'margaret-hamilton', 'mary-kenneth-keller', 'radia-perlman', 'shafi-goldwasser',
+    ].map(slug => ({ nom: `portrait ${slug}`, chemin: `/articles/${slug}.html` })),
     { nom: 'mentions légales', chemin: '/legal/mentions-legales.html' },
 ];
 const TAILLES = [
@@ -85,6 +88,16 @@ async function testerPages(browser) {
             if (reponse.status() !== 200) erreurs.push(`statut ${reponse.status()}`);
             if (!titre) erreurs.push('title vide');
             if (h1 !== 1) erreurs.push(`${h1} h1 au lieu de 1`);
+            // Chaque image doit être réellement chargée (les images en chargement différé sont amenées à l’écran)
+            const imagesCassees = await page.evaluate(async () => {
+                const images = [...document.images];
+                for (const img of images) {
+                    img.scrollIntoView({ block: 'center' });
+                    if (!img.complete) await new Promise(r => { img.onload = img.onerror = r; setTimeout(r, 3000); });
+                }
+                return images.filter(img => !(img.complete && img.naturalWidth > 0)).map(img => img.getAttribute('src'));
+            });
+            if (imagesCassees.length) erreurs.push(`image non chargée : ${imagesCassees.join(', ')}`);
             const detail = erreurs.length ? erreurs.join(' ; ') : connus.join(' ; ');
             noter(`${p.nom} à ${t.nom}`, erreurs.length === 0, detail);
             await page.close();
