@@ -4,8 +4,8 @@
 
 @font-face {
   font-family: 'Anaktoria';
-  src: url('/assets/fonts/Anaktoria.ttf') format('truetype'),
-    url('/assets/fonts/Anaktoria.woff') format('woff');
+  src: url('/assets/fonts/Anaktoria.woff') format('woff'),
+    url('/assets/fonts/Anaktoria.ttf') format('truetype');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
