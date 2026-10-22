@@ -62,6 +62,19 @@ function ratelimit_sel(string $dossier)
     return $sel;
 }
 
+// Empreinte courte (12 premiers caractères) pour les journaux, calculée comme la limite d’envois.
+// Ne bloque jamais : si le sel ou l’adresse est inutilisable, renvoie « empreinte indisponible ».
+function ratelimit_empreinte_courte(string $dossier, string $ip): string
+{
+    $indisponible = 'empreinte indisponible';
+    if (!is_dir($dossier) && !@mkdir($dossier, 0700, true) && !is_dir($dossier)) {
+        return $indisponible;
+    }
+    $sel = ratelimit_sel($dossier);
+    $cle = $sel === false ? false : ratelimit_empreinte($ip, $sel);
+    return $cle === false ? $indisponible : substr($cle, 0, 12);
+}
+
 // Enregistre l’envoi et renvoie ['autorise' => bool, 'attente' => secondes avant le prochain envoi].
 // Si le fichier est inutilisable, l’envoi est autorisé (le formulaire doit continuer de fonctionner)
 // et l’incident est écrit dans error_log.

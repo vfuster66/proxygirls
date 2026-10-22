@@ -170,14 +170,22 @@ if (!isset($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
+// Dossier de stockage de la limite d'envois et des journaux ; les adresses IP n'y figurent jamais en clair
+require_once __DIR__ . '/ratelimit.php';
+$ratelimit_dir = __DIR__ . '/logs';
+if ($is_local_server && getenv('PROXYGIRLS_LOGS_DIR')) {
+    // Uniquement avec le serveur intégré de PHP : permet aux tests d'utiliser un dossier à part
+    $ratelimit_dir = getenv('PROXYGIRLS_LOGS_DIR');
+}
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+
 // Vérifier le token CSRF
 $csrf_token = $_POST['csrf_token'] ?? '';
 if (empty($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
     // Logger la tentative de CSRF
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
     error_log(sprintf(
-        '[SECURITY] Tentative CSRF bloquée - IP: %s - Time: %s',
-        $ip,
+        '[SECURITY] Tentative CSRF bloquée - Empreinte: %s - Time: %s',
+        ratelimit_empreinte_courte($ratelimit_dir, $ip),
         date('Y-m-d H:i:s')
     ));
 
@@ -189,16 +197,12 @@ if (empty($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
     exit;
 }
 
-$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-$ipKey = 'submission_' . md5($ip);
 $sessionKey = 'last_submission';
 
-$lastSubmissionIP = isset($_SESSION[$ipKey]) ? $_SESSION[$ipKey] : 0;
 $lastSubmissionSession = isset($_SESSION[$sessionKey]) ? $_SESSION[$sessionKey] : 0;
-$timeSinceLastSubmissionIP = time() - $lastSubmissionIP;
 $timeSinceLastSubmissionSession = time() - $lastSubmissionSession;
 
-if ($timeSinceLastSubmissionIP < 30 || $timeSinceLastSubmissionSession < 30) {
+if ($timeSinceLastSubmissionSession < 30) {
     http_response_code(429);
     echo json_encode([
         'success' => false,
@@ -230,12 +234,6 @@ if ($safeEmail === false) {
 }
 
 // Limite d'envois par adresse IP (5 par heure), stockée côté serveur
-require_once __DIR__ . '/ratelimit.php';
-$ratelimit_dir = __DIR__ . '/logs';
-if ($is_local_server && getenv('PROXYGIRLS_LOGS_DIR')) {
-    // Uniquement avec le serveur intégré de PHP : permet aux tests d'utiliser un dossier à part
-    $ratelimit_dir = getenv('PROXYGIRLS_LOGS_DIR');
-}
 $ratelimit = ratelimit_verifier($ratelimit_dir, $ip);
 if (!$ratelimit['autorise']) {
     http_response_code(429);
@@ -264,7 +262,6 @@ $email_body_text .= "Message :\n\n";
 $email_body_text .= $message . "\n";
 $email_body_text .= "---\n\n";
 $email_body_text .= "Date : " . date('d/m/Y à H:i:s') . "\n";
-$email_body_text .= "IP : " . $ip . "\n";
 
 // Version HTML avec design professionnel
 $message_html = nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
@@ -351,11 +348,6 @@ $email_body_html = '<!DOCTYPE html>
                                             <strong>Date :</strong> ' . htmlspecialchars($date_formatted, ENT_QUOTES, 'UTF-8') . '
                                         </td>
                                     </tr>
-                                    <tr>
-                                        <td style="padding: 5px 0; color: #514b69; font-size: 12px;">
-                                            <strong>IP :</strong> ' . htmlspecialchars($ip, ENT_QUOTES, 'UTF-8') . '
-                                        </td>
-                                    </tr>
                                 </table>
                             </div>
                             
@@ -412,7 +404,6 @@ $headers .= "Content-Type: multipart/alternative; boundary=\"" . $boundary . "\"
 $mail_sent = @mail($to, $subject, $email_body, $headers);
 
 if ($mail_sent) {
-    $_SESSION[$ipKey] = time();
     $_SESSION[$sessionKey] = time();
 
     http_response_code(200);
@@ -424,8 +415,8 @@ if ($mail_sent) {
     // Logger l'erreur avec plus de détails
     $error_details = error_get_last();
     $log_message = sprintf(
-        '[CONTACT_FORM_ERROR] Erreur envoi email - IP: %s - Email: %s - Time: %s - Error: %s',
-        $ip,
+        '[CONTACT_FORM_ERROR] Erreur envoi email - Empreinte: %s - Email: %s - Time: %s - Error: %s',
+        ratelimit_empreinte_courte($ratelimit_dir, $ip),
         $safeEmail ?? 'unknown',
         date('Y-m-d H:i:s'),
         $error_details['message'] ?? 'Unknown error'
