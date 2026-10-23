@@ -188,6 +188,23 @@ async function testerFemmeDuMois(browser) {
     await context.close();
 }
 
+// Le HTML brut de l’accueil (avant tout JavaScript) doit contenir les 12 liens vers les portraits, tous en 200
+async function testerListePortraits() {
+    const html = await (await fetch(`${BASE}/`)).text();
+    const nav = html.match(/<nav[^>]*aria-labelledby="titre-portraits"[^>]*>([\s\S]*?)<\/nav>/);
+    const titre = /<h3[^>]*id="titre-portraits"[^>]*>Tous les portraits<\/h3>/.test(html);
+    const liens = nav ? [...nav[1].matchAll(/<a href="([^"]+)"/g)].map(m => m[1]) : [];
+    const echecs = [];
+    for (const href of liens) {
+        const r = await fetch(new URL(href, `${BASE}/`));
+        if (r.status !== 200) echecs.push(`${r.status} ${href}`);
+    }
+    const unique = new Set(liens).size;
+    noter('accueil, HTML brut : 12 liens vers les portraits, chacun en 200',
+        titre && liens.length === 12 && unique === 12 && echecs.length === 0,
+        `titre=${titre} liens=${liens.length} distincts=${unique}${echecs.length ? ` ; ${echecs.join(' ; ')}` : ''}`);
+}
+
 async function testerFormulaire(browser) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const { page } = await ouvrir(context, '/');
@@ -258,6 +275,7 @@ try {
     await testerMenuMobile(browser, 'accueil', '/');
     await testerMenuMobile(browser, 'page 404', '/404.html');
     await testerFemmeDuMois(browser);
+    await testerListePortraits();
     await testerFormulaire(browser);
 } catch (e) {
     noter('exécution des tests', false, e.message);

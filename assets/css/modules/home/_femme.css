@@ -131,3 +131,30 @@
     max-width: 220px;
   }
 }
+
+/* Liste des 12 portraits : liens présents dans le HTML, avant tout script */
+.portraits-titre {
+  margin: 3rem 0 1rem;
+  font-size: 1.3rem;
+  color: var(--blanc);
+}
+
+.portraits-liste ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portraits-liste a {
+  color: var(--blanc);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.portraits-liste a:hover {
+  color: var(--accent-light);
+}
