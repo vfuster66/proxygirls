@@ -40,7 +40,7 @@ export const femmes = [
     },
     {
         name: 'Joan Clarke',
-        description: 'Crypto-analyste à Bletchley Park et collaboratrice d’Alan Turing. Elle a contribué au décryptage d’Enigma pendant la Seconde Guerre mondiale, raccourcissant la guerre de plusieurs années.',
+        description: 'Crypto-analyste à Bletchley Park et collaboratrice d’Alan Turing. Elle a contribué au décryptage d’Enigma pendant la Seconde Guerre mondiale.',
         image: './assets/img/articles/joan.webp',
         link: 'articles/joan-clarke.html',
         alt: 'Portrait de Joan Clarke, crypto-analyste de Bletchley Park'
