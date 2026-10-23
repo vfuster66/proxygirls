@@ -77,6 +77,8 @@ Les 5 fichiers construits (`assets/css/style.min.css`, `home.min.css`, `critical
 
 > **Règle : ne jamais remplacer une image ou une police sous le même nom : la renommer** (par exemple `ada.webp` → `ada-2.webp`) et mettre à jour les pages qui l'utilisent. Les images et polices n'ont pas de `?v=` : sous le même nom, les visiteuses déjà venues garderaient l'ancienne pendant un an.
 
+> **Exception : `favicon.ico`.** Les navigateurs le demandent à la racine (`/favicon.ico`), il ne peut donc pas être renommé. Il n'est pas dans la règle `immutable` d'`.htaccess` (qui ne vise pas `.ico`) : c'est la seule image qu'on peut remplacer sous le même nom, mais les navigateurs gardent l'ancienne favicon un certain temps (heuristique de cache, parfois plusieurs jours) avant de la redemander. `favicon-32.png`, `icon-192.png` et `apple-touch-icon.png` suivent la règle générale : les renommer pour les changer.
+
 ## 🧪 Tester le site en local
 
 Le formulaire de contact a besoin de PHP. Depuis la racine du dépôt :

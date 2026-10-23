@@ -20,9 +20,7 @@ const TAILLES = [
     { nom: '390 px', width: 390, height: 844 },
 ];
 // Défauts déjà notés au PLAN.md : signalés « connus », ils ne font pas échouer les tests.
-const CONNUS = [
-    { motif: /\/favicon\.ico$/, plan: '1.8' },
-];
+const CONNUS = [];
 
 const resultats = [];
 function noter(nom, ok, detail = '') {
@@ -106,6 +104,35 @@ async function testerPages(browser) {
         }
         await context.close();
     }
+}
+
+// Les icônes déclarées par <link rel="icon"> et <link rel="apple-touch-icon"> doivent répondre 200
+async function testerIcones(browser) {
+    const context = await browser.newContext();
+    const cibles = [
+        { nom: 'accueil', chemin: '/' },
+        { nom: 'portrait', chemin: '/articles/ada-lovelace.html' },
+        { nom: 'mentions légales', chemin: '/legal/mentions-legales.html' },
+        { nom: 'page 404', chemin: '/404.html' },
+    ];
+    for (const c of cibles) {
+        const page = await context.newPage();
+        await page.goto(BASE + c.chemin);
+        const hrefs = await page.evaluate(() =>
+            [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')].map(l => l.href));
+        const echecs = [];
+        for (const href of hrefs) {
+            const r = await context.request.get(href);
+            if (r.status() !== 200) echecs.push(`${r.status()} ${href}`);
+        }
+        if (!hrefs.some(h => h.endsWith('/favicon.ico')) || !hrefs.some(h => h.endsWith('apple-touch-icon.png'))) {
+            echecs.push('favicon.ico ou apple-touch-icon.png non déclaré');
+        }
+        noter(`icônes déclarées (${c.nom}) : 200`, echecs.length === 0,
+            echecs.length ? echecs.join(' ; ') : `${hrefs.length} icônes`);
+        await page.close();
+    }
+    await context.close();
 }
 
 async function testerMenuMobile(browser, nomPage, chemin) {
@@ -227,6 +254,7 @@ try {
         ? { executablePath: process.env.CHROME_PATH }
         : { channel: 'chrome' });
     await testerPages(browser);
+    await testerIcones(browser);
     await testerMenuMobile(browser, 'accueil', '/');
     await testerMenuMobile(browser, 'page 404', '/404.html');
     await testerFemmeDuMois(browser);
