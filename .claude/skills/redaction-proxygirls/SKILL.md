@@ -27,7 +27,8 @@ allowed-tools: Read Grep
 
 ## Ton
 
-- Accueil : tutoiement (« écris-nous », « on te répond »), décision D14 du plan. Le formulaire doit suivre : pas de « Votre message ».
+- Accueil : tutoiement (« écris-nous », « nous te répondrons »), décision D14 du plan. Le formulaire doit suivre : pas de « Votre message ».
+- Pas de « on » : l’association s’exprime en « nous », la visiteuse est tutoyée.
 - Autres pages : reprendre le ton de la page existante la plus proche (un portrait pour un portrait). En cas de doute, demander.
 - Textes inclusifs comme sur le site (« toutes les femmes », « les étudiantes »).
 

@@ -49,7 +49,7 @@ PHP_CLI_SERVER_WORKERS=4 php -d sendmail_path=/usr/bin/true -S localhost:8000
 
 ## Contenu
 
-- Français, typographie française : apostrophe ’, espace insécable avant `;` `:` `!` `?`. Tutoiement dans les textes de l’accueil. Apostrophe droite uniquement dans le `name` du JSON-LD.
+- Français, typographie française : apostrophe ’, espace insécable avant `;` `:` `!` `?`. Tutoiement dans les textes de l’accueil. Pas de « on » : l’association s’exprime en « nous », la visiteuse est tutoyée. Apostrophe droite uniquement dans le `name` du JSON-LD.
 - Ne jamais inventer de fait, de date, de chiffre ni de partenaire. Les faits historiques des portraits sont à vérifier (PLAN 3.12).
 
 ## Sécurité et fichiers
