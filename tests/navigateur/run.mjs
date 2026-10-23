@@ -205,6 +205,120 @@ async function testerListePortraits() {
         `titre=${titre} liens=${liens.length} distincts=${unique}${echecs.length ? ` ; ${echecs.join(' ; ')}` : ''}`);
 }
 
+// Bouton « Pause animations » (PLAN 1.16) : arrête bandeau, curseur et licorne baladeuse, choix gardé au rechargement
+// Texte complet à 1280 px, icône seule à 390 px : le bouton doit fonctionner dans les deux affichages
+async function testerPauseAnimations(browser, t) {
+    const noterT = (nom, ok, detail) => noter(`${nom} à ${t.nom}`, ok, detail);
+    const context = await browser.newContext({ viewport: { width: t.width, height: t.height } });
+    const { page } = await ouvrir(context, '/');
+    await page.waitForTimeout(500);
+    const bouton = page.locator('.pause-anim');
+
+    // Nom accessible constant, zone tactile d'au moins 44 × 44 px, en-tête sur une seule ligne
+    const nom = await page.getByRole('button', { name: 'Pause animations', exact: true }).count();
+    const boite = await bouton.boundingBox();
+    const texteVisible = await page.locator('.pause-texte').evaluate(e => e.getBoundingClientRect().width > 1);
+    const enteteHaut = await page.evaluate(() => Math.round(document.querySelector('.entete').getBoundingClientRect().height));
+    noterT('pause : bouton nommé « Pause animations », 44 × 44 px minimum, en-tête sur une ligne',
+        nom === 1 && boite.width >= 44 && boite.height >= 44 && enteteHaut < 100 && texteVisible === (t.width > 1180),
+        `nom=${nom} taille=${Math.round(boite.width)}×${Math.round(boite.height)} texteVisible=${texteVisible} en-tête=${enteteHaut} px`);
+    const etat = () => page.evaluate(() => ({
+        bandeau: getComputedStyle(document.querySelector('.bandeau .piste')).animationName,
+        curseur: getComputedStyle(document.querySelector('.curseur')).animationName,
+        pressed: document.querySelector('.pause-anim').getAttribute('aria-pressed'),
+        transform: document.querySelector('.licorne-balade').style.transform,
+    }));
+    const bouge = async () => {
+        const a = (await etat()).transform;
+        await page.waitForTimeout(300);
+        return a !== (await etat()).transform;
+    };
+
+    const avant = await etat();
+    noterT('pause : avant le clic, bandeau, curseur et licorne bougent',
+        avant.bandeau === 'defile' && avant.curseur === 'clignote' && avant.pressed === 'false' && await bouge(),
+        `bandeau=${avant.bandeau} curseur=${avant.curseur} aria-pressed=${avant.pressed}`);
+
+    await bouton.click();
+    const apres = await etat();
+    noterT('pause : le clic arrête bandeau, curseur et licorne baladeuse',
+        apres.bandeau === 'none' && apres.curseur === 'none' && apres.pressed === 'true' && !(await bouge()),
+        `bandeau=${apres.bandeau} curseur=${apres.curseur} aria-pressed=${apres.pressed}`);
+
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    const recharge = await etat();
+    noterT('pause : le choix est conservé après rechargement',
+        recharge.bandeau === 'none' && recharge.curseur === 'none' && recharge.pressed === 'true' && !(await bouge()),
+        `bandeau=${recharge.bandeau} aria-pressed=${recharge.pressed}`);
+
+    await bouton.click();
+    const reprise = await etat();
+    noterT('pause : un second clic relance les animations',
+        reprise.bandeau === 'defile' && reprise.pressed === 'false' && await bouge());
+
+    // Onglet caché : la boucle de la licorne s'arrête (visibilitychange)
+    await page.evaluate(() => {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+        document.dispatchEvent(new Event('visibilitychange'));
+    });
+    noterT('pause : onglet caché, la licorne s’arrête', !(await bouge()));
+    await context.close();
+}
+
+// Page 404 : licorne immobile et pas de bouton de pause ; accueil : la licorne du hero flotte toujours
+async function testerLicorne404(browser) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const lire = async chemin => {
+        const { page } = await ouvrir(context, chemin);
+        await page.waitForTimeout(300);
+        const r = await page.evaluate(() => ({
+            animation: getComputedStyle(document.querySelector('.licorne-grande')).animationName,
+            boutons: document.querySelectorAll('.pause-anim').length,
+        }));
+        await page.close();
+        return r;
+    };
+    const p404 = await lire('/404.html');
+    const accueil = await lire('/');
+    noter('404 : licorne immobile, sans bouton de pause ; accueil : licorne qui flotte, avec bouton',
+        p404.animation === 'none' && p404.boutons === 0 && accueil.animation === 'flotte' && accueil.boutons === 1,
+        `404=${p404.animation}/${p404.boutons} accueil=${accueil.animation}/${accueil.boutons}`);
+    await context.close();
+}
+
+// La licorne passe derrière le contenu et ne bloque jamais un clic sur un lien de la liste des portraits
+async function testerLicorneSurLiens(browser) {
+    for (const t of TAILLES) {
+        const ctx = await browser.newContext({ viewport: { width: t.width, height: t.height } });
+        const { page: p } = await ouvrir(ctx, '/');
+        const lien = p.locator('nav[aria-labelledby="titre-portraits"] a').first();
+        await lien.scrollIntoViewIfNeeded();
+        const haut = await lien.evaluate(a => {
+            const r = a.getBoundingClientRect();
+            return Math.round(r.top + r.height / 2 - 40);
+        });
+        const gauche = await lien.evaluate(a => Math.round(a.getBoundingClientRect().left));
+        await p.addStyleTag({ content: `.licorne-balade{transform:translate(${gauche}px,0)!important;bottom:auto!important;top:${haut}px!important}` });
+        const sur = await lien.evaluate(a => {
+            const r = a.getBoundingClientRect();
+            const l = document.querySelector('.licorne-balade').getBoundingClientRect();
+            const recouvre = r.left < l.right && r.right > l.left && r.top < l.bottom && r.bottom > l.top;
+            const pointe = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            return {
+                recouvre,
+                lienAuDessus: pointe === a,
+                pointerEvents: getComputedStyle(document.querySelector('.licorne-balade')).pointerEvents,
+            };
+        });
+        await Promise.all([p.waitForURL(/\/articles\/ada-lovelace\.html/, { timeout: 5000 }).catch(() => {}), lien.click()]);
+        noter(`licorne : au-dessus d’un lien de la liste des portraits, le clic fonctionne à ${t.nom}`,
+            sur.recouvre && sur.lienAuDessus && sur.pointerEvents === 'none' && /ada-lovelace/.test(p.url()),
+            `recouvre=${sur.recouvre} lienAuDessus=${sur.lienAuDessus} pointer-events=${sur.pointerEvents} url=${p.url()}`);
+        await ctx.close();
+    }
+}
+
 async function testerFormulaire(browser) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const { page } = await ouvrir(context, '/');
@@ -276,6 +390,9 @@ try {
     await testerMenuMobile(browser, 'page 404', '/404.html');
     await testerFemmeDuMois(browser);
     await testerListePortraits();
+    for (const t of TAILLES) await testerPauseAnimations(browser, t);
+    await testerLicorneSurLiens(browser);
+    await testerLicorne404(browser);
     await testerFormulaire(browser);
 } catch (e) {
     noter('exécution des tests', false, e.message);

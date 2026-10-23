@@ -367,6 +367,18 @@
   }
 }
 
+/* Page 404 : pas de bouton de pause, la licorne reste immobile */
+.hero-404 .licorne-grande {
+  animation: none;
+}
+
+/* Pause demandée avec le bouton de l'en-tête (WCAG 2.2.2) */
+html.sans-animation .bandeau .piste,
+html.sans-animation .curseur,
+html.sans-animation .licorne-grande {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bandeau .piste,
   .curseur,

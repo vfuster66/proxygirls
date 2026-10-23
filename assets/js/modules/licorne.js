@@ -2,6 +2,8 @@
    LICORNE - Se balade sur la page
    ============================================ */
 
+import { animationsEnPause, EVENEMENT_PAUSE } from './pause-animations.js';
+
 export function initLicorne() {
     const licorne = document.querySelector('.licorne-balade');
     if (!licorne) return;
@@ -14,7 +16,7 @@ export function initLicorne() {
 
     let derniereX = 0;
     let sens = 1;
-    let enCours = false;
+    let image = 0;
 
     function placer(temps) {
         const vw = document.documentElement.clientWidth;
@@ -31,14 +33,26 @@ export function initLicorne() {
         derniereX = x;
 
         licorne.style.transform = `translate(${x}px, ${-saut}px) scaleX(${sens})`;
-        requestAnimationFrame(placer);
+        image = requestAnimationFrame(placer);
     }
 
     function demarrer() {
-        if (enCours) return;
-        enCours = true;
-        requestAnimationFrame(placer);
+        if (image) return;
+        image = requestAnimationFrame(placer);
     }
 
-    demarrer();
+    function arreter() {
+        cancelAnimationFrame(image);
+        image = 0;
+    }
+
+    // La boucle ne tourne que si l'onglet est visible et les animations ne sont pas en pause
+    function synchroniser() {
+        if (animationsEnPause() || document.hidden) arreter();
+        else demarrer();
+    }
+
+    document.addEventListener('visibilitychange', synchroniser);
+    document.addEventListener(EVENEMENT_PAUSE, synchroniser);
+    synchroniser();
 }

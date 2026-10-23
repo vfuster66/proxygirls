@@ -2,11 +2,19 @@
    HOME - LICORNE BALADEUSE
    ============================================ */
 
+/* Elle passe derrière le contenu : jamais de texte ni de lien masqué.
+   main et le pied de page sont au-dessus (z-index 1), l'en-tête reste à 20. */
+main,
+.pied {
+  position: relative;
+  z-index: 1;
+}
+
 .licorne-balade {
   position: fixed;
   left: 0;
   bottom: 0.8rem;
-  z-index: 15;
+  z-index: 0;
   width: clamp(72px, 9vw, 110px);
   height: auto;
   pointer-events: none;

@@ -10,6 +10,7 @@ import { initDialogs } from './modules/dialogs.js';
 import { initFemmeDuMois } from './modules/femme-du-mois.js';
 import { initForm } from './modules/forms.js';
 import { initLicorne } from './modules/licorne.js';
+import { initPauseAnimations } from './modules/pause-animations.js';
 
 function init() {
     try {
@@ -20,6 +21,7 @@ function init() {
         initFemmeDuMois();
         initForm();
         initLicorne();
+        initPauseAnimations();
     } catch (error) {
         logError('Erreur lors de l\'initialisation de la page d\'accueil:', error);
     }

@@ -81,6 +81,43 @@ body::before {
   font-size: 1.1rem;
 }
 
+/* Pause des animations : juste après le logo, toujours visible.
+   Au-dessus de 1180 px, texte complet ; en dessous, icône seule (le texte reste lu par les lecteurs d'écran). */
+.pause-anim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+  background: transparent;
+  border: 2px solid var(--blanc);
+  color: var(--blanc);
+  border-radius: 10px;
+  padding: 0.3rem 0.7rem;
+  font: 700 1rem/1.2 var(--body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pause-icone {
+  display: none;
+}
+
+.pause-anim:hover,
+.pause-anim[aria-pressed='true'] {
+  background: var(--ciel);
+  border-color: var(--ciel);
+  color: var(--nuit-bleu);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pause-anim {
+    display: none;
+  }
+}
+
 .menu-btn {
   display: none;
   background: var(--ciel);
@@ -93,9 +130,93 @@ body::before {
   box-shadow: 3px 3px 0 var(--nuit-bleu);
 }
 
-@media (max-width: 880px) {
+/* L'en-tête tient sur une seule ligne à toutes les largeurs */
+.nav a {
+  white-space: nowrap;
+}
+
+@media (min-width: 1181px) {
   .logo {
     font-size: 1.9rem;
+  }
+
+  .nav a:not(.btn) {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 1180px) {
+  .logo {
+    font-size: 1.5rem;
+    margin-right: 0.7rem;
+  }
+
+  .logo img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pause-texte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .pause-icone {
+    display: block;
+  }
+
+  .pause-anim {
+    padding: 0.3rem;
+  }
+}
+
+/* Entre 881 et 1180 px, le menu complet est resserré pour rester sur la ligne */
+@media (min-width: 881px) and (max-width: 1180px) {
+  .entete .wrap {
+    gap: 0.6rem;
+  }
+
+  .logo {
+    flex-shrink: 0;
+    margin-right: 0.6rem;
+  }
+
+  .nav ul {
+    gap: 0.1rem;
+  }
+
+  .nav a:not(.btn) {
+    padding: 0.5rem 0.4rem;
+    font-size: 1rem;
+  }
+
+  .nav .btn {
+    padding: 0.5rem 0.8rem;
+    margin-left: 0.2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 881px) and (max-width: 1000px) {
+  .nav a:not(.btn) {
+    padding-inline: 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .nav .btn {
+    padding-inline: 0.6rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Menu replié */
+@media (max-width: 880px) {
+  .entete .wrap {
+    gap: 0.5rem;
   }
 
   .menu-btn {
