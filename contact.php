@@ -55,6 +55,20 @@ if (!$origin_valid) {
     exit;
 }
 
+// Un champ envoyé sous forme de tableau (name[]=x) ou autre valeur non textuelle : jamais envoyé par le
+// formulaire, refusé avant toute lecture des champs (sinon trim() et stripslashes() lèvent une TypeError).
+// Tout nouveau champ lu dans $_POST doit figurer dans cette liste.
+foreach (['name', 'firstname', 'email', 'message', 'website'] as $champ) {
+    if (isset($_POST[$champ]) && !is_string($_POST[$champ])) {
+        http_response_code(400);
+        echo json_encode([
+            'success' => false,
+            'error' => 'Les données envoyées ne sont pas valides.'
+        ]);
+        exit;
+    }
+}
+
 // Configuration
 $to = 'contact@proxygirls.fr';
 $from = 'contact@proxygirls.fr';
@@ -209,7 +223,7 @@ $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 
 // Vérifier le token CSRF
 $csrf_token = $_POST['csrf_token'] ?? '';
-if (empty($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
+if (!is_string($csrf_token) || empty($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
     // Logger la tentative de CSRF
     error_log(sprintf(
         '[SECURITY] Tentative CSRF bloquée - Empreinte: %s - Time: %s',

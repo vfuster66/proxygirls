@@ -14,6 +14,7 @@ const BASE = `http://localhost:${PORT}`;
 const MSG_MIN = 'Le message doit contenir au moins 10 caractères.';
 const MSG_MAX = 'Le message est trop long (maximum 5000 caractères).';
 const MSG_SESSION = 'Ta session a expiré. Recharge la page et réessaie.';
+const MSG_DONNEES = 'Les données envoyées ne sont pas valides.';
 const MSG_ATTENTE = 'Attends quelques instants avant de renvoyer un message.';
 const MSG_SUCCES = 'Ton message a été envoyé avec succès ! Nous te répondrons dans les plus brefs délais.';
 
@@ -28,14 +29,19 @@ async function envoyer(champs, { jeton = true, cookie: cookieFourni } = {}) {
     const rep = await fetch(`${BASE}/get_csrf_token.php`, { headers: cookieFourni ? { ...entetes, Cookie: cookieFourni } : entetes });
     const cookie = cookieFourni || (rep.headers.get('set-cookie') || '').split(';')[0];
     const { csrf_token } = await rep.json();
-    const corps = new URLSearchParams({
+    const valeurs = {
         name: 'Test', firstname: 'Visiteuse', email: 'test@example.org',
         message: 'Message de test de la validation.',
         ...champs,
         ...(jeton ? { csrf_token } : {}),
-    });
+    };
+    // Une valeur null retire le champ : permet d'envoyer « name[] » à la place de « name »
+    const corps = new URLSearchParams(Object.entries(valeurs).filter(([, v]) => v !== null));
     const r = await fetch(`${BASE}/contact.php`, { method: 'POST', headers: { ...entetes, Cookie: cookie }, body: corps });
-    return { statut: r.status, corps: await r.json(), cookie };
+    const texte = await r.text();
+    let json;
+    try { json = JSON.parse(texte); } catch { json = { brut: texte.slice(0, 120) }; }
+    return { statut: r.status, corps: json, cookie };
 }
 
 async function passe(nom, argsPhp, complete) {
@@ -90,6 +96,15 @@ async function passe(nom, argsPhp, complete) {
 
             r = await envoyer({ email: '' });
             verifier('e-mail vide : « L’adresse e-mail est obligatoire. »', r.statut === 400 && r.corps.errors?.email === 'L’adresse e-mail est obligatoire.', JSON.stringify(r.corps));
+
+            // Un champ envoyé sous forme de tableau : 400 en JSON, jamais de page d'erreur PHP ni de chemin de fichier
+            for (const champ of ['name', 'firstname', 'email', 'message', 'website']) {
+                r = await envoyer({ [champ]: null, [`${champ}[]`]: 'x' });
+                verifier(`${champ}[] : 400 « Les données envoyées ne sont pas valides. » en JSON`,
+                    r.statut === 400 && r.corps.success === false && r.corps.error === MSG_DONNEES && !r.corps.brut, JSON.stringify(r.corps));
+            }
+            r = await envoyer({ csrf_token: null, 'csrf_token[]': 'x' }, { jeton: false });
+            verifier('csrf_token[] : 403 « Ta session a expiré… » en JSON', r.statut === 403 && r.corps.error === MSG_SESSION, JSON.stringify(r.corps));
 
             // Messages en tutoiement
             r = await envoyer({}, { jeton: false });
