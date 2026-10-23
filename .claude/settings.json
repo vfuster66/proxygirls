@@ -15,6 +15,7 @@
       "Bash(git clean)",
       "Bash(rm -rf *)",
       "Bash(rm -fr *)",
+      "Bash(sed -i*)",
       "Bash(ftp *)",
       "Bash(sftp *)",
       "Bash(scp *)",
