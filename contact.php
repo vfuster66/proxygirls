@@ -60,13 +60,36 @@ $to = 'contact@proxygirls.fr';
 $from = 'contact@proxygirls.fr';
 $subject_prefix = '[ProxyGirl\'s] Contact depuis le site';
 
-function cleanInput($data)
+// Valeur telle que saisie (sans échappement HTML) : sert aussi à compter les caractères
+function cleanInputBrut($data)
 {
     $data = trim($data);
     $data = stripslashes($data);
     $data = preg_replace("/[\r\n]+/", '', $data);
-    $data = htmlspecialchars($data, ENT_QUOTES, 'UTF-8');
     return $data;
+}
+
+function cleanInput($data)
+{
+    return htmlspecialchars(cleanInputBrut($data), ENT_QUOTES, 'UTF-8');
+}
+
+// Longueur en caractères (UTF-8), comme la voit la visiteuse. mb_strlen si l'extension mbstring
+// existe ; sinon repli sur preg_match_all, puis strlen si le texte n'est pas de l'UTF-8 valide.
+function longueur_caracteres($texte)
+{
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($texte, 'UTF-8');
+    }
+    $nombre = preg_match_all('/./us', $texte);
+    return $nombre === false ? strlen($texte) : $nombre;
+}
+
+// Le navigateur envoie les sauts de ligne d'un champ multiligne sur 2 caractères (\r\n) alors qu'il
+// en compte 1 : on compte comme lui, sans changer le texte envoyé par mail.
+function longueur_message($texte)
+{
+    return longueur_caracteres(str_replace("\r\n", "\n", $texte));
 }
 
 function cleanEmailForHeader($email)
@@ -88,6 +111,9 @@ function isValidEmail($email)
 
 $name = isset($_POST['name']) ? cleanInput($_POST['name']) : '';
 $firstname = isset($_POST['firstname']) ? cleanInput($_POST['firstname']) : '';
+// Longueur de la valeur saisie, avant l'échappement HTML (« D'Arc » compte 5 caractères, pas 10)
+$nameLength = isset($_POST['name']) ? longueur_caracteres(cleanInputBrut($_POST['name'])) : 0;
+$firstnameLength = isset($_POST['firstname']) ? longueur_caracteres(cleanInputBrut($_POST['firstname'])) : 0;
 $emailRaw = isset($_POST['email']) ? $_POST['email'] : '';
 $messageRaw = isset($_POST['message']) ? $_POST['message'] : '';
 $honeypot = isset($_POST['website']) ? $_POST['website'] : '';
@@ -114,28 +140,30 @@ $errors = [];
 
 if (empty($name)) {
     $errors['name'] = 'Le nom est obligatoire.';
+} elseif ($nameLength > 100) {
+    $errors['name'] = 'Le nom est trop long (maximum 100 caractères).';
 }
 
 if (empty($firstname)) {
     $errors['firstname'] = 'Le prénom est obligatoire.';
+} elseif ($firstnameLength > 100) {
+    $errors['firstname'] = 'Le prénom est trop long (maximum 100 caractères).';
 }
 
 if (empty($email)) {
-    $errors['email'] = 'L\'email est obligatoire.';
-} elseif (!isValidEmail($email)) {
-    $errors['email'] = 'L\'email n\'est pas valide.';
-} elseif (cleanEmailForHeader($email) === false) {
-    $errors['email'] = 'L\'adresse email n\'est pas valide.';
+    $errors['email'] = 'L’adresse e-mail est obligatoire.';
+} elseif (!isValidEmail($email) || cleanEmailForHeader($email) === false) {
+    $errors['email'] = 'L’adresse e-mail n’est pas valide.';
 }
 
 if (empty($message)) {
     $errors['message'] = 'Le message est obligatoire.';
-} elseif (strlen($message) < 10) {
+} elseif (longueur_message($message) < 10) {
     $errors['message'] = 'Le message doit contenir au moins 10 caractères.';
 }
 
 // Protection contre les messages trop longs
-if (strlen($message) > 5000) {
+if (longueur_message($message) > 5000) {
     $errors['message'] = 'Le message est trop long (maximum 5000 caractères).';
 }
 
@@ -192,7 +220,7 @@ if (empty($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
     http_response_code(403);
     echo json_encode([
         'success' => false,
-        'error' => 'Token de sécurité invalide. Veuillez recharger la page et réessayer.'
+        'error' => 'Ta session a expiré. Recharge la page et réessaie.'
     ]);
     exit;
 }
@@ -206,7 +234,7 @@ if ($timeSinceLastSubmissionSession < 30) {
     http_response_code(429);
     echo json_encode([
         'success' => false,
-        'error' => 'Veuillez attendre quelques instants avant de renvoyer un message.'
+        'error' => 'Attends quelques instants avant de renvoyer un message.'
     ]);
     exit;
 }
@@ -228,7 +256,7 @@ if ($safeEmail === false) {
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'errors' => ['email' => 'L\'adresse email n\'est pas valide.']
+        'errors' => ['email' => 'L’adresse e-mail n’est pas valide.']
     ]);
     exit;
 }
@@ -409,7 +437,7 @@ if ($mail_sent) {
     http_response_code(200);
     echo json_encode([
         'success' => true,
-        'message' => 'Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.'
+        'message' => "Ton message a été envoyé avec succès\u{00A0}! Nous te répondrons dans les plus brefs délais."
     ]);
 } else {
     // Logger l'erreur avec plus de détails
@@ -448,6 +476,6 @@ if ($mail_sent) {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'error' => 'Une erreur est survenue lors de l\'envoi du message. Veuillez réessayer plus tard ou nous contacter directement à contact@proxygirls.fr'
+        'error' => 'Une erreur est survenue lors de l’envoi du message. Réessaie plus tard ou écris-nous directement à contact@proxygirls.fr.'
     ]);
 }

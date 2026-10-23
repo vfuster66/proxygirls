@@ -127,6 +127,10 @@ Autres contrôles :
   les trois adresses ci-dessus répondent toujours `403`. Si le fichier n’apparaît pas, la limite est
   inactive sans que le formulaire le montre (le formulaire continue d’envoyer) : chercher « [RATELIMIT] »
   dans le journal d’erreurs PHP de l’hébergeur (droits d’écriture sur `logs/`).
+- **Longueur du message en caractères (2.10)** : `contact.php` compte les caractères avec `mb_strlen`, ou
+  avec un repli si l’extension `mbstring` manque chez l’hébergeur. Contrôle en ligne : un message de
+  10 lettres accentuées (« éééééééééé ») doit être accepté, un message de 5 lettres accentuées refusé
+  (« Le message doit contenir au moins 10 caractères. »).
 - **Fichiers internes inaccessibles** : ces adresses doivent répondre `403` (la règle du `.htaccess`
   répond `403` même si le fichier n’existe pas sur le serveur, ce qui prouve qu’elle est active) :
   ```bash

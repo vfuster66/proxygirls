@@ -103,6 +103,12 @@ Puis ouvrir http://localhost:8000.
 npm run test:limite
 ```
 
+**Tester la validation du formulaire côté serveur** (longueurs en caractères, nom et prénom limités à 100, messages d’erreur) : à relancer après toute modification de `contact.php`. De vrais envois vers un serveur PHP local à part (port 8767, dossier temporaire, rien n’est écrit dans `logs/`), avec une seconde passe où `mb_strlen` est désactivée pour tester le repli sans l’extension `mbstring`.
+
+```bash
+npm run test:contact
+```
+
 **Valider le HTML** (accueil, mentions légales et portraits, avec [html-validate](https://html-validate.org), configuré dans `.htmlvalidate.json`) :
 
 ```bash

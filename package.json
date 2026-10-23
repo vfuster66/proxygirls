@@ -12,6 +12,7 @@
         "validate": "html-validate index.html 'legal/*.html' 'articles/*.html'",
         "test:navigateur": "node tests/navigateur/run.mjs",
         "test:limite": "php tests/limite/ratelimit.test.php && node tests/limite/concurrence.mjs",
+        "test:contact": "node tests/contact/validation.mjs",
         "femme-du-mois": "node scripts/femme-du-mois.js"
     },
     "devDependencies": {

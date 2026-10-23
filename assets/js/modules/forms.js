@@ -48,6 +48,18 @@ function isValidEmail(value) {
     return EMAIL_PATTERN.test(value);
 }
 
+// Libellé de chaque champ dans les messages de longueur (mêmes textes que contact.php)
+const LIBELLES = { name: 'Le nom', firstname: 'Le prénom', message: 'Le message' };
+
+// Longueur en caractères, comme côté serveur (un émoji compte pour 1)
+function longueur(value) {
+    return [...value].length;
+}
+
+const MESSAGE_FORMULAIRE_INVALIDE = 'Certains champs sont à corriger : regarde les messages sous chaque champ.';
+const MESSAGE_ENVOYE = 'Ton message a été envoyé avec succès ! Nous te répondrons dans les plus brefs délais.';
+const MESSAGE_ERREUR_ENVOI = 'Une erreur est survenue lors de l’envoi du message. Réessaie plus tard ou écris-nous directement à contact@proxygirls.fr.';
+
 export function initForm() {
     try {
         const form = document.querySelector('form');
@@ -75,15 +87,15 @@ export function initForm() {
                 } else if (input.type === 'email' && value) {
                     if (!isValidEmail(value)) {
                         isValid = false;
-                        errorMessage = 'Veuillez entrer une adresse email valide.';
+                        errorMessage = 'L’adresse e-mail n’est pas valide.';
                     }
-                } else if (input.minLength > 0 && value.length < input.minLength) {
+                } else if (input.minLength > 0 && longueur(value) < input.minLength) {
                     // Mêmes règles et mêmes messages que contact.php
                     isValid = false;
-                    errorMessage = `Le message doit contenir au moins ${input.minLength} caractères.`;
-                } else if (input.maxLength > 0 && value.length > input.maxLength) {
+                    errorMessage = `${LIBELLES[input.id] || 'Ce champ'} doit contenir au moins ${input.minLength} caractères.`;
+                } else if (input.maxLength > 0 && longueur(value) > input.maxLength) {
                     isValid = false;
-                    errorMessage = `Le message est trop long (maximum ${input.maxLength} caractères).`;
+                    errorMessage = `${LIBELLES[input.id] || 'Ce champ'} est trop long (maximum ${input.maxLength} caractères).`;
                 }
 
                 if (isValid) {
@@ -129,7 +141,7 @@ export function initForm() {
             const messageValid = validateField(messageInput, document.getElementById('message-error'));
 
             if (!nameValid || !firstnameValid || !emailValid || !messageValid) {
-                formStatus.textContent = 'Veuillez corriger les erreurs dans le formulaire.';
+                formStatus.textContent = MESSAGE_FORMULAIRE_INVALIDE;
                 formStatus.className = 'form-status error';
                 formStatus.setAttribute('aria-live', 'assertive');
                 formStatus.setAttribute('tabindex', '-1');
@@ -186,7 +198,7 @@ export function initForm() {
                         return response.json()
                             .catch(() => ({}))
                             .then(data => {
-                                throw new Error(data.error || `Erreur serveur (${response.status}). Veuillez réessayer.`);
+                                throw new Error(data.error || `Une erreur est survenue (code ${response.status}). Réessaie dans quelques instants.`);
                             });
                     }
                     return response.json().catch(() => {
@@ -201,8 +213,8 @@ export function initForm() {
                             spinner.classList.add('hidden');
                         }
 
-                        showNotification(data.message || 'Message envoyé avec succès !', 'success');
-                        formStatus.textContent = data.message || 'Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.';
+                        showNotification(data.message || MESSAGE_ENVOYE, 'success');
+                        formStatus.textContent = data.message || MESSAGE_ENVOYE;
                         formStatus.className = 'form-status success';
                         formStatus.setAttribute('aria-live', 'polite');
                         formStatus.setAttribute('tabindex', '-1');
@@ -235,7 +247,7 @@ export function initForm() {
                                     errorElement.textContent = data.errors[fieldName];
                                 }
                             });
-                            formStatus.textContent = 'Veuillez corriger les erreurs dans le formulaire.';
+                            formStatus.textContent = MESSAGE_FORMULAIRE_INVALIDE;
                             formStatus.className = 'form-status error';
                             formStatus.setAttribute('aria-live', 'assertive');
                             formStatus.setAttribute('tabindex', '-1');
@@ -252,8 +264,8 @@ export function initForm() {
                     logError('Erreur formulaire:', error);
                     // « Failed to fetch », « Load failed », « NetworkError… » : coupure réseau
                     const errorMessage = error instanceof TypeError
-                        ? 'Impossible d’envoyer le message : vérifie ta connexion internet, puis réessaie. Ton texte est conservé.'
-                        : error.message || 'Une erreur est survenue lors de l\'envoi du message. Veuillez réessayer plus tard ou nous contacter directement à contact@proxygirls.fr';
+                        ? 'Impossible d’envoyer le message : vérifie ta connexion internet, puis réessaie. Ton texte est conservé.'
+                        : error.message || MESSAGE_ERREUR_ENVOI;
 
                     showNotification(errorMessage, 'error');
                     formStatus.textContent = errorMessage;

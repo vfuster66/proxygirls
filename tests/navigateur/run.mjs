@@ -346,6 +346,42 @@ async function testerFormulaire(browser) {
     noter('formulaire : champs vides refusés sans appel serveur',
         appels === 0 && await statut.evaluate(e => e.classList.contains('error')), `appels=${appels}`);
 
+    // 1 bis. Textes en tutoiement, « e-mail », limites de nom et de prénom à 100 caractères
+    const resume = (await statut.textContent()).replace(/ /g, ' ');
+    noter('formulaire : message de synthèse en tutoiement',
+        resume === 'Certains champs sont à corriger : regarde les messages sous chaque champ.', resume);
+    const libelles = await page.evaluate(() => ({
+        message: document.querySelector('label[for="message"]').textContent.trim(),
+        email: document.querySelector('label[for="email"]').textContent.trim(),
+        maxNom: document.getElementById('name').maxLength,
+        maxPrenom: document.getElementById('firstname').maxLength,
+    }));
+    noter('formulaire : libellés « Ton message » et « E-mail », maxlength 100 sur le nom et le prénom',
+        libelles.message.startsWith('Ton message') && libelles.email.startsWith('E-mail') && libelles.maxNom === 100 && libelles.maxPrenom === 100,
+        JSON.stringify(libelles));
+    // Valeurs posées par le script : maxlength empêche de saisir ou coller plus de 100 unités, pas de les affecter
+    await page.evaluate(() => {
+        const poser = (id, valeur) => {
+            const champ = document.getElementById(id);
+            champ.value = valeur;
+            champ.dispatchEvent(new Event('blur'));
+        };
+        poser('name', 'é'.repeat(101));
+        poser('firstname', '😀'.repeat(100));
+        poser('email', 'pas-une-adresse');
+    });
+    const erreursChamps = await page.evaluate(() => ({
+        nom: document.getElementById('name-error').textContent,
+        prenom: document.getElementById('firstname-error').textContent,
+        email: document.getElementById('email-error').textContent,
+    }));
+    noter('formulaire : nom de 101 caractères refusé, prénom de 100 émojis accepté, e-mail invalide signalé',
+        erreursChamps.nom === 'Le nom est trop long (maximum 100 caractères).' && erreursChamps.prenom === ''
+        && erreursChamps.email === 'L’adresse e-mail n’est pas valide.', JSON.stringify(erreursChamps));
+    await page.fill('#name', '');
+    await page.fill('#firstname', '');
+    await page.fill('#email', '');
+
     // 2. Succès simulé : message affiché, champs vidés, bouton utilisable
     await remplir();
     await envoyer();
